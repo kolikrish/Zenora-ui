@@ -3,7 +3,7 @@
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
 
-const DEFAULT_IMAGES = Array.from({ length: 10 }, (_, i) => `/falling-image-trail/object-${i + 1}.png`);
+const DEFAULT_IMAGES = Array.from({ length: 5 }, (_, i) => `/falling-image-trail/object-${i + 1}.webp`);
 
 /**
  * Move the pointer and pictures drop out of it: each one pops in with an

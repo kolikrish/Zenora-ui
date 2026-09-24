@@ -85,7 +85,7 @@ export const ORIGINALS: OriginalEntry[] = [
       "Pointer and touch both drive it, and it traces a path on its own in previews until you take over",
     ],
     controls: [
-      { key: "images", label: "Images", type: "imageList", default: ["/falling-image-trail/object-1.png", "/falling-image-trail/object-2.png", "/falling-image-trail/object-3.png", "/falling-image-trail/object-4.png", "/falling-image-trail/object-5.png", "/falling-image-trail/object-6.png", "/falling-image-trail/object-7.png", "/falling-image-trail/object-8.png", "/falling-image-trail/object-9.png", "/falling-image-trail/object-10.png"], description: "Pictures that drop, cycled in order." },
+      { key: "images", label: "Images", type: "imageList", default: ["/falling-image-trail/object-1.webp", "/falling-image-trail/object-2.webp", "/falling-image-trail/object-3.webp", "/falling-image-trail/object-4.webp", "/falling-image-trail/object-5.webp"], description: "Pictures that drop, cycled in order." },
       { key: "lines", label: "Lines", type: "textList", default: ["Wave your cursor to drop", "pictures that tumble down"], description: "Two lines at the centre; the second is shown muted." },
       { key: "background", label: "Background", type: "color", default: "#121212", description: "Colour behind everything." },
       { key: "textColor", label: "Text Color", type: "color", default: "#f1f1f1", description: "Colour of the first line." },
