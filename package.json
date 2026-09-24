@@ -1,0 +1,66 @@
+{
+  "name": "zenora-ui-registry",
+  "version": "0.1.2",
+  "bin": {
+    "zenora-ui-registry": "cli/index.mjs",
+    "zenora-ui": "cli/index.mjs"
+  },
+  "files": [
+    "cli"
+  ],
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint",
+    "cli": "node cli/index.mjs"
+  },
+  "dependencies": {
+    "@gsap/react": "^2.1.2",
+    "@types/matter-js": "^0.20.2",
+    "clsx": "^2.1.1",
+    "gsap": "^3.15.0",
+    "lenis": "^1.3.26",
+    "lucide-react": "^1.39.0",
+    "matter-js": "^0.20.0",
+    "motion": "^12.43.0",
+    "next": "16.3.4",
+    "ogl": "^1.0.11",
+    "react": "19.2.8",
+    "react-dom": "19.2.8",
+    "recharts": "^3.10.1",
+    "tailwind-merge": "^3.7.0",
+    "tailwindcss-animate": "^1.0.7",
+    "three": "^0.185.1",
+    "vgpu": "^0.3.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "@types/three": "^0.185.4",
+    "eslint": "^9",
+    "eslint-config-next": "16.3.4",
+    "tailwindcss": "^4",
+    "typescript": "^5"
+  },
+  "description": "Animated React + TypeScript components, copied into your project.",
+  "homepage": "https://zenora-ui-cyan.vercel.app",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/himavamsi12/zenora-ui.git"
+  },
+  "license": "UNLICENSED",
+  "keywords": [
+    "react",
+    "components",
+    "animation",
+    "gsap",
+    "cli",
+    "mcp"
+  ],
+  "bugs": {
+    "url": "https://github.com/himavamsi12/zenora-ui/issues"
+  }
+}
