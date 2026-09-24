@@ -30,7 +30,7 @@ export const ORIGINALS: OriginalEntry[] = [
       "The caption pill follows the hovered card, falling back to whichever card faces the viewer; clicking a card glides it to the front",
     ],
     controls: [
-      { key: "images", label: "Card Images", type: "imageList", default: Array.from({ length: 12 }, (_, i) => `/portrait-orbit/photo-${i + 1}.jpg`), description: "Images placed along the spiral, repeated if there are fewer than twelve." },
+      { key: "images", label: "Card Images", type: "imageList", default: Array.from({ length: 9 }, (_, i) => `/portrait-orbit/img${i + 1}.webp`), description: "Images placed along the spiral, repeated if there are fewer than twelve." },
       { key: "radius", label: "Radius", type: "slider", default: 24, min: 12, max: 45, step: 1, description: "Width of the helix." },
       { key: "pitch", label: "Rise", type: "slider", default: 45, min: 20, max: 120, step: 5, description: "How far each card climbs above the last." },
       { key: "cardsPerTurn", label: "Cards per Turn", type: "slider", default: 9, min: 4, max: 14, step: 1, description: "Cards in one full revolution." },
