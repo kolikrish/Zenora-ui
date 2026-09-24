@@ -30,7 +30,7 @@ export const ORIGINALS: OriginalEntry[] = [
       "The caption pill follows the hovered card, falling back to whichever card faces the viewer; clicking a card glides it to the front",
     ],
     controls: [
-      { key: "images", label: "Card Images", type: "imageList", default: Array.from({ length: 9 }, (_, i) => `/portrait-orbit/img${i + 1}.webp`), description: "Images placed along the spiral, repeated if there are fewer than twelve." },
+      { key: "images", label: "Card Images", type: "imageList", default: Array.from({ length: 10 }, (_, i) => `/portrait-orbit/img${i + 1}.jpg`), description: "Images placed along the spiral, repeated if there are fewer than twelve." },
       { key: "radius", label: "Radius", type: "slider", default: 24, min: 12, max: 45, step: 1, description: "Width of the helix." },
       { key: "pitch", label: "Rise", type: "slider", default: 45, min: 20, max: 120, step: 5, description: "How far each card climbs above the last." },
       { key: "cardsPerTurn", label: "Cards per Turn", type: "slider", default: 9, min: 4, max: 14, step: 1, description: "Cards in one full revolution." },
@@ -110,7 +110,7 @@ export const ORIGINALS: OriginalEntry[] = [
     ],
     controls: [
       { key: "pattern", label: "Pattern", type: "select", default: "horizontal-blinds", options: [{ label: "Horizontal Blinds", value: "horizontal-blinds" }, { label: "Random Grid", value: "random-grid" }, { label: "Vertical Blinds", value: "vertical-blinds" }, { label: "Column Grid", value: "column-grid" }], description: "Shape the mask opens in." },
-      { key: "images", label: "Page Images", type: "imageList", default: ["/mask-page-transition/page-1.jpg", "/mask-page-transition/page-2.jpg", "/mask-page-transition/page-3.jpg", "/mask-page-transition/page-4.jpg"], description: "One full-frame picture per page, paired with the nav links by position." },
+      { key: "images", label: "Page Images", type: "imageList", default: ["/mask-page-transition/page-1.webp", "/mask-page-transition/page-2.webp", "/mask-page-transition/page-3.webp", "/mask-page-transition/page-4.webp"], description: "One full-frame picture per page, paired with the nav links by position." },
       { key: "navLabels", label: "Nav Links", type: "textList", default: ["Home", "Journal", "Studio", "Contact"], description: "One page per link." },
       { key: "titles", label: "Headlines", type: "textList", default: ["Quiet\nHighlands", "Northern\nLights", "First\nSunrise", "Golden\nHills"], description: "Headline per page; a line break splits it." },
       { key: "eyebrow", label: "Eyebrow", type: "text", default: "Page transition", description: "Small line under each headline." },
@@ -140,7 +140,7 @@ export const ORIGINALS: OriginalEntry[] = [
       "A timeline runs the intro and a single render loop owns the cloud, so the two never write the same transforms",
     ],
     controls: [
-      { key: "items", label: "Card Images", type: "imageList", default: ["/counter-loader-hero/img1.webp", "/counter-loader-hero/img2.webp", "/counter-loader-hero/img3.webp", "/counter-loader-hero/img4.webp", "/counter-loader-hero/img5.webp", "/counter-loader-hero/img6.webp", "/counter-loader-hero/img7.webp", "/counter-loader-hero/img8.webp", "/counter-loader-hero/img9.webp", "/counter-loader-hero/img10.webp", "/counter-loader-hero/img11.webp", "/counter-loader-hero/img12.webp", "/counter-loader-hero/img13.webp", "/counter-loader-hero/img14.webp", "/counter-loader-hero/img15.webp"], description: "The first cards form the loader ring; all of them form the cloud." },
+      { key: "items", label: "Card Images", type: "imageList", default: ["/counter-loader-hero/img1.jpg", "/counter-loader-hero/img2.jpg", "/counter-loader-hero/img3.jpg", "/counter-loader-hero/img4.jpg", "/counter-loader-hero/img5.jpg", "/counter-loader-hero/img6.jpg", "/counter-loader-hero/img7.jpg", "/counter-loader-hero/img8.jpg", "/counter-loader-hero/img9.jpg", "/counter-loader-hero/img10.jpg", "/counter-loader-hero/img11.jpg", "/counter-loader-hero/img12.jpg", "/counter-loader-hero/img13.jpg", "/counter-loader-hero/img14.jpg", "/counter-loader-hero/img15.jpg"], description: "The first cards form the loader ring; all of them form the cloud." },
       { key: "ringCount", label: "Ring Cards", type: "slider", default: 10, min: 4, max: 16, step: 1, description: "How many cards make up the loader ring." },
       { key: "name", label: "Name", type: "text", default: "Motion Library", description: "Name on the left of the loading screen." },
       { key: "monogram", label: "Monogram", type: "text", default: "Zenora UI", description: "Short mark at the centre of the ring." },

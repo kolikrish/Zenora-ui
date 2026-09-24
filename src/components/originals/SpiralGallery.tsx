@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import * as THREE from "three";
 
-const DEFAULT_IMAGES = Array.from({ length: 9 }, (_, i) => `/portrait-orbit/img${i + 1}.webp`);
+const DEFAULT_IMAGES = Array.from({ length: 10 }, (_, i) => `/portrait-orbit/img${i + 1}.jpg`);
 const DEFAULT_TITLES = [
   "Quiet signal",
   "Glass orbit",

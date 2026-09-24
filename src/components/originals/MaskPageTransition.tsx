@@ -12,7 +12,7 @@ import gsap from "gsap";
 
 export type MaskPattern = "horizontal-blinds" | "random-grid" | "vertical-blinds" | "column-grid";
 
-const DEFAULT_IMAGES = Array.from({ length: 4 }, (_, i) => `/mask-page-transition/page-${i + 1}.jpg`);
+const DEFAULT_IMAGES = Array.from({ length: 4 }, (_, i) => `/mask-page-transition/page-${i + 1}.webp`);
 const SVG_NS = "http://www.w3.org/2000/svg";
 
 type Layer = {

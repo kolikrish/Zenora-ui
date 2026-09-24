@@ -5,7 +5,7 @@ import gsap from "gsap";
 
 const SCRAMBLE = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
 
-const DEFAULT_ITEMS = Array.from({ length: 15 }, (_, i) => `/counter-loader-hero/img${i + 1}.webp`);
+const DEFAULT_ITEMS = Array.from({ length: 15 }, (_, i) => `/counter-loader-hero/img${i + 1}.jpg`);
 
 /** Stable pseudo-random in [0, 1) for a pair of integers. */
 function hash(a: number, b: number) {
