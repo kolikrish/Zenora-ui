@@ -2,7 +2,7 @@
 /**
  * Zenora UI CLI: copies animated components into your project, shadcn-style.
  *
- *   npx zenora-ui-registry@latest add aurora-login-card
+ *   npx zenora-ui-registry@latest add luma-login-card
  *   npx zenora-ui-registry@latest list
  *
  * The component source is fetched from the registry and written into your repo,
@@ -153,7 +153,7 @@ Options
   }
 
   if (opts.slugs.length === 0) {
-    console.error(c.red("Specify at least one component, e.g. npx zenora-ui-registry@latest add aurora-login-card"));
+    console.error(c.red("Specify at least one component, e.g. npx zenora-ui-registry@latest add luma-login-card"));
     process.exit(1);
   }
 

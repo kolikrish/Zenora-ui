@@ -5,8 +5,8 @@ import { ArrowRight } from "lucide-react";
 
 // Hosted with the site: the original clip lived on Midjourney's CDN, which
 // refuses to serve video to other origins, so the backdrop never loaded.
-const VIDEO_SRC = "/aurora-login-card/aurora.mp4";
-const VIDEO_POSTER = "/aurora-login-card/poster.jpg";
+const VIDEO_SRC = "/luma-login-card/luma.mp4";
+const VIDEO_POSTER = "/luma-login-card/luma.png";
 
 /**
  * The submit button's rotating rim and its glow are the same conic gradient, so
@@ -71,7 +71,7 @@ function SocialButton({
   );
 }
 
-export default function AuroraLoginCard({
+export default function LumaLoginCard({
   title = "Welcome back",
   subtitle = "Sign in to your account",
   emailLabel = "Email",

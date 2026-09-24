@@ -19,7 +19,7 @@ const NEW_COMPONENTS = [
   "counter-loader-hero",
   "mask-page-transition",
   "falling-image-trail",
-  "aurora-login-card",
+  "luma-login-card",
 ];
 
 export const metadata = {

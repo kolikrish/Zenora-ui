@@ -3,7 +3,7 @@
 // Keep in sync with ORIGINAL_COMPONENTS there.
 export const ORIGINAL_SLUGS: ReadonlySet<string> = new Set([
   "spiral-gallery",
-  "aurora-login-card",
+  "luma-login-card",
   "falling-image-trail",
   "mask-page-transition",
   "counter-loader-hero",

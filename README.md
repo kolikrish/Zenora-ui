@@ -14,7 +14,7 @@
 
 ```bash
 npx zenora-ui-registry@latest list
-npx zenora-ui-registry@latest add aurora-login-card
+npx zenora-ui-registry@latest add luma-login-card
 ```
 
 `add` writes the source into your project, installs the npm packages the component imports (`gsap`, `three`, …) using whichever package manager your lockfile implies, and downloads the images it references into `public/`.
@@ -70,7 +70,7 @@ The same catalogue over plain HTTP, if you would rather not use MCP.
 
 ```bash
 curl https://zenora-21.vercel.app/api/components
-curl https://zenora-21.vercel.app/api/components/aurora-login-card
+curl https://zenora-21.vercel.app/api/components/luma-login-card
 ```
 
 - `GET /api/components` → `{ count, components: [{ slug, name, category, description, props }] }`

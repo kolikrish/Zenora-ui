@@ -49,7 +49,7 @@ const TOOLS = [
     inputSchema: {
       type: "object",
       properties: {
-        slug: { type: "string", description: "Component slug, e.g. \"aurora-login-card\"." },
+        slug: { type: "string", description: "Component slug, e.g. \"luma-login-card\"." },
         props: {
           type: "object",
           description:

@@ -136,7 +136,7 @@ export default function McpSetup({ componentCount }: { componentCount: number })
           {[
             "What animated components are available in Zenora UI?",
             "Find me a scroll-driven text reveal and add it to my landing page.",
-            "Pull in the aurora login card component and wire it up with my own images.",
+            "Pull in the Luma Login Card component and wire it up with my own images.",
           ].map((q) => (
             <li key={q} className="text-sm text-pearl flex gap-2">
               <span className="text-muted shrink-0">·</span>
@@ -153,7 +153,7 @@ export default function McpSetup({ componentCount }: { componentCount: number })
         </p>
         <div className="space-y-2">
           <CommandRow command="npx zenora-ui-registry@latest list" />
-          <CommandRow command="npx zenora-ui-registry@latest add aurora-login-card" />
+          <CommandRow command="npx zenora-ui-registry@latest add luma-login-card" />
         </div>
       </section>
 
@@ -164,7 +164,7 @@ export default function McpSetup({ componentCount }: { componentCount: number })
         </p>
         <div className="space-y-2">
           <CommandRow command={`curl ${origin}/api/components`} />
-          <CommandRow command={`curl ${origin}/api/components/aurora-login-card`} />
+          <CommandRow command={`curl ${origin}/api/components/luma-login-card`} />
         </div>
       </section>
 

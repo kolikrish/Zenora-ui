@@ -142,7 +142,7 @@ export default function DocsIntro({ allComponents }: { allComponents: ComponentE
                 Writes the component into your project, downloads the images it references, and
                 installs the packages it imports.
               </p>
-              <CodeBlock>{`npx zenora-ui-registry@latest add aurora-login-card`}</CodeBlock>
+              <CodeBlock>{`npx zenora-ui-registry@latest add luma-login-card`}</CodeBlock>
               <p className="mt-4">See everything available:</p>
               <CodeBlock>{`npx zenora-ui-registry@latest list`}</CodeBlock>
 

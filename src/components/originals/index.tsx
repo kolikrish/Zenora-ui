@@ -8,7 +8,7 @@ import dynamic from "next/dynamic";
 // even one card.
 
 const SpiralGallery = dynamic(() => import("./SpiralGallery"));
-const AuroraLoginCard = dynamic(() => import("./AuroraLoginCard"));
+const LumaLoginCard = dynamic(() => import("./LumaLoginCard"));
 const FallingImageTrail = dynamic(() => import("./FallingImageTrail"));
 const MaskPageTransition = dynamic(() => import("./MaskPageTransition"));
 const CounterLoaderHero = dynamic(() => import("./CounterLoaderHero"));
@@ -67,7 +67,7 @@ const MorphViews = dynamic(() => import("./mono-charts/MorphViews").then((m) => 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export const ORIGINAL_COMPONENTS: Record<string, React.ComponentType<any>> = {
   "spiral-gallery": SpiralGallery,
-  "aurora-login-card": AuroraLoginCard,
+  "luma-login-card": LumaLoginCard,
   "falling-image-trail": FallingImageTrail,
   "mask-page-transition": MaskPageTransition,
   "counter-loader-hero": CounterLoaderHero,
@@ -131,7 +131,7 @@ export const ORIGINAL_COMPONENTS: Record<string, React.ComponentType<any>> = {
  */
 export const ORIGINAL_LOADERS: Record<string, () => Promise<unknown>> = {
   "spiral-gallery": () => import("./SpiralGallery"),
-  "aurora-login-card": () => import("./AuroraLoginCard"),
+  "luma-login-card": () => import("./LumaLoginCard"),
   "falling-image-trail": () => import("./FallingImageTrail"),
   "mask-page-transition": () => import("./MaskPageTransition"),
   "counter-loader-hero": () => import("./CounterLoaderHero"),
