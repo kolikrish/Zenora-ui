@@ -5,14 +5,7 @@ import gsap from "gsap";
 
 const SCRAMBLE = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
 
-// Cut-outs and photos alternate, so both the ring and the cloud mix the two.
-const DEFAULT_ITEMS = [
-  ...Array.from({ length: 20 }, (_, i) =>
-    i % 2 === 0 ? `/counter-loader-hero/item-${i / 2 + 1}.png` : `/counter-loader-hero/card-${(i - 1) / 2 + 1}.jpg`,
-  ),
-  "/counter-loader-hero/card-11.jpg",
-  "/counter-loader-hero/card-12.jpg",
-];
+const DEFAULT_ITEMS = Array.from({ length: 15 }, (_, i) => `/counter-loader-hero/img${i + 1}.webp`);
 
 /** Stable pseudo-random in [0, 1) for a pair of integers. */
 function hash(a: number, b: number) {
