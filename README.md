@@ -2,7 +2,7 @@
 
 **Animated React + TypeScript components you copy into your project — not a dependency you install.**
 
-[zenora-ui-cyan.vercel.app](https://zenora-ui-cyan.vercel.app) · [Components](https://zenora-ui-cyan.vercel.app/components) · [UI Kit](https://zenora-ui-cyan.vercel.app/charts) · [Docs](https://zenora-ui-cyan.vercel.app/docs) · [MCP](https://zenora-ui-cyan.vercel.app/mcp)
+[zenora-21.vercel.app](https://zenora-21.vercel.app) · [Components](https://zenora-21.vercel.app/components) · [UI Kit](https://zenora-21.vercel.app/charts) · [Docs](https://zenora-21.vercel.app/docs) · [MCP](https://zenora-21.vercel.app/mcp)
 
 111 components: galleries, menus, page transitions, scroll effects, text animations, charts and widgets. Every one is a **single self-contained file** with no runtime dependency on Zenora UI itself. Once it is in your repo, it is your code — edit it however you like.
 
@@ -22,7 +22,7 @@ npx zenora-ui-registry@latest add aurora-login-card
 | Option | Default | What it does |
 |---|---|---|
 | `-d, --dir <path>` | `components/zenora-ui` | Where to write the component |
-| `-r, --registry <url>` | `https://zenora-ui-cyan.vercel.app` | Pull from a different registry |
+| `-r, --registry <url>` | `https://zenora-21.vercel.app` | Pull from a different registry |
 | `-y, --yes` | off | Overwrite existing files without asking |
 
 ### 2. MCP server — let your agent do it
@@ -30,7 +30,7 @@ npx zenora-ui-registry@latest add aurora-login-card
 Zenora UI ships an MCP server, so Claude Code, Cursor, Claude Desktop, or any MCP client can search the catalogue and pull source straight into your project.
 
 ```bash
-claude mcp add --transport http zenora-ui https://zenora-ui-cyan.vercel.app/api/mcp
+claude mcp add --transport http zenora-ui https://zenora-21.vercel.app/api/mcp
 ```
 
 For clients that use a config file:
@@ -40,7 +40,7 @@ For clients that use a config file:
   "mcpServers": {
     "zenora-ui": {
       "type": "http",
-      "url": "https://zenora-ui-cyan.vercel.app/api/mcp"
+      "url": "https://zenora-21.vercel.app/api/mcp"
     }
   }
 }
@@ -69,8 +69,8 @@ Open any component's page, tune it with the live controls, then copy the configu
 The same catalogue over plain HTTP, if you would rather not use MCP.
 
 ```bash
-curl https://zenora-ui-cyan.vercel.app/api/components
-curl https://zenora-ui-cyan.vercel.app/api/components/aurora-login-card
+curl https://zenora-21.vercel.app/api/components
+curl https://zenora-21.vercel.app/api/components/aurora-login-card
 ```
 
 - `GET /api/components` → `{ count, components: [{ slug, name, category, description, props }] }`

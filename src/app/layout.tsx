@@ -114,7 +114,7 @@ const fontVars = [
   .join(" ");
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://zenora-ui-cyan.vercel.app"),
+  metadataBase: new URL("https://zenora-21.vercel.app"),
   title: "Zenora UI | Premium Open-Source Animated component library",
   description:
     "Premium Open-Source Animated Component Library Platform for React & Next.js. Build stunning, interactive UIs powered by GSAP, Framer Motion, and Three.js.",
