@@ -1,5 +1,5 @@
 import { Suspense } from "react";
-import Header from "@/components/layout/Header";
+import Header from "@/components/landing/layout/Header";
 import Explorer from "@/components/catalog/Explorer";
 import { buildOriginalEntries } from "@/lib/originalEntries";
 import { CHARTS_PAGE_CATEGORIES } from "@/lib/types";

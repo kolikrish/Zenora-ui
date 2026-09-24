@@ -4,7 +4,7 @@ import { useMemo, useState } from "react";
 import Link from "next/link";
 import { motion } from "motion/react";
 import { ArrowRight, Check, SlidersHorizontal, Sparkles, Terminal } from "lucide-react";
-import Sidebar from "@/components/layout/Sidebar";
+import Sidebar from "@/components/landing/layout/Sidebar";
 import type { ComponentEntry, SortKey } from "@/lib/types";
 
 function CodeBlock({ children }: { children: string }) {

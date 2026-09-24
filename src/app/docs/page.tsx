@@ -1,4 +1,4 @@
-import Header from "@/components/layout/Header";
+import Header from "@/components/landing/layout/Header";
 import DocsIntro from "@/components/docs/DocsIntro";
 import { buildOriginalEntries } from "@/lib/originalEntries";
 

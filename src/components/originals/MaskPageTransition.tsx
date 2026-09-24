@@ -195,16 +195,16 @@ function textTweens(pattern: MaskPattern) {
 export default function MaskPageTransition({
   pattern = "horizontal-blinds",
   images = DEFAULT_IMAGES,
-  navLabels = ["Home", "Journal", "Studio", "Contact"],
-  titles = ["Quiet\nHighlands", "Northern\nLights", "First\nSunrise", "Golden\nHills"],
-  eyebrow = "Page transition",
+  navLabels = ["Explore", "Discover", "Journey", "Escape"],
+  titles = ["Vast\nHorizons", "Hidden\nRealms", "Silent\nEchoes", "Fading\nLight"],
+  eyebrow = "Visual experience",
   descriptions = [
-    "Each page is revealed through a mask that opens in strips or cells, so moving between pages feels like turning a slide rather than loading a screen.",
-    "A green sky drifts over the tree line. The mask opens piece by piece, and the headline wipes in once the picture is almost whole.",
-    "Morning light spills across the valley. Every link runs the same pattern, so the whole site keeps one rhythm as you move through it.",
-    "Rolling hills under a heavy sky. Pick a pattern in the settings and every page change uses it, including the very first one on load.",
+    "Immerse yourself in a journey through striking landscapes and unexplored territories.",
+    "Uncover the beauty of the unknown, where every detail tells a unique story.",
+    "Listen to the quiet moments captured in time, echoing through the vastness.",
+    "Watch as the day slowly transitions into night, painting the sky with vibrant colors.",
   ],
-  brand = "Northbound",
+  brand = "Lumina",
   duration = 1.8,
   brightness = 80,
   background = "#000000",
@@ -446,19 +446,19 @@ export default function MaskPageTransition({
             ref={(node) => {
               textRefs.current[i] = node;
             }}
-            className="absolute uppercase"
-            style={{ left: "3cqw", right: "3cqw", top: "3cqw", clipPath: "inset(100% 0 0 0)" }}
+            className="absolute inset-0 flex flex-col items-center justify-center uppercase text-center"
+            style={{ padding: "3cqw", clipPath: "inset(100% 0 0 0)" }}
           >
             <h2
               className="whitespace-pre-line"
-              style={{ marginTop: "10cqh", fontSize: `calc(clamp(34px, 6.8cqw, 150px) * ${scale})`, letterSpacing: "-0.025em", lineHeight: 0.85 }}
+              style={{ fontSize: `calc(clamp(34px, 6.8cqw, 150px) * ${scale})`, letterSpacing: "-0.025em", lineHeight: 0.85 }}
             >
               {titles[i % Math.max(1, titles.length)] ?? ""}
             </h2>
-            <p style={{ marginTop: "6cqw", fontSize: `calc(clamp(11px, 1.067cqw, 18px) * ${scale})`, letterSpacing: "0.24em" }}>{eyebrow}</p>
+            <p style={{ marginTop: "3cqw", fontSize: `calc(clamp(11px, 1.067cqw, 18px) * ${scale})`, letterSpacing: "0.24em" }}>{eyebrow}</p>
             <span
               className="block normal-case"
-              style={{ marginTop: "2cqw", width: "clamp(180px, 22cqw, 380px)", fontSize: `calc(clamp(11px, 0.95cqw, 14px) * ${scale})`, lineHeight: 1.8 }}
+              style={{ marginTop: "1.5cqw", width: "clamp(220px, 28cqw, 480px)", fontSize: `calc(clamp(11px, 0.95cqw, 14px) * ${scale})`, lineHeight: 1.8 }}
             >
               {descriptions[i % Math.max(1, descriptions.length)] ?? ""}
             </span>

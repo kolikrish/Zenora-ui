@@ -1,4 +1,4 @@
-import Header from "@/components/layout/Header";
+import Header from "@/components/landing/layout/Header";
 import McpSetup from "@/components/docs/McpSetup";
 import { ORIGINALS } from "@/lib/originalControls";
 import { ORIGINAL_SOURCE_FILES } from "@/lib/originalSources";

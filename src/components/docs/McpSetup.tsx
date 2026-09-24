@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { Check, Copy, Terminal } from "lucide-react";
-import { Footer } from "@/components/layout/Footer";
+import { Footer } from "@/components/landing/layout/Footer";
 
 const SITE_URL = "https://zenora-21.vercel.app";
 
@@ -34,7 +34,7 @@ function CopyButton({ text, label = "Copy" }: { text: string; label?: string }) 
           await navigator.clipboard.writeText(text);
           setCopied(true);
           setTimeout(() => setCopied(false), 1500);
-        } catch {}
+        } catch { }
       }}
       className="flex items-center gap-1.5 text-xs border border-border rounded-pills px-2.5 py-1.5 text-pearl hover:border-pearl/40 shrink-0 transition-colors"
     >
@@ -73,100 +73,100 @@ export default function McpSetup({ componentCount }: { componentCount: number })
   return (
     <>
       <div className="max-w-3xl mx-auto w-full px-6 py-10">
-      <h1 className="text-3xl font-display font-medium tracking-tight text-chalk mb-2">
-        Zenora UI MCP Server
-      </h1>
-      <p className="text-sm text-pearl leading-relaxed mb-8 max-w-2xl">
-        Connect Zenora UI to Claude, Cursor, or any MCP-compatible client. Your agent can then search
-        all {componentCount} animated components and pull their full React + TypeScript source
-        directly into your project, with no copy-pasting from the browser.
-      </p>
-
-      <section className="border border-border rounded-cards p-5 mb-5">
-        <h2 className="text-sm font-semibold text-chalk mb-1">Claude Code</h2>
-        <p className="text-xs text-muted mb-3">Add the server with a single command.</p>
-        <CommandRow command={`claude mcp add --transport http zenora-ui ${url}`} />
-      </section>
-
-      <section className="border border-border rounded-cards p-5 mb-5">
-        <div className="flex items-center justify-between mb-1">
-          <h2 className="text-sm font-semibold text-chalk">Cursor, Claude Desktop & others</h2>
-          <CopyButton text={config} label="Copy config" />
-        </div>
-        <p className="text-xs text-muted mb-3">
-          Add this to your client&apos;s MCP configuration file.
+        <h1 className="text-3xl font-display font-medium tracking-tight text-chalk mb-2">
+          Zenora UI MCP Server
+        </h1>
+        <p className="text-sm text-pearl leading-relaxed mb-8 max-w-2xl">
+          Connect Zenora UI to Claude, Cursor, or any MCP-compatible client. Your agent can then search
+          all {componentCount} animated components and pull their full React + TypeScript source
+          directly into your project, with no copy-pasting from the browser.
         </p>
-        <pre className="bg-panel border border-border-soft rounded-small p-3.5 text-[11px] font-mono text-pearl overflow-x-auto no-scrollbar">
-          {config}
-        </pre>
-      </section>
 
-      <section className="border border-border rounded-cards p-5 mb-5">
-        <h2 className="text-sm font-semibold text-chalk mb-1">Endpoint</h2>
-        <p className="text-xs text-muted mb-3">
-          Streamable HTTP transport. A GET returns a small status payload you can check in a browser.
-        </p>
-        <div className="flex items-center gap-2 bg-panel border border-border-soft rounded-small px-3 py-2.5">
-          <code className="flex-1 min-w-0 text-xs font-mono text-accent overflow-x-auto whitespace-pre no-scrollbar">
-            {url}
-          </code>
-          <CopyButton text={url} />
-        </div>
-      </section>
+        <section className="border border-border rounded-cards p-5 mb-5">
+          <h2 className="text-sm font-semibold text-chalk mb-1">Claude Code</h2>
+          <p className="text-xs text-muted mb-3">Add the server with a single command.</p>
+          <CommandRow command={`claude mcp add --transport http zenora-ui ${url}`} />
+        </section>
 
-      <section className="border border-border rounded-cards p-5 mb-5">
-        <h2 className="text-sm font-semibold text-chalk mb-4">Available tools</h2>
-        <div className="flex flex-col divide-y divide-border-soft">
-          {TOOLS.map((t) => (
-            <div key={t.name} className="py-3 first:pt-0 last:pb-0">
-              <div className="flex items-baseline gap-2 mb-1">
-                <code className="text-accent font-mono text-xs">{t.name}</code>
-                <code className="text-muted font-mono text-[11px]">({t.args})</code>
+        <section className="border border-border rounded-cards p-5 mb-5">
+          <div className="flex items-center justify-between mb-1">
+            <h2 className="text-sm font-semibold text-chalk">Cursor, Claude Desktop & others</h2>
+            <CopyButton text={config} label="Copy config" />
+          </div>
+          <p className="text-xs text-muted mb-3">
+            Add this to your client&apos;s MCP configuration file.
+          </p>
+          <pre className="bg-panel border border-border-soft rounded-small p-3.5 text-[11px] font-mono text-pearl overflow-x-auto no-scrollbar">
+            {config}
+          </pre>
+        </section>
+
+        <section className="border border-border rounded-cards p-5 mb-5">
+          <h2 className="text-sm font-semibold text-chalk mb-1">Endpoint</h2>
+          <p className="text-xs text-muted mb-3">
+            Streamable HTTP transport. A GET returns a small status payload you can check in a browser.
+          </p>
+          <div className="flex items-center gap-2 bg-panel border border-border-soft rounded-small px-3 py-2.5">
+            <code className="flex-1 min-w-0 text-xs font-mono text-accent overflow-x-auto whitespace-pre no-scrollbar">
+              {url}
+            </code>
+            <CopyButton text={url} />
+          </div>
+        </section>
+
+        <section className="border border-border rounded-cards p-5 mb-5">
+          <h2 className="text-sm font-semibold text-chalk mb-4">Available tools</h2>
+          <div className="flex flex-col divide-y divide-border-soft">
+            {TOOLS.map((t) => (
+              <div key={t.name} className="py-3 first:pt-0 last:pb-0">
+                <div className="flex items-baseline gap-2 mb-1">
+                  <code className="text-accent font-mono text-xs">{t.name}</code>
+                  <code className="text-muted font-mono text-[11px]">({t.args})</code>
+                </div>
+                <p className="text-xs text-pearl leading-relaxed">{t.description}</p>
               </div>
-              <p className="text-xs text-pearl leading-relaxed">{t.description}</p>
-            </div>
-          ))}
-        </div>
-      </section>
+            ))}
+          </div>
+        </section>
 
-      <section className="border border-border rounded-cards p-5 mb-5">
-        <h2 className="text-sm font-semibold text-chalk mb-3">Try it</h2>
-        <p className="text-xs text-muted mb-2">Once connected, ask your agent things like:</p>
-        <ul className="space-y-2">
-          {[
-            "What animated components are available in Zenora UI?",
-            "Find me a scroll-driven text reveal and add it to my landing page.",
-            "Pull in the Luma Login Card component and wire it up with my own images.",
-          ].map((q) => (
-            <li key={q} className="text-sm text-pearl flex gap-2">
-              <span className="text-muted shrink-0">·</span>
-              <span className="italic">&ldquo;{q}&rdquo;</span>
-            </li>
-          ))}
-        </ul>
-      </section>
+        <section className="border border-border rounded-cards p-5 mb-5">
+          <h2 className="text-sm font-semibold text-chalk mb-3">Try it</h2>
+          <p className="text-xs text-muted mb-2">Once connected, ask your agent things like:</p>
+          <ul className="space-y-2">
+            {[
+              "What animated components are available in Zenora UI?",
+              "Find me a scroll-driven text reveal and add it to my landing page.",
+              "Pull in the Luma Login Card component and wire it up with my own images.",
+            ].map((q) => (
+              <li key={q} className="text-sm text-pearl flex gap-2">
+                <span className="text-muted shrink-0">·</span>
+                <span className="italic">&ldquo;{q}&rdquo;</span>
+              </li>
+            ))}
+          </ul>
+        </section>
 
-      <section className="border border-border rounded-cards p-5 mb-5">
-        <h2 className="text-sm font-semibold text-chalk mb-1">Prefer a CLI?</h2>
-        <p className="text-xs text-muted mb-3">
-          The same registry backs the command line, if you would rather add components yourself.
-        </p>
-        <div className="space-y-2">
-          <CommandRow command="npx zenora-ui-registry@latest list" />
-          <CommandRow command="npx zenora-ui-registry@latest add luma-login-card" />
-        </div>
-      </section>
+        <section className="border border-border rounded-cards p-5 mb-5">
+          <h2 className="text-sm font-semibold text-chalk mb-1">Prefer a CLI?</h2>
+          <p className="text-xs text-muted mb-3">
+            The same registry backs the command line, if you would rather add components yourself.
+          </p>
+          <div className="space-y-2">
+            <CommandRow command="npx zenora-ui-registry@latest list" />
+            <CommandRow command="npx zenora-ui-registry@latest add luma-login-card" />
+          </div>
+        </section>
 
-      <section className="border border-border rounded-cards p-5 mb-10">
-        <h2 className="text-sm font-semibold text-chalk mb-1">REST alternative</h2>
-        <p className="text-xs text-muted mb-3">
-          The same catalogue is available over plain HTTP if you would rather not use MCP.
-        </p>
-        <div className="space-y-2">
-          <CommandRow command={`curl ${origin}/api/components`} />
-          <CommandRow command={`curl ${origin}/api/components/luma-login-card`} />
-        </div>
-      </section>
+        <section className="border border-border rounded-cards p-5 mb-10">
+          <h2 className="text-sm font-semibold text-chalk mb-1">REST alternative</h2>
+          <p className="text-xs text-muted mb-3">
+            The same catalogue is available over plain HTTP if you would rather not use MCP.
+          </p>
+          <div className="space-y-2">
+            <CommandRow command={`curl ${origin}/api/components`} />
+            <CommandRow command={`curl ${origin}/api/components/luma-login-card`} />
+          </div>
+        </section>
 
       </div>
       <Footer />

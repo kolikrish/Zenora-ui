@@ -15,10 +15,10 @@ import {
   X,
 } from "lucide-react";
 import ComponentDelivery from "./ComponentDelivery";
-import Sidebar from "@/components/layout/Sidebar";
+import Sidebar from "@/components/landing/layout/Sidebar";
 import ComponentActions from "./ComponentActions";
-import Header from "@/components/layout/Header";
-import { Footer } from "@/components/layout/Footer";
+import Header from "@/components/landing/layout/Header";
+import { Footer } from "@/components/landing/layout/Footer";
 import { getOriginal, getOriginalDefaults } from "@/lib/originalControls";
 import { ORIGINAL_COMPONENTS } from "@/components/originals";
 import { generateUsageSnippet } from "@/lib/usageSnippet";
@@ -165,95 +165,94 @@ export default function OriginalDetailView({
             each component drew along its top edge. ── */}
         <div className="relative w-full h-[calc(100dvh-5rem)] md:h-screen bg-void overflow-hidden flex flex-col">
           <div className="relative z-10 shrink-0 flex items-center justify-between gap-2 px-3 sm:px-4 py-2.5 sm:py-3 border-b border-white/10 bg-void">
-          {/* Left: back to the grid + component name */}
-          <div className="flex items-center gap-2 min-w-0 flex-1">
-            <button
-              onClick={() => setMobileFiltersOpen(true)}
-              className="hidden md:flex lg:hidden items-center gap-1.5 p-2 rounded-pills bg-black/60 backdrop-blur border border-white/10 text-white/80 hover:text-white shrink-0"
-              aria-label="Browse components"
-            >
-              <SlidersHorizontal size={14} />
-            </button>
-            <Link
-              href={
-                CHARTS_PAGE_CATEGORIES.includes(entry.category)
-                  ? `/charts${entry.category === CHARTS_PAGE_CATEGORIES[0] ? "" : `?category=${encodeURIComponent(entry.category)}`}`
-                  : "/components"
-              }
-              className="flex md:hidden lg:flex items-center gap-1.5 p-2 rounded-pills bg-black/60 backdrop-blur border border-white/10 text-white/80 hover:text-white shrink-0"
-              aria-label="Back to components"
-            >
-              <ChevronLeft size={14} />
-            </Link>
-            <span className="flex min-w-0 items-center gap-2 text-[13px] sm:text-sm text-white/90 sm:bg-black/60 sm:backdrop-blur sm:border sm:border-white/10 rounded-pills sm:px-3 py-1.5">
-              <span className="truncate">{entry.name}</span>
-              <span className="hidden sm:inline text-white/40 shrink-0">·</span>
-              <span className="hidden sm:inline text-white/50 shrink-0">{entry.category}</span>
-            </span>
-          </div>
-
-          {/* Right: a single Code/Preview toggle, Reset, and the
-              share/copy-for-AI actions all share one pill. */}
-          <div className="shrink-0 flex items-center gap-0.5 sm:gap-1 bg-black/60 backdrop-blur border border-white/10 rounded-pills p-1">
-            <button
-              onClick={() => setTab(tab === "preview" ? "code" : "preview")}
-              aria-label={tab === "preview" ? "Show code" : "Show preview"}
-              className="flex items-center gap-1.5 p-2 sm:px-3 sm:py-1.5 rounded-pills text-sm text-white/60 hover:text-white/90 transition-colors"
-            >
-              {tab === "preview" ? <Code2 size={14} /> : <EyeIcon size={14} />}
-              <span className="hidden sm:inline">{tab === "preview" ? "Code" : "Preview"}</span>
-            </button>
-            {tab === "preview" && (
+            {/* Left: back to the grid + component name */}
+            <div className="flex items-center gap-2 min-w-0 flex-1">
               <button
-                onClick={() => setReplayKey((k) => k + 1)}
-                className="p-2 rounded-pills text-white/60 hover:text-white/90 transition-colors"
-                aria-label="Reset"
+                onClick={() => setMobileFiltersOpen(true)}
+                className="hidden md:flex lg:hidden items-center gap-1.5 p-2 rounded-pills bg-black/60 backdrop-blur border border-white/10 text-white/80 hover:text-white shrink-0"
+                aria-label="Browse components"
               >
-                <RotateCw size={14} />
+                <SlidersHorizontal size={14} />
               </button>
-            )}
-            <span className="hidden sm:block w-px h-5 bg-white/10 mx-0.5" />
-            <button
-              onClick={openDetails}
-              aria-pressed={detailsOpen}
-              aria-label="Component details"
-              title="Component details"
-              className="p-2 rounded-pills text-white/60 hover:text-white/90 transition-colors"
-            >
-              <PanelRightOpen size={14} />
-            </button>
-            <span className="hidden sm:block w-px h-5 bg-white/10 mx-0.5" />
-            <div className="[&_button]:border-white/10 [&_button]:text-white/70 [&_button:hover]:text-white [&_button:hover]:border-white/30 [&_[role=menu]]:bg-charcoal">
-              <ComponentActions entry={entry} snippet={snippet} compact />
+              <Link
+                href={
+                  CHARTS_PAGE_CATEGORIES.includes(entry.category)
+                    ? `/charts${entry.category === CHARTS_PAGE_CATEGORIES[0] ? "" : `?category=${encodeURIComponent(entry.category)}`}`
+                    : "/components"
+                }
+                className="flex md:hidden lg:flex items-center gap-1.5 p-2 rounded-pills bg-black/60 backdrop-blur border border-white/10 text-white/80 hover:text-white shrink-0"
+                aria-label="Back to components"
+              >
+                <ChevronLeft size={14} />
+              </Link>
+              <span className="flex min-w-0 items-center gap-2 text-[13px] sm:text-sm text-white/90 sm:bg-black/60 sm:backdrop-blur sm:border sm:border-white/10 rounded-pills sm:px-3 py-1.5">
+                <span className="truncate">{entry.name}</span>
+                <span className="hidden sm:inline text-white/40 shrink-0">·</span>
+                <span className="hidden sm:inline text-white/50 shrink-0">{entry.category}</span>
+              </span>
             </div>
-          </div>
+
+            {/* Right: a single Code/Preview toggle, Reset, and the
+              share/copy-for-AI actions all share one pill. */}
+            <div className="shrink-0 flex items-center gap-0.5 sm:gap-1 bg-black/60 backdrop-blur border border-white/10 rounded-pills p-1">
+              <button
+                onClick={() => setTab(tab === "preview" ? "code" : "preview")}
+                aria-label={tab === "preview" ? "Show code" : "Show preview"}
+                className="flex items-center gap-1.5 p-2 sm:px-3 sm:py-1.5 rounded-pills text-sm text-white/60 hover:text-white/90 transition-colors"
+              >
+                {tab === "preview" ? <Code2 size={14} /> : <EyeIcon size={14} />}
+                <span className="hidden sm:inline">{tab === "preview" ? "Code" : "Preview"}</span>
+              </button>
+              {tab === "preview" && (
+                <button
+                  onClick={() => setReplayKey((k) => k + 1)}
+                  className="p-2 rounded-pills text-white/60 hover:text-white/90 transition-colors"
+                  aria-label="Reset"
+                >
+                  <RotateCw size={14} />
+                </button>
+              )}
+              <span className="hidden sm:block w-px h-5 bg-white/10 mx-0.5" />
+              <button
+                onClick={openDetails}
+                aria-pressed={detailsOpen}
+                aria-label="Component details"
+                title="Component details"
+                className="p-2 rounded-pills text-white/60 hover:text-white/90 transition-colors"
+              >
+                <PanelRightOpen size={14} />
+              </button>
+              <span className="hidden sm:block w-px h-5 bg-white/10 mx-0.5" />
+              <div className="[&_button]:border-white/10 [&_button]:text-white/70 [&_button:hover]:text-white [&_button:hover]:border-white/30 [&_[role=menu]]:bg-charcoal">
+                <ComponentActions entry={entry} snippet={snippet} compact />
+              </div>
+            </div>
           </div>
 
           <div className="relative flex-1 min-h-0 overflow-hidden">
-          {tab === "preview" ? (
-            Comp && (
-              <DesktopFrame lifted={false}>
-                {/* Its own boundary, so the page around it never blanks while the
+            {tab === "preview" ? (
+              Comp && (
+                <DesktopFrame lifted={false}>
+                  {/* Its own boundary, so the page around it never blanks while the
                     component's code is loading. */}
-                <Suspense fallback={null}>
-                  <Comp key={replayKey} {...params} />
-                </Suspense>
-              </DesktopFrame>
-            )
-          ) : (
-            <pre className="w-full h-full overflow-auto p-6 text-xs leading-relaxed text-white/80 font-mono whitespace-pre bg-[#0a0a0b]">
-              {snippet}
-            </pre>
-          )}
+                  <Suspense fallback={null}>
+                    <Comp key={replayKey} {...params} />
+                  </Suspense>
+                </DesktopFrame>
+              )
+            ) : (
+              <pre className="w-full h-full overflow-auto p-6 text-xs leading-relaxed text-white/80 font-mono whitespace-pre bg-[#0a0a0b]">
+                {snippet}
+              </pre>
+            )}
           </div>
 
           {/* Details: slides in over the preview from the right, holding the
               info that used to live below the fold — the page never needs to
               scroll past the component now. */}
           <div
-            className={`absolute top-0 right-0 bottom-0 z-20 w-[420px] max-w-[calc(100%-2.5rem)] border-l border-white/10 bg-black/80 backdrop-blur-xl shadow-[-20px_0_60px_-12px_rgba(0,0,0,0.7)] transition-transform duration-300 ease-out ${
-              detailsOpen ? "translate-x-0" : "translate-x-full"
-            }`}
+            className={`absolute top-0 right-0 bottom-0 z-20 w-[420px] max-w-[calc(100%-2.5rem)] border-l border-white/10 bg-black/80 backdrop-blur-xl shadow-[-20px_0_60px_-12px_rgba(0,0,0,0.7)] transition-transform duration-300 ease-out ${detailsOpen ? "translate-x-0" : "translate-x-full"
+              }`}
           >
             <div className="flex h-full flex-col">
               <div className="flex items-center gap-2 px-4 py-3.5 border-b border-white/10 shrink-0">

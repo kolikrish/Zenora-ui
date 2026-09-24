@@ -9,7 +9,7 @@ import CircleGooey from "./CircleGooey";
 import Horizon from "./Horizon";
 import { Pricing } from "./pricing";
 import { FAQ } from "./faq";
-import { Footer } from "../layout/Footer";
+import { Footer } from "./layout/Footer";
 import { SmoothScroll } from "@/components/smooth-scroll";
 
 export default function Landing({

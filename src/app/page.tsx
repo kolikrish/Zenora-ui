@@ -1,4 +1,4 @@
-import Header from "@/components/layout/Header";
+import Header from "@/components/landing/layout/Header";
 import Landing from "@/components/landing/Landing";
 import { buildOriginalEntries } from "@/lib/originalEntries";
 import { CHARTS_PAGE_CATEGORIES } from "@/lib/types";

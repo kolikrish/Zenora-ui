@@ -13,7 +13,7 @@ const DEFAULT_IMAGES = Array.from({ length: 5 }, (_, i) => `/falling-image-trail
  */
 export default function FallingImageTrail({
   images = DEFAULT_IMAGES,
-  lines = ["Wave your cursor to drop", "pictures that tumble down"],
+  lines = ["Leave a trail", "of floating memories"],
   background = "#121212",
   textColor = "#f1f1f1",
   mutedColor = "#999999",
@@ -242,11 +242,11 @@ export default function FallingImageTrail({
       style={{ background, color: textColor, fontFamily, containerType: "size" }}
     >
       <p
-        className="pointer-events-none absolute left-1/2 top-1/2 flex -translate-x-1/2 -translate-y-1/2 flex-col items-center text-center font-medium"
+        className="pointer-events-none absolute bottom-[6cqw] left-[6cqw] flex flex-col font-medium"
         style={{
           fontSize: `calc(min(60px, 5.6cqw) * ${textScale / 100})`,
-          lineHeight: 1.3,
-          letterSpacing: "-0.03em",
+          lineHeight: 1.1,
+          letterSpacing: "-0.02em",
         }}
       >
         {lines.map((line, i) => (

@@ -1,4 +1,4 @@
-import Header from "@/components/layout/Header";
+import Header from "@/components/landing/layout/Header";
 import InteractionDnaStudio from "@/components/dna/InteractionDnaStudio";
 
 export const metadata = {

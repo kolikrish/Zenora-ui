@@ -4,9 +4,9 @@ import { useMemo, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { BarChart3, Camera, Clapperboard, LayoutGrid, SlidersHorizontal, type LucideIcon } from "lucide-react";
 import { motion } from "motion/react";
-import Sidebar from "@/components/layout/Sidebar";
+import Sidebar from "@/components/landing/layout/Sidebar";
 import ComponentCard from "./ComponentCard";
-import { Footer } from "@/components/layout/Footer";
+import { Footer } from "@/components/landing/layout/Footer";
 import type { ComponentEntry, SortKey } from "@/lib/types";
 
 const SORT_KEYS: SortKey[] = ["trending", "recent", "copied", "recommended"];
@@ -125,9 +125,8 @@ export default function Explorer({
                       role="tab"
                       aria-selected={active}
                       onClick={() => setCategory(tab)}
-                      className={`relative flex cursor-pointer items-center gap-2 px-4 py-2 text-sm font-medium rounded-[8px] transition-colors shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/60 ${
-                        active ? "text-chalk" : "text-muted hover:text-pearl"
-                      }`}
+                      className={`relative flex cursor-pointer items-center gap-2 px-4 py-2 text-sm font-medium rounded-[8px] transition-colors shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/60 ${active ? "text-chalk" : "text-muted hover:text-pearl"
+                        }`}
                     >
                       {active && (
                         <motion.span
@@ -139,9 +138,8 @@ export default function Explorer({
                       {Icon && <Icon size={15} className={`relative ${active ? "text-accent" : ""}`} />}
                       <span className="relative">{tab}</span>
                       <span
-                        className={`relative min-w-5 px-1.5 py-0.5 rounded-[5px] text-[11px] leading-none tabular-nums ${
-                          active ? "bg-accent/15 text-accent" : "bg-card text-muted"
-                        }`}
+                        className={`relative min-w-5 px-1.5 py-0.5 rounded-[5px] text-[11px] leading-none tabular-nums ${active ? "bg-accent/15 text-accent" : "bg-card text-muted"
+                          }`}
                       >
                         {counts[tab] ?? 0}
                       </span>
@@ -166,18 +164,16 @@ export default function Explorer({
               <span className="text-xs text-muted pl-1.5 pr-1 hidden sm:inline">Preview Type:</span>
               <button
                 onClick={() => setPreviewType("live")}
-                className={`p-1.5 rounded-pills transition-colors ${
-                  previewType === "live" ? "bg-slate text-chalk" : "text-muted"
-                }`}
+                className={`p-1.5 rounded-pills transition-colors ${previewType === "live" ? "bg-slate text-chalk" : "text-muted"
+                  }`}
                 title="Animated preview"
               >
                 <Clapperboard size={14} />
               </button>
               <button
                 onClick={() => setPreviewType("still")}
-                className={`p-1.5 rounded-pills transition-colors ${
-                  previewType === "still" ? "bg-slate text-chalk" : "text-muted"
-                }`}
+                className={`p-1.5 rounded-pills transition-colors ${previewType === "still" ? "bg-slate text-chalk" : "text-muted"
+                  }`}
                 title="Still preview"
               >
                 <Camera size={14} />
