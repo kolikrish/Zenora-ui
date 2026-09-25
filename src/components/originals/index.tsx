@@ -14,6 +14,11 @@ const MaskPageTransition = dynamic(() => import("./MaskPageTransition"));
 const CounterLoaderHero = dynamic(() => import("./CounterLoaderHero"));
 const InkRevealCursor = dynamic(() => import("./InkRevealCursor"));
 const ListHoverCards = dynamic(() => import("./ListHoverCards"));
+const LuminaGallery = dynamic(() => import("./lumina-gallery"));
+const PrismVisionGallery = dynamic(() => import("./prism-vision-gallery"));
+const AccessGateway = dynamic(() => import("./AccessGateway"));
+const AsciiImageReveal = dynamic(() => import("./Ascii-image-reveal"));
+const BlobTransition = dynamic(() => import("./BlobTransition"));
 const MagneticCards = dynamic(() => import("./magneticCards"));
 const MonoActivityHeatmap = dynamic(() => import("./mono-charts/MonoActivityHeatmap").then((m) => m.MonoActivityHeatmap));
 const MonoRoundedLineChart = dynamic(() => import("./mono-charts/MonoRoundedLineChart").then((m) => m.MonoRoundedLineChart));
@@ -75,6 +80,11 @@ export const ORIGINAL_COMPONENTS: Record<string, React.ComponentType<any>> = {
   "counter-loader-hero": CounterLoaderHero,
   "ink-reveal-cursor": InkRevealCursor,
   "list-hover-cards": ListHoverCards,
+  "lumina-gallery": LuminaGallery,
+  "prism-vision-gallery": PrismVisionGallery,
+  "access-gateway": AccessGateway,
+  "ascii-image-reveal": AsciiImageReveal,
+  "blob-transition": BlobTransition,
   "magnetic-cards": MagneticCards,
   "mono-activity-heatmap": MonoActivityHeatmap,
   "mono-rounded-spline-line": MonoRoundedLineChart,

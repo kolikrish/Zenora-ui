@@ -18,6 +18,129 @@ export function defaultsFrom(controls: ControlDef[]): Params {
 
 export const ORIGINALS: OriginalEntry[] = [
   {
+    key: "blob-transition",
+    name: "Blob Transition",
+    category: "Transitions",
+    blurb: "Recreates Barba.js style multi-layered overlay transitions entirely in React using GSAP staggered wipes.",
+    features: [
+      "GSAP timeline staggered wipe transitions that cover the screen smoothly",
+      "Dynamic page state switching hidden perfectly behind the transition overlay",
+      "Embedded scoped styles for navigation simulating a real application"
+    ],
+    controls: []
+  },
+  {
+    key: "ascii-image-reveal",
+    name: "ASCII Image Reveal",
+    category: "Gallery",
+    blurb: "A cyberpunk-inspired image reveal effect that samples image brightness into an ASCII grid, scrambling characters dynamically before settling on the final image.",
+    features: [
+      "Canvas-powered image sampling that maps pixel brightness to a custom character set",
+      "Glitchy text scramble animation where denser characters 'roll' before locking in",
+      "Customizable columns, font sizing, and timing for precise retro aesthetics"
+    ],
+    controls: [
+      { key: "images", label: "Images", type: "imageList", default: [
+          "/ascii-reveal/img1.jpg",
+          "/ascii-reveal/img2.jpg",
+          "/ascii-reveal/img3.jpg",
+          "/ascii-reveal/img4.jpg",
+          "/ascii-reveal/img5.jpg"
+        ], description: "List of images to reveal on the grid." },
+      { key: "characters", label: "Character Set", type: "text", default: "........:::=+xX#0369", description: "Characters mapped from light to dark. Everything after the last '.' is considered dense." },
+      { key: "background", label: "Background", type: "color", default: "#111111", description: "Background color of the canvas." },
+      { key: "inkColor", label: "Ink Color", type: "color", default: "#c8c8c8", description: "Color of the ASCII text characters." },
+      { key: "columns", label: "Grid Columns", type: "slider", default: 28, min: 10, max: 100, step: 2, description: "Number of horizontal character columns per image." },
+      { key: "fontSize", label: "Font Size", type: "slider", default: 13, min: 8, max: 32, step: 1, description: "Font size of the ASCII characters in pixels." },
+      { key: "scrambleCount", label: "Scramble Rolls", type: "slider", default: 10, min: 0, max: 40, step: 1, description: "How many random characters to flash before settling on dense pixels." }
+    ],
+  },
+  {
+    key: "access-gateway",
+    name: "Access Gateway",
+    category: "Hero",
+    blurb: "A dramatic cinematic reveal with a futuristic loading ring, custom text staggering, and fluid GSAP clip-path transitions.",
+    features: [
+      "Cinematic loading ring sequence that requires user interaction",
+      "Fluid GSAP clip-path page transitions and staggering text reveals",
+      "Fully responsive typography scaling using CSS math and container queries"
+    ],
+    controls: [
+      { key: "headline", label: "Headline", type: "text", default: "The system is visible", description: "Main headline text revealed after entering." },
+      { key: "buttonLabel", label: "Button Label", type: "text", default: "Click to Enter", description: "Text inside the ring button." },
+      { key: "grantedLabel", label: "Granted Label", type: "text", default: "Access Granted", description: "Text shown when access is granted." },
+      { key: "background", label: "Background", type: "color", default: "#000000", description: "Primary background color." },
+      { key: "foreground", label: "Foreground", type: "color", default: "#ffffff", description: "Primary foreground/text color." },
+      { key: "trackColor", label: "Track Color", type: "color", default: "#2b2b2b", description: "Color of the loader track." },
+      { key: "textScale", label: "Text Scale", type: "slider", default: 100, min: 50, max: 200, step: 5, description: "Scale factor for typography (%)." },
+      { key: "speed", label: "Animation Speed", type: "slider", default: 100, min: 20, max: 300, step: 10, description: "Playback speed percentage for the GSAP timeline." }
+    ],
+  },
+  {
+    key: "prism-vision-gallery",
+    name: "Prism Vision Gallery",
+    category: "Gallery",
+    blurb: "An interactive image gallery featuring smooth physics-driven minimap navigation, custom lerp animation, and touch gesture support.",
+    features: [
+      "Smooth physics-driven minimap navigation",
+      "Custom lerp animation for perfectly fluid movement",
+      "Touch gesture support for mobile responsive layout"
+    ],
+    controls: [
+      { key: "images", label: "Images", type: "imageList", default: [
+          "/lumina-gallery/img1.jpg",
+          "/lumina-gallery/img2.jpg",
+          "/lumina-gallery/img3.jpg",
+          "/lumina-gallery/img4.jpg",
+          "/lumina-gallery/img5.jpg",
+          "/lumina-gallery/img6.jpg",
+          "/lumina-gallery/img7.jpg",
+          "/lumina-gallery/img8.jpg",
+          "/lumina-gallery/img9.jpg",
+          "/lumina-gallery/img10.jpg"
+        ], description: "List of images for the gallery." },
+      { key: "title", label: "Title", type: "text", default: "PRISM VISION", description: "Main title text." },
+      { key: "subtitle", label: "Subtitle", type: "text", default: "Interactive Minimap", description: "Secondary text." },
+      { key: "showInfo", label: "Show Info Overlay", type: "toggle", default: true, description: "Whether to show the title and subtitle." },
+      { key: "activeItemOpacity", label: "Minimap Active Opacity", type: "slider", default: 0.3, min: 0.1, max: 1.0, step: 0.1, description: "Opacity of active items in the minimap." },
+    ],
+  },
+  {
+    key: "lumina-gallery",
+    name: "Lumina 3D Gallery",
+    category: "Gallery",
+    blurb: "A mesmerizing 3D circular carousel gallery that responds to your cursor. Perfect for showcasing photography, art, or product collections with an immersive, high-end museum feel.",
+    features: [
+      "Cards dynamically adjust depth and size based on cursor proximity, creating an immersive 3D effect",
+      "Features a buttery-smooth physics engine with lerping for perfectly fluid movement",
+      "Seamlessly loops around when you drag or hover past the edges",
+      "Interactive title reveals and elegant footer typography for a premium layout"
+    ],
+    controls: [
+      { key: "images", label: "Images", type: "imageList", default: [
+          "/lumina-gallery/img1.jpg",
+          "/lumina-gallery/img2.jpg",
+          "/lumina-gallery/img3.jpg",
+          "/lumina-gallery/img4.jpg",
+          "/lumina-gallery/img5.jpg",
+          "/lumina-gallery/img6.jpg",
+          "/lumina-gallery/img7.jpg",
+          "/lumina-gallery/img8.jpg",
+          "/lumina-gallery/img9.jpg",
+          "/lumina-gallery/img10.jpg"
+        ], description: "List of images for the gallery." },
+      { key: "imageCount", label: "Rendered Count", type: "slider", default: 25, min: 10, max: 40, step: 1, description: "Number of slots in the carousel (images will repeat)." },
+      { key: "radius", label: "Radius", type: "slider", default: 275, min: 100, max: 500, step: 5, description: "The radius of the 3D circular path." },
+      { key: "sensitivity", label: "Sensitivity", type: "slider", default: 500, min: 100, max: 1000, step: 10, description: "How fast the carousel rotates when interacting." },
+      { key: "effectFalloff", label: "Effect Falloff", type: "slider", default: 250, min: 50, max: 500, step: 10, description: "Distance before the cursor's depth effect diminishes." },
+      { key: "cardMoveAmount", label: "Push Depth", type: "slider", default: 50, min: 10, max: 150, step: 5, description: "How far cards are pushed on the Z-axis by the cursor." },
+      { key: "lerpFactor", label: "Smoothing", type: "slider", default: 0.15, min: 0.01, max: 0.3, step: 0.01, description: "Interpolation factor for smooth physics." },
+      { key: "brandName", label: "Brand Name", type: "text", default: "LUMINA ARCHIVE", description: "Main logo or brand text." },
+      { key: "subtitle", label: "Subtitle", type: "text", default: "Collection • Overview", description: "Secondary text under the brand." },
+      { key: "footerLeft", label: "Footer Left", type: "text", default: "© 2026 Lumina Archive", description: "Bottom left footer text." }
+    ],
+  },
+  {
     key: "list-hover-cards",
     name: "List Hover Cards",
     category: "Hover",
