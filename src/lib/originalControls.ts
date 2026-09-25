@@ -94,7 +94,7 @@ export const ORIGINALS: OriginalEntry[] = [
     controls: [
       { key: "size", label: "Cursor Size", type: "slider", default: 100, min: 20, max: 400, step: 10, description: "Base size of the aurora gradient ball." },
       { key: "smoothing", label: "Smoothing", type: "slider", default: 0.12, min: 0.01, max: 1, step: 0.01, description: "How aggressively the cursor interpolates toward the mouse (lower is smoother/laggier)." },
-      { key: "enabled", label: "Enabled", type: "boolean", default: true, description: "Toggle the cursor effect on or off." }
+      { key: "enabled", label: "Enabled", type: "toggle", default: true, description: "Toggle the cursor effect on or off." }
     ]
   },
   {

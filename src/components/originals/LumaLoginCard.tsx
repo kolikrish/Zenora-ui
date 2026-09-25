@@ -214,7 +214,6 @@ export default function LumaLoginCard({
               <SocialButton label={githubLabel} icon={<GithubMark />} />
             </div>
 
-            {/* Rules fade out at the outer edges rather than butting the padding */}
             <div className="my-7 flex items-center gap-4">
               <span className="h-px flex-1 bg-gradient-to-r from-transparent to-gray-200" />
               <span className="text-[10px] uppercase tracking-[0.2em] text-gray-400">or</span>
