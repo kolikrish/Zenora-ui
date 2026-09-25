@@ -296,10 +296,10 @@ function resolutionFor(res: number, w: number, h: number) {
  * Stop, and the ink slowly thins away until the page is clean again.
  */
 export default function InkRevealCursor({
-  headline = "zenora UI",
-  topLeft = "Move to spill the ink.\nEvery stroke hides another page.",
-  bottomLeft = "Animated components for the web",
-  bottomRight = "Ink Reveal — 01",
+  headline = "Zenora UI",
+  topLeft = "Sweep across to paint the void.\nDiscover what lies beneath.",
+  bottomLeft = "Modern interface interactions",
+  bottomRight = "Liquid Reveal — 02",
   revealImage = "",
   background = "#f4f3ef",
   textColor = "#0b0b0b",
@@ -758,7 +758,7 @@ export default function InkRevealCursor({
       style={{ background, color: textColor, fontFamily, containerType: "size" }}
     >
       <p
-        className="absolute left-0 top-0 whitespace-pre-line font-medium leading-tight"
+        className="absolute right-0 top-0 whitespace-pre-line text-right font-medium leading-tight"
         style={{ padding: "2.4cqw 2.6cqw", fontSize: `calc(clamp(12px, 1.3cqw, 18px) * ${scale})` }}
       >
         {topLeft}
@@ -768,9 +768,10 @@ export default function InkRevealCursor({
           {headline}
         </h1>
       </div>
-      <div className="absolute inset-x-0 bottom-0 flex items-end justify-between" style={{ padding: "2.4cqw 2.6cqw", fontSize: small }}>
+      <div className="absolute inset-x-0 bottom-0 flex flex-col items-center justify-center space-y-1 text-center" style={{ padding: "2.4cqw 2.6cqw", fontSize: small }}>
+        <span className="font-medium uppercase tracking-widest opacity-80">{bottomRight}</span>
         <span>{bottomLeft}</span>
-        <span className="font-medium uppercase tracking-wide">{bottomRight}</span>
+        <span className="pt-2 text-[0.8em] opacity-50">✨ Fluid Simulation Engine</span>
       </div>
     </div>
   );

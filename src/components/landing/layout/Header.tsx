@@ -22,9 +22,9 @@ export default function Header({ overlay = false, section }: { overlay?: boolean
 
     const navLinks = [
         { name: "Components", href: "/components" },
-        { name: "Docs", href: "/docs" },
         { name: "UI kit", href: "/charts" },
         { name: "MCP", href: "/mcp"},
+        { name: "Docs", href: "/docs" },
     ]
 
     return (
