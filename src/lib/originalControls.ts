@@ -18,6 +18,59 @@ export function defaultsFrom(controls: ControlDef[]): Params {
 
 export const ORIGINALS: OriginalEntry[] = [
   {
+    key: "list-hover-cards",
+    name: "List Hover Cards",
+    category: "Hover",
+    blurb: "A list of labels that dynamically expand on hover, revealing a secondary italicized label and floating images that follow the cursor.",
+    features: [
+      "Hovering a list item expands its height using fluid spring physics",
+      "Floating images track the cursor with a slight parallax effect",
+      "Labels crossfade gracefully between the bold default text and the italic alternative",
+      "Auto-play mode cycles through the list to demonstrate the interaction"
+    ],
+    controls: [
+      { key: "items", label: "Labels", type: "textList", default: ["Vibrant Spectrum", "Prismatic Dreams", "Chromatic Harmony", "Neon Euphoria", "Kaleidoscope Muse", "Velvet Mirage"], description: "List of labels for the cards." },
+      { key: "bgColor", label: "Background", type: "color", default: "transparent", description: "Container background color." },
+      { key: "textColor", label: "Text Color", type: "color", default: "#ffffff", description: "Color for both default and alt labels." },
+      { key: "growth", label: "Hover Growth", type: "slider", default: 50, min: 10, max: 200, step: 5, description: "How much the hovered item expands." },
+      { key: "fontFamily", label: "Font", type: "font", default: "'Host Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif", description: "Typeface for the main labels." },
+      { key: "textScale", label: "Text Scale", type: "fontScale", default: 100, min: 50, max: 200, step: 10, description: "Relative size of the text." },
+      { key: "speed", label: "Animation Speed", type: "slider", default: 100, min: 10, max: 300, step: 10, description: "Speed of the expand and hover animations." },
+      { key: "autoPlay", label: "Auto Play", type: "toggle", default: false, description: "Cycles through the hover states automatically." }
+    ],
+  },
+  {
+    key: "magnetic-cards",
+    name: "Magnetic Cards",
+    category: "Hover",
+    blurb: "A set of cards that fan out symmetrically and respond to cursor proximity with a smooth, physics-based magnetic push effect.",
+    features: [
+      "Cards arrange themselves in a perfectly symmetrical fan using calculated rotation spreads",
+      "Moving the cursor near the cards pushes them away using spring physics",
+      "Neighboring cards influence each other for a cohesive, organic wave effect",
+      "Cards dynamically tilt and rotate based on mouse velocity and position"
+    ],
+    controls: [
+      { key: "images", label: "Images", type: "imageList", default: [
+          "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=600&auto=format&fit=crop&q=80",
+          "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=600&auto=format&fit=crop&q=80",
+          "https://images.unsplash.com/photo-1517841905240-472988babdf9?w=600&auto=format&fit=crop&q=80",
+          "https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?w=600&auto=format&fit=crop&q=80",
+          "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=600&auto=format&fit=crop&q=80"
+        ], description: "List of images for the cards." },
+      { key: "background", label: "Background", type: "color", default: "transparent", description: "Container background color." },
+      { key: "cardSize", label: "Card Size", type: "slider", default: 260, min: 100, max: 500, step: 10, description: "Size of each card." },
+      { key: "cardSpacing", label: "Card Spacing", type: "slider", default: 187, min: 50, max: 400, step: 1, description: "Horizontal spacing between cards." },
+      { key: "rotationSpread", label: "Rotation Spread", type: "slider", default: 6, min: 0, max: 30, step: 1, description: "Maximum rotation angle at the edges." },
+      { key: "proximityRadius", label: "Proximity Radius", type: "slider", default: 500, min: 100, max: 1000, step: 10, description: "Distance at which cursor pushes cards." },
+      { key: "pushForce", label: "Push Force", type: "slider", default: 10, min: 1, max: 50, step: 1, description: "Strength of the cursor push." },
+      { key: "tiltAmount", label: "Tilt Amount", type: "slider", default: 10, min: 0, max: 50, step: 1, description: "How much cards tilt based on push." },
+      { key: "neighborInfluence", label: "Neighbor Influence", type: "slider", default: 20, min: 0, max: 100, step: 1, description: "How much a card's movement affects its neighbors." },
+      { key: "springStiffness", label: "Spring Stiffness", type: "slider", default: 5, min: 1, max: 50, step: 1, description: "Spring stiffness for returning to rest." },
+      { key: "bounceFriction", label: "Bounce Friction", type: "slider", default: 85, min: 10, max: 99, step: 1, description: "Friction to damp the bounce." }
+    ],
+  },
+  {
     key: "spiral-gallery",
     name: "Spiral Gallery",
     category: "Gallery",

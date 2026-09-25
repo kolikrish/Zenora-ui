@@ -13,6 +13,8 @@ const FallingImageTrail = dynamic(() => import("./FallingImageTrail"));
 const MaskPageTransition = dynamic(() => import("./MaskPageTransition"));
 const CounterLoaderHero = dynamic(() => import("./CounterLoaderHero"));
 const InkRevealCursor = dynamic(() => import("./InkRevealCursor"));
+const ListHoverCards = dynamic(() => import("./ListHoverCards"));
+const MagneticCards = dynamic(() => import("./magneticCards"));
 const MonoActivityHeatmap = dynamic(() => import("./mono-charts/MonoActivityHeatmap").then((m) => m.MonoActivityHeatmap));
 const MonoRoundedLineChart = dynamic(() => import("./mono-charts/MonoRoundedLineChart").then((m) => m.MonoRoundedLineChart));
 const MonoRoundedBarChart = dynamic(() => import("./mono-charts/MonoRoundedBarChart").then((m) => m.MonoRoundedBarChart));
@@ -72,6 +74,8 @@ export const ORIGINAL_COMPONENTS: Record<string, React.ComponentType<any>> = {
   "mask-page-transition": MaskPageTransition,
   "counter-loader-hero": CounterLoaderHero,
   "ink-reveal-cursor": InkRevealCursor,
+  "list-hover-cards": ListHoverCards,
+  "magnetic-cards": MagneticCards,
   "mono-activity-heatmap": MonoActivityHeatmap,
   "mono-rounded-spline-line": MonoRoundedLineChart,
   "mono-rounded-pill-pillars": MonoRoundedBarChart,
