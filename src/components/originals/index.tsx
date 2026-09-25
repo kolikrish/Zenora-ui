@@ -19,6 +19,17 @@ const PrismVisionGallery = dynamic(() => import("./prism-vision-gallery"));
 const AccessGateway = dynamic(() => import("./AccessGateway"));
 const AsciiImageReveal = dynamic(() => import("./Ascii-image-reveal"));
 const BlobTransition = dynamic(() => import("./BlobTransition"));
+const DualStairsTransition = dynamic(() => import("./DualStairsTransition"));
+const HoverNameGallery = dynamic(() => import("./Hover-name-gallery").then(m => m.HoverNameGallery));
+const ImageReveal = dynamic(() => import("./ImageReveal"));
+const NavAnimation = dynamic(() => import("./Nav-animation").then(m => m.NavAnimation));
+const PageTransition = dynamic(() => import("./Page-transition").then(m => m.PageTransition));
+const SwapTransition = dynamic(() => import("./swap-transition"));
+const AuroraCursor = dynamic(() => import("./Aurora-cursor").then(m => m.AuroraCursor));
+const SvgTextHover = dynamic(() => import("./SVG-text-hover").then(m => m.SvgTextHover));
+const ScrollTunnel = dynamic(() => import("./Scroll-tunnel"));
+const SavourScroll = dynamic(() => import("./Savour-scroll").then(m => m.SavourScroll));
+const ImgGallery = dynamic(() => import("./Image-gallery").then(m => m.ImgGallery));
 const MagneticCards = dynamic(() => import("./magneticCards"));
 const MonoActivityHeatmap = dynamic(() => import("./mono-charts/MonoActivityHeatmap").then((m) => m.MonoActivityHeatmap));
 const MonoRoundedLineChart = dynamic(() => import("./mono-charts/MonoRoundedLineChart").then((m) => m.MonoRoundedLineChart));
@@ -85,6 +96,17 @@ export const ORIGINAL_COMPONENTS: Record<string, React.ComponentType<any>> = {
   "access-gateway": AccessGateway,
   "ascii-image-reveal": AsciiImageReveal,
   "blob-transition": BlobTransition,
+  "dual-stairs-transition": DualStairsTransition,
+  "hover-name-gallery": HoverNameGallery,
+  "image-reveal": ImageReveal,
+  "nav-animation": NavAnimation,
+  "page-transition": PageTransition,
+  "swap-transition": SwapTransition,
+  "aurora-cursor": AuroraCursor,
+  "svg-text-hover": SvgTextHover,
+  "scroll-tunnel": ScrollTunnel,
+  "savour-scroll": SavourScroll,
+  "image-gallery": ImgGallery,
   "magnetic-cards": MagneticCards,
   "mono-activity-heatmap": MonoActivityHeatmap,
   "mono-rounded-spline-line": MonoRoundedLineChart,

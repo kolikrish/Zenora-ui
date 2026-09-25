@@ -18,6 +18,181 @@ export function defaultsFrom(controls: ControlDef[]): Params {
 
 export const ORIGINALS: OriginalEntry[] = [
   {
+    key: "image-gallery",
+    name: "Arc Gallery",
+    category: "Galleries",
+    blurb: "An interactive 3D arcing image carousel with fluid lerped scrolling and depth scaling.",
+    features: [
+      "Custom 3D math logic distributing images along a responsive arc with dynamic z-indexing",
+      "Touch and scroll wheel integration with hardware-accelerated fluid lerping",
+      "Dynamic center-focus titles mapped precisely to scroll tracking"
+    ],
+    controls: [
+      { key: "accentColor", label: "Accent Color", type: "color", default: "#ffffff", description: "Color for the active focus title text." }
+    ]
+  },
+  {
+    key: "savour-scroll",
+    name: "Savour Scroll",
+    category: "Galleries",
+    blurb: "A cinematic fluid scrolling gallery using dynamic sine waves, clip-path insets, and precise Lenis smooth scrolling.",
+    features: [
+      "Hardware-accelerated GSAP ScrollTrigger orchestration for buttery framerates",
+      "Dynamic sine-wave mathematical positioning (Base, Flow, Detail waves)",
+      "Integrated Lenis smooth scrolling for luxury inertia-based scroll feel"
+    ],
+    controls: [
+      { key: "totalImages", label: "Total Images", type: "slider", default: 12, min: 4, max: 24, step: 2, description: "Total images spawned into the scroll path." },
+      { key: "clipMax", label: "Clip Max %", type: "slider", default: 20, min: 0, max: 40, step: 1, description: "Maximum percentage of clipping applied to off-center images." },
+      { key: "clipPower", label: "Clip Power", type: "slider", default: 2, min: 0.5, max: 5, step: 0.5, description: "Exponent for the clipping falloff curve." },
+      { key: "imageBaseHeight", label: "Image Base Height", type: "slider", default: 450, min: 200, max: 800, step: 50, description: "Base height of images (automatically responsive scaling)." }
+    ]
+  },
+  {
+    key: "scroll-tunnel",
+    name: "Scroll Tunnel",
+    category: "Galleries",
+    blurb: "A mesmerizing 3D tunnel gallery driven by GSAP ticker and scroll interactions, rendering items in infinite perspective.",
+    features: [
+      "Infinite 3D Z-axis math calculated every frame with GSAP ticker",
+      "Dynamic opacity and visibility culling for performance optimization",
+      "Modular image layers with built-in layout distribution"
+    ],
+    controls: [
+      { key: "totalImages", label: "Total Images", type: "slider", default: 12, min: 4, max: 32, step: 4, description: "Number of images rendered in the tunnel loops." },
+      { key: "scrollSpeed", label: "Scroll Speed", type: "slider", default: 2, min: 0.5, max: 10, step: 0.5, description: "Speed multiplier for mouse wheel scrolling." },
+      { key: "layerGap", label: "Layer Gap", type: "slider", default: 2500, min: 500, max: 5000, step: 100, description: "Distance between each Z-indexed layer of images." },
+      { key: "lerp", label: "Lerp Friction", type: "slider", default: 0.07, min: 0.01, max: 0.5, step: 0.01, description: "Linear interpolation factor defining the scroll smoothness." }
+    ]
+  },
+  {
+    key: "svg-text-hover",
+    name: "SVG Text Hover",
+    category: "Typography",
+    blurb: "An interactive, physics-based SVG text animation that scales individual character paths on hover.",
+    features: [
+      "Precision SVG hit-boxing for perfect mouse interactions on complex vector shapes",
+      "GSAP timeline scrubbing for smooth scale interpolation",
+      "Modular letter array format allowing custom vectors for any font/logo"
+    ],
+    controls: [
+      { key: "fillColor", label: "Fill Color", type: "color", default: "#5B23FF", description: "Color of the SVG letter paths." },
+      { key: "hoverScaleY", label: "Hover Scale (Y)", type: "slider", default: 0.3, min: 0.1, max: 2, step: 0.1, description: "Vertical scale multiplier applied to the letter when hovered." },
+      { key: "duration", label: "Animation Duration", type: "slider", default: 0.35, min: 0.1, max: 1.5, step: 0.05, description: "Speed of the scale transition." }
+    ]
+  },
+  {
+    key: "aurora-cursor",
+    name: "Aurora Cursor",
+    category: "Cursors",
+    blurb: "A mesmerizing trailing cursor effect featuring rotating, blurred conic gradients that mimic ambient aurora lights.",
+    features: [
+      "Framer Motion physics smoothing for fluid, lagging cursor trails",
+      "Dynamic stacked conic gradients with screen and overlay blend modes",
+      "Rotating multi-layered aurora layers that dynamically scale into view"
+    ],
+    controls: [
+      { key: "size", label: "Cursor Size", type: "slider", default: 100, min: 20, max: 400, step: 10, description: "Base size of the aurora gradient ball." },
+      { key: "smoothing", label: "Smoothing", type: "slider", default: 0.12, min: 0.01, max: 1, step: 0.01, description: "How aggressively the cursor interpolates toward the mouse (lower is smoother/laggier)." },
+      { key: "enabled", label: "Enabled", type: "boolean", default: true, description: "Toggle the cursor effect on or off." }
+    ]
+  },
+  {
+    key: "swap-transition",
+    name: "Swap Transition",
+    category: "Transitions",
+    blurb: "A fluid 3D scale and slide page transition mimicking classic Barba.js interactions.",
+    features: [
+      "Master GSAP timeline sequentially chaining scale-out and slide-in",
+      "React ref-driven DOM management for simultaneous active and incoming pages",
+      "Embedded responsive styles with seamless color interpolation"
+    ],
+    controls: []
+  },
+  {
+    key: "page-transition",
+    name: "Page Transition",
+    category: "Transitions",
+    blurb: "A smooth multi-column stagger animation that perfectly orchestrates exit and entrance lifecycles between page states.",
+    features: [
+      "Staggered multi-column wiping overlay via synchronized GSAP timelines",
+      "Dynamically styled with Syne and DM Sans Google Fonts",
+      "React state and lifecycle hooks orchestrating flawless 'in-and-out' mounting"
+    ],
+    controls: [
+      { key: "columnCount", label: "Column Count", type: "slider", default: 6, min: 2, max: 20, step: 1, description: "Number of vertical slicing columns used for the wipe." },
+      { key: "accentColor", label: "Accent Color", type: "color", default: "#4f46e5", description: "Color for the wipe columns and active navigation indicators." },
+      { key: "bgColor", label: "Background", type: "color", default: "#faf9f7", description: "Background color of the underlying page." },
+      { key: "textColor", label: "Text Color", type: "color", default: "#1a1a1a", description: "Base typography color for the page content." }
+    ]
+  },
+  {
+    key: "nav-animation",
+    name: "Nav Animation",
+    category: "Navigation",
+    blurb: "A full-screen immersive navigation menu with staggered GSAP background reveals and kinetic split-text entrance animations.",
+    features: [
+      "Staggered multi-layer background scale reveals powered by GSAP timelines",
+      "SplitType line animations for kinetic typography entrances on open",
+      "Responsive grid and flex layouts adapting dynamically to screen sizes"
+    ],
+    controls: [
+      { key: "logo", label: "Logo Text", type: "text", default: "ZENORA", description: "Text for the brand logo in the header." },
+      { key: "accentColor", label: "Accent Color", type: "color", default: "#57cea5", description: "Color for the brand period and the primary background slide layer." },
+      { key: "menuBgColor", label: "Menu Background", type: "color", default: "#084331", description: "The final solid background color of the opened navigation menu." },
+      { key: "logoColor", label: "Logo Color", type: "color", default: "#ffffff", description: "Color of the logo text." }
+    ]
+  },
+  {
+    key: "image-reveal",
+    name: "Image Reveal",
+    category: "Gallery",
+    blurb: "A cyberpunk hardware-accelerated image gallery where slides transition through a scrambled matrix dissolve effect.",
+    features: [
+      "GPU-accelerated Canvas noise and character generation for 60fps scrubbing",
+      "Dynamic mouse wheel, drag pointer, and auto-play scrubbing",
+      "Highly customizable dissolve scatter, grid sizing, and character colors"
+    ],
+    controls: [
+      { key: "images", label: "Images", type: "imageList", default: [
+          "/grid-shutter/img1.jpg",
+          "/grid-shutter/img2.jpg",
+          "/grid-shutter/img3.jpg"
+        ], description: "List of images for the gallery." },
+      { key: "dissolveColor", label: "Dissolve Color", type: "color", default: "#666BFF", description: "Color of the matrix block backgrounds." },
+      { key: "textColor", label: "Text Color", type: "color", default: "#ffffff", description: "Color of the matrix text characters." },
+      { key: "cellSize", label: "Cell Size", type: "slider", default: 16, min: 4, max: 64, step: 2, description: "Pixel size of each grid cell." },
+      { key: "scatterIntensity", label: "Scatter", type: "slider", default: 15, min: 0, max: 100, step: 5, description: "How wide the particles scatter during transition." },
+      { key: "speed", label: "Scrub Speed", type: "slider", default: 100, min: 10, max: 300, step: 10, description: "Speed of the auto-play and scroll-scrub progression." }
+    ]
+  },
+  {
+    key: "hover-name-gallery",
+    name: "Hover Name Gallery",
+    category: "Gallery",
+    blurb: "An interactive portrait gallery where hovering over expanding image cards reveals dynamically staggering, massive typography.",
+    features: [
+      "Framer Motion driven physics for fluid card expansions and layouts",
+      "Staggered, center-out 3D character reveals on hover state changes",
+      "Fully responsive container query scaling from mobile to desktop"
+    ],
+    controls: [
+      { key: "defaultTitle", label: "Default Title", type: "text", default: "DIRECTORS", description: "Text to show when no image is hovered." }
+    ]
+  },
+  {
+    key: "dual-stairs-transition",
+    name: "Dual Stairs Transition",
+    category: "Transitions",
+    blurb: "A dramatic dual-staircase reveal that staggers transition wipe layers from the center outwards, recreating fluid page masking techniques.",
+    features: [
+      "GSAP timeline staggered dual-wipe transitions",
+      "Identical logic & timing to classic Barba.js transition implementation",
+      "Embedded CSS & Tailwind compatible styles in a single standalone file"
+    ],
+    controls: []
+  },
+  {
     key: "blob-transition",
     name: "Blob Transition",
     category: "Transitions",
