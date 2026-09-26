@@ -4,36 +4,38 @@
 
 [zenora-21.vercel.app](https://zenora-21.vercel.app) · [Components](https://zenora-21.vercel.app/components) · [UI Kit](https://zenora-21.vercel.app/charts) · [Docs](https://zenora-21.vercel.app/docs) · [MCP](https://zenora-21.vercel.app/mcp)
 
-111 components: galleries, menus, page transitions, scroll effects, text animations, charts and widgets. Every one is a **single self-contained file** with no runtime dependency on Zenora UI itself. Once it is in your repo, it is your code — edit it however you like.
+**74 production components**: 24 cinematic custom originals and 50 dashboard mono-charts & widgets. Every one is a **single self-contained file** with zero runtime vendor dependency on Zenora UI itself. Once it is in your repository, it is your code — edit, style, and customize it freely.
 
 ---
 
-## Three ways to get a component
+## Three Ways to Get a Component
 
-### 1. CLI
+### 1. CLI (Recommended)
 
 ```bash
 npx zenora-ui-registry@latest list
 npx zenora-ui-registry@latest add luma-login-card
 ```
 
-`add` writes the source into your project, installs the npm packages the component imports (`gsap`, `three`, …) using whichever package manager your lockfile implies, and downloads the images it references into `public/`.
+`add` writes the component file into your project, automatically detects and installs the peer npm packages it imports (`gsap`, `three`, `motion`, `lucide-react`, …) using your project's lockfile, and copies any referenced static media into `public/`.
 
-| Option | Default | What it does |
-|---|---|---|
-| `-d, --dir <path>` | `components/zenora-ui` | Where to write the component |
-| `-r, --registry <url>` | `https://zenora-21.vercel.app` | Pull from a different registry |
-| `-y, --yes` | off | Overwrite existing files without asking |
+| Option | Default | Description |
+| :--- | :--- | :--- |
+| `-d, --dir <path>` | `components/zenora-ui` | Directory where the component will be written |
+| `-r, --registry <url>` | `https://zenora-21.vercel.app` | Pull from a custom or local registry URL |
+| `-y, --yes` | `false` | Overwrite existing files without prompt |
 
-### 2. MCP server — let your agent do it
+---
 
-Zenora UI ships an MCP server, so Claude Code, Cursor, Claude Desktop, or any MCP client can search the catalogue and pull source straight into your project.
+### 2. Model Context Protocol (MCP) — AI Agent Integration
+
+Zenora UI ships a full Model Context Protocol server. Claude Code, Cursor, Windsurf, Claude Desktop, or any MCP client can search the catalog and pull source code directly into your workspace.
 
 ```bash
 claude mcp add --transport http zenora-ui https://zenora-21.vercel.app/api/mcp
 ```
 
-For clients that use a config file:
+For editors configuring `mcpServers` via JSON (`cursor.json`, `claude_desktop_config.json`):
 
 ```json
 {
@@ -46,112 +48,105 @@ For clients that use a config file:
 }
 ```
 
-**Tools exposed:**
+**Exposed MCP Tools:**
 
-| Tool | Arguments | Returns |
-|---|---|---|
-| `list_components` | `category?` | Every component with slug, category, description |
-| `search_components` | `query` | Keyword search across names, categories, descriptions, features |
-| `get_component` | `slug`, `props?` | Full source, prop table, npm dependencies, absolute asset URLs — plus a ready-to-paste usage snippet when you pass `props` |
+| Tool | Arguments | Description |
+| :--- | :--- | :--- |
+| `list_components` | `category?` | Returns every component with slug, category, and description. |
+| `get_component` | `slug`, `props?` | Returns full source code, prop schema, npm dependencies, and asset URLs. Optionally pass customized `props` for a pre-configured snippet. |
 
-Then just ask: *"Find me a scroll-driven text reveal and add it to my landing page."*
+---
 
-A `GET` on the endpoint returns a small status payload you can check in a browser. The transport is streamable HTTP, and CORS is open, so browser-based clients work too.
+### 3. Interactive Sandbox (Browse & Copy)
 
-### 3. Browse and copy
-
-Open any component's page, tune it with the live controls, then copy the configured code, copy the raw source, or download the file.
+Open any component page on [zenora-21.vercel.app/components](https://zenora-21.vercel.app/components), adjust live control knobs (colors, speeds, spreads, image pickers), and copy the configured JSX or download the `.tsx` file directly.
 
 ---
 
 ## REST API
 
-The same catalogue over plain HTTP, if you would rather not use MCP.
+Zenora UI exposes a public, read-only REST catalog over plain HTTP:
 
 ```bash
 curl https://zenora-21.vercel.app/api/components
 curl https://zenora-21.vercel.app/api/components/luma-login-card
+curl https://zenora-21.vercel.app/api/components/luma-login-card?format=file
 ```
 
 - `GET /api/components` → `{ count, components: [{ slug, name, category, description, props }] }`
-- `GET /api/components/<slug>` → the above plus `fileName`, `code`, `dependencies`, `assets`
+- `GET /api/components/<slug>` → Returns source metadata, `fileName`, `code`, `dependencies`, and `assets`
+- `GET /api/components/<slug>?format=file` → Streams the raw `.tsx` file download
 
 ---
 
-## What's in the library
+## Catalog Breakdown
 
-| Category | Count | Examples |
-|---|---:|---|
-| Charts | 52 | Mono chart set and dashboard widgets |
-| Animations | 12 | Magnetic marquee, particle effects |
-| Gallery | 10 | Circular gallery, portrait orbit, grid deformation |
-| Scroll | 9 | Scroll-driven reveals and pinned sequences |
-| Navigation | 8 | Cassette menu, overlay menu |
-| Widgets | 6 | Compact UI kit pieces |
-| Text | 4 | Stroke draw reveal, kinetic type |
-| Background | 3 | Ambient canvas backdrops |
-| Transitions, Hover, Sliders, Forms, 3D | 7 | Page transitions, hover states, orbit slider |
+| Category | Count | Highlights |
+| :--- | :---:| :--- |
+| **Charts & Widgets** | 50 | Mono-chart series, telemetry gauges, sparklines, radar, financial candlesticks |
+| **Galleries & 3D** | 9 | Spiral gallery, Lumina 3D gallery, Prism vision gallery, Scroll tunnel |
+| **Transitions** | 5 | Mask page transition, Blob transition, Dual stairs transition, Swap transition |
+| **Hover & Cards** | 4 | List hover cards, Magnetic cards, Image reveal |
+| **Typography & Reveal** | 2 | SVG text hover, Ascii image reveal |
+| **Navigation & Menus** | 1 | Nav animation with split-type typography |
+| **Forms & Gateways** | 2 | Luma login card, Access gateway |
+| **Physics & Trail** | 1 | Falling image trail with particle physics |
 
 ---
 
-## Running it locally
+## Running Locally
 
 ```bash
+# 1. Install dependencies
 npm install
+
+# 2. Start the local dev server
 npm run dev     # http://localhost:3000
-npm run build   # production build
-npm run lint
-npm run cli     # run the CLI from source
+
+# 3. Typecheck & production build
+npm run build
+
+# 4. Run the local CLI
+npm run cli list
 ```
 
-Requires Node 20+. Built with Next.js 16 (App Router), React 19, Tailwind CSS 4, GSAP, Three.js and Motion.
+**Environment Requirements:**
+- Node.js 20+
+- Next.js 16 (App Router), React 19, Tailwind CSS 4, GSAP, Motion, Three.js, Recharts.
 
 ---
 
-## Project layout
+## Project Layout
 
 ```
-cli/                     zenora-ui-registry CLI (npx zenora-ui-registry add …)
-docs/
-  brand/                 logo source files
-  design-references/     style references used while designing the site
-public/<component>/      images and media used by each component
-src/
-  app/                   routes: /, /components, /components/[slug], /charts (UI Kit),
-                         /docs, /mcp, api/
-    api/mcp/             the MCP server (JSON-RPC over HTTP)
-    api/components/      REST catalogue used by the CLI
-  components/
-    originals/           the component library itself, one file per component
-      index.tsx          lazy registry: slug -> component, loaded on demand
-      slugs.ts           server-safe list of registered slugs
-      mono-charts/       chart and widget components
-    catalog/             grid pages: Explorer, ComponentCard, MediaPreview
-    detail/              component pages: preview, controls, code, install
-    layout/              Header, Footer, Sidebar, Logo
-    landing/             home page sections
-    docs/                /docs and /mcp page content
-    3d-tool/             /3d-tool page content
-    dna/                 Interaction DNA studio
-  lib/
-    originalControls.ts  metadata and live controls for every component
-    originalSources.ts   slug -> source file, used by the CLI and MCP
-    originalEntries.ts   catalog entries built from the metadata
+spark-ui/
+├── cli/                 # Standalone zenora-ui-registry CLI (npx zenora-ui-registry)
+├── docs/                # Architecture, PRD, engineering memory, rules & task backlog
+│   ├── ARCHITECTURE.md  # System architecture & data flow
+│   ├── PRD.md           # Product requirements & scope
+│   ├── MEMORY.md        # Engineering decisions & critical invariants
+│   ├── RULES.md         # Component authoring & code rules
+│   ├── TASKS.md         # Project roadmap & progress tracking
+│   └── design-references/ # Design system tokens & Tailwind v4 themes
+├── public/              # Static media: demo videos, local fonts, component images
+├── src/
+│   ├── app/             # Next.js App Router (/, /components, /charts, /docs, /mcp, api/)
+│   ├── components/      # UI components (catalog, detail sandbox, landing, originals)
+│   │   ├── catalog/     # Component explorer, cards, previews
+│   │   ├── detail/      # Sandbox controls, code tabs, install drawers
+│   │   ├── landing/     # Hero, marquee, about, features, pricing, footer
+│   │   └── originals/   # The 74 animated components (including mono-charts/)
+│   └── lib/             # Data models, control schemas & registry engine
 ```
 
 ---
 
-## Adding a component
+## Contributing
 
-1. Add the file to `src/components/originals/` — keep it self-contained, with no `@/` imports, so it can be copied into any project as-is.
-2. Register it in `originals/index.tsx` and `originals/slugs.ts`.
-3. Add its metadata and controls to `src/lib/originalControls.ts`, and its file name to `src/lib/originalSources.ts`.
-4. Put its images in `public/<component-name>/`.
-
-The controls you declare in step 3 drive the live customizer, the generated usage snippet, the CLI, and the MCP `get_component` prop table — all from that one definition.
+We welcome contributions of new animated components and improvements! Please see [CONTRIBUTING.md](CONTRIBUTING.md) for local setup, authoring guidelines, and the 4-step component registration workflow.
 
 ---
 
 ## License
 
-UNLICENSED. The components are free to copy into your own projects; the site and registry source are not licensed for redistribution.
+[UNLICENSED](package.json). The components are free to copy and use in personal and commercial projects. The site platform and registry branding are not licensed for verbatim redistribution.
