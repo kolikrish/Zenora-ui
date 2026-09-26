@@ -350,11 +350,11 @@ export const ORIGINALS: OriginalEntry[] = [
     ],
     controls: [
       { key: "images", label: "Images", type: "imageList", default: [
-          "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=600&auto=format&fit=crop&q=80",
-          "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=600&auto=format&fit=crop&q=80",
-          "https://images.unsplash.com/photo-1517841905240-472988babdf9?w=600&auto=format&fit=crop&q=80",
-          "https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?w=600&auto=format&fit=crop&q=80",
-          "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=600&auto=format&fit=crop&q=80"
+          "/counter-loader-hero/img1.jpg",
+          "/counter-loader-hero/img2.jpg",
+          "/counter-loader-hero/img3.jpg",
+          "/counter-loader-hero/img4.jpg",
+          "/counter-loader-hero/img5.jpg"
         ], description: "List of images for the cards." },
       { key: "background", label: "Background", type: "color", default: "transparent", description: "Container background color." },
       { key: "cardSize", label: "Card Size", type: "slider", default: 260, min: 100, max: 500, step: 10, description: "Size of each card." },

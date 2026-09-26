@@ -6,7 +6,7 @@ import { ArrowRight } from "lucide-react";
 // Hosted with the site: the original clip lived on Midjourney's CDN, which
 // refuses to serve video to other origins, so the backdrop never loaded.
 const VIDEO_SRC = "/luma-login-card/luma.mp4";
-const VIDEO_POSTER = "/luma-login-card/luma.png";
+const VIDEO_POSTER = "/luma-login-card/luma.jpg";
 
 /**
  * The submit button's rotating rim and its glow are the same conic gradient, so
@@ -160,12 +160,12 @@ export default function LumaLoginCard({
 
       {/* ── Card ── */}
       <div
-        className="relative z-10 flex w-full max-w-[1040px] flex-col overflow-hidden rounded-[2.5rem] border border-gray-200 shadow-[0_30px_80px_-20px_rgba(0,0,0,0.55)] md:min-h-[650px] md:flex-row"
+        className="relative z-10 flex w-full max-w-260 flex-col overflow-hidden rounded-[2.5rem] border border-gray-200 shadow-[0_30px_80px_-20px_rgba(0,0,0,0.55)] md:min-h-162.5 md:flex-row"
         style={{ background: cardBackground }}
       >
         {/* Left: the clip again, this time undimmed */}
         <div
-          className="relative m-2 h-56 shrink-0 overflow-hidden rounded-[2rem] md:h-auto md:w-[45%]"
+          className="relative m-2 h-56 shrink-0 overflow-hidden rounded-4xl md:h-auto md:w-[45%]"
           style={{ background: panelBackground }}
         >
           {videoFailed ? (
@@ -215,9 +215,9 @@ export default function LumaLoginCard({
             </div>
 
             <div className="my-7 flex items-center gap-4">
-              <span className="h-px flex-1 bg-gradient-to-r from-transparent to-gray-200" />
+              <span className="h-px flex-1 bg-linear-to-r from-transparent to-gray-200" />
               <span className="text-[10px] uppercase tracking-[0.2em] text-gray-400">or</span>
-              <span className="h-px flex-1 bg-gradient-to-l from-transparent to-gray-200" />
+              <span className="h-px flex-1 bg-linear-to-l from-transparent to-gray-200" />
             </div>
 
             <form
@@ -241,7 +241,7 @@ export default function LumaLoginCard({
               <button
                 type="submit"
                 aria-label="Continue"
-                className="group/submit relative h-[52px] w-[52px] shrink-0"
+                className="group/submit relative h-13 w-13 shrink-0"
               >
                 <span
                   aria-hidden="true"
@@ -253,7 +253,7 @@ export default function LumaLoginCard({
                   className="absolute inset-0 rounded-full group-hover/submit:animate-spin"
                   style={{ background: CONIC }}
                 />
-                <span className="absolute inset-[3px] flex items-center justify-center rounded-full bg-black transition-shadow group-hover/submit:shadow-[inset_0_2px_8px_rgba(255,255,255,0.25)]">
+                <span className="absolute inset-0.75 flex items-center justify-center rounded-full bg-black transition-shadow group-hover/submit:shadow-[inset_0_2px_8px_rgba(255,255,255,0.25)]">
                   <ArrowRight
                     size={18}
                     className="text-white transition-transform group-hover/submit:translate-x-0.5"

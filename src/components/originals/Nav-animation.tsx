@@ -113,14 +113,6 @@ export const NavAnimation: React.FC<NavAnimationProps> = ({
             style={{ backgroundColor: "#141414" }}
         >
             <style>{`
-                @font-face {
-                    font-family: "Google Sans";
-                    src: url(/assets/fonts/GoogleSans.ttf);
-                }
-                @font-face {
-                    font-family: "Onest";
-                    src: url(/assets/fonts/Onest.ttf);
-                }
                 .nav-items-col a {
                     position: relative;
                 }
