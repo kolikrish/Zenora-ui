@@ -12,7 +12,7 @@ export const HeroSection: React.FC = () => {
           className="group inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/[0.04] border border-white/10 text-xs font-light text-white/80 backdrop-blur-md hover:border-primary/40 hover:bg-white/[0.07] transition-all duration-300 cursor-pointer"
         >
           <Sparkles className="w-3.5 h-3.5 text-primary" />
-          <span className="tracking-wide">Introducing Zenora UI v1.0</span>
+          <span className="tracking-wide">Introducing Zenora UI v2.0</span>
           <ArrowUpRight className="w-3 h-3 text-white/50 group-hover:text-primary group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
         </Link>
 

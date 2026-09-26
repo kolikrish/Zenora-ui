@@ -108,14 +108,12 @@ export function Footer() {
                   </Link>
                 </li>
                 <li>
-                  <a
-                    href="#"
-                    target="_blank"
-                    rel="noopener noreferrer"
+                  <Link
+                    href="/components"
                     className="hover:text-white transition-colors"
                   >
-                    NPM &amp; GitHub
-                  </a>
+                    Components
+                  </Link>
                 </li>
               </ul>
             </div>
@@ -245,13 +243,13 @@ export function Footer() {
 
             <ul className="space-y-3 text-sm text-white/60 font-light pt-2">
               <li>
-                <Link href="/terms" className="hover:text-white transition-colors">
-                  License Agreement
+                <Link href="/legal" className="hover:text-white transition-colors">
+                  Legal Center
                 </Link>
               </li>
               <li>
                 <Link href="/terms" className="hover:text-white transition-colors">
-                  Terms of Service
+                  Terms &amp; License
                 </Link>
               </li>
               <li>
@@ -260,8 +258,8 @@ export function Footer() {
                 </Link>
               </li>
               <li>
-                <Link href="/terms" className="hover:text-white transition-colors">
-                  Refund Policy
+                <Link href="/pro" className="hover:text-white transition-colors">
+                  Pro Plan Terms
                 </Link>
               </li>
             </ul>
@@ -302,16 +300,6 @@ export function Footer() {
               </li>
               <li>
                 <a
-                  href="https://github.com/kolikrish/Zenora-UI"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="hover:text-white transition-colors"
-                >
-                  GitHub
-                </a>
-              </li>
-              <li>
-                <a
                   href="https://www.instagram.com/krishh_koli?igsh=dGt6ZG1qbDJmZHUz"
                   target="_blank"
                   rel="noopener noreferrer"
@@ -335,20 +323,20 @@ export function Footer() {
             <div className="space-y-2 text-sm text-white/60 font-light pt-2">
               <p>
                 <a
-                  href="mailto:support@zenora-ui.dev"
+                  href="mailto:krishkli536@gmail.com"
                   className="hover:text-white transition-colors"
                 >
-                  support@zenora-ui.dev
+                  krishkli536@gmail.com
                 </a>
               </p>
               <p>
                 <a
-                  href="https://github.com/kolikrish/Zenora-UI/issues"
+                  href="https://www.linkedin.com/in/krish-koli-21291a285/"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="hover:text-white transition-colors"
                 >
-                  GitHub Issues &amp; Contact
+                  LinkedIn Profile
                 </a>
               </p>
             </div>

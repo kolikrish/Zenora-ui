@@ -170,7 +170,7 @@ export default function DocsIntro({ allComponents }: { allComponents: ComponentE
 
               <p className="text-sm font-semibold text-chalk mb-2">How to request or contribute a new component?</p>
               <p>
-                Visit the GitHub repository or reach out via LinkedIn to propose new component ideas, report bugs, or submit custom animation code contributions.
+                Reach out via <a href="https://www.linkedin.com/in/krish-koli-21291a285/" target="_blank" rel="noopener noreferrer" className="text-accent hover:underline">LinkedIn</a> or email (<a href="mailto:krishkli536@gmail.com" className="text-accent hover:underline">krishkli536@gmail.com</a>) to propose new component ideas, report bugs, or request custom animation variants.
               </p>
             </Section>
 

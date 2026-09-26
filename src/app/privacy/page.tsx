@@ -1,0 +1,25 @@
+import type { Metadata } from "next";
+import Header from "@/components/landing/layout/Header";
+import { Footer } from "@/components/landing/layout/Footer";
+import { PrivacyPolicy } from "./PrivacyPolicy";
+
+export const metadata: Metadata = {
+  title: "Privacy Policy - Zenora UI",
+  description:
+    "Read the Privacy Policy for Zenora UI components, website, and developer tools. Learn how your data is handled and protected.",
+  alternates: {
+    canonical: "/privacy",
+  },
+};
+
+export default function PrivacyPage() {
+  return (
+    <div className="flex flex-col min-h-screen bg-bg text-pearl">
+      <Header />
+      <main className="flex-1 min-w-0 min-h-0 overflow-y-auto no-scrollbar">
+        <PrivacyPolicy />
+      </main>
+      <Footer />
+    </div>
+  );
+}
