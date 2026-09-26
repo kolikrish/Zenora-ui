@@ -118,7 +118,7 @@ docs/
 public/<component>/      images and media used by each component
 src/
   app/                   routes: /, /components, /components/[slug], /charts (UI Kit),
-                         /docs, /mcp, /3d-tool, /interaction-dna, api/
+                         /docs, /mcp, api/
     api/mcp/             the MCP server (JSON-RPC over HTTP)
     api/components/      REST catalogue used by the CLI
   components/
