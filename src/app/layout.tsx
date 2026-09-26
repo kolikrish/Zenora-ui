@@ -14,6 +14,7 @@ import {
   Host_Grotesk,
   Nanum_Pen_Script,
 } from "next/font/google";
+import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 
 // --- Site chrome -----------------------------------------------------------
@@ -131,6 +132,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       </head>
       <body className="min-h-full flex flex-col bg-bg text-text font-sans">
         {children}
+        <Analytics />
       </body>
     </html>
   );
