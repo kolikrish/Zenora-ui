@@ -80,10 +80,10 @@ export default function AcceptConditionsModal() {
 
               {/* Text Content */}
               <div className="flex-1 pr-4">
-                <h3 className="text-sm font-semibold tracking-tight text-white flex items-center gap-1.5">
+                <h3 className="text-lg font-semibold tracking-tight text-white flex items-center gap-1.5">
                   Accept Conditions
                 </h3>
-                <p className="mt-1 text-xs leading-relaxed text-zinc-400">
+                <p className="mt-1 text-sm text-light text-zinc-400">
                   We use essential local storage and analytics cookies to personalize your experience, preserve component states, and optimize performance. By continuing, you agree to our{" "}
                   <Link
                     href="/terms"
@@ -117,14 +117,14 @@ export default function AcceptConditionsModal() {
               <button
                 type="button"
                 onClick={handleDecline}
-                className="rounded-xl px-3 py-1.5 text-xs font-medium text-zinc-400 transition-colors hover:bg-white/5 hover:text-white"
+                className="rounded-xl px-3 py-1.5 text-sm font-medium text-zinc-400 transition-colors hover:bg-white/5 hover:text-white"
               >
                 Essential Only
               </button>
               <button
                 type="button"
                 onClick={handleAccept}
-                className="group flex items-center gap-1.5 rounded-xl bg-[#6367FF] px-3.5 py-1.5 text-xs font-semibold text-white shadow-lg shadow-[#6367FF]/25 transition-all hover:bg-[#5257f5] hover:shadow-[#6367FF]/40 active:scale-95"
+                className="group flex items-center gap-1.5 rounded-xl bg-[#6367FF] px-3.5 py-1.5 text-sm text-white shadow-lg shadow-[#6367FF]/25 transition-all hover:bg-[#5257f5] hover:shadow-[#6367FF]/40 active:scale-95"
               >
                 <Check className="h-3.5 w-3.5 transition-transform group-hover:scale-110" />
                 <span>Accept Conditions</span>
