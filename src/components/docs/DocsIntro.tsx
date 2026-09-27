@@ -34,6 +34,7 @@ function Section({
 
 const TOC = [
   { id: "what-is-zenora-ui", label: "What is Zenora UI" },
+  { id: "credits-attribution", label: "Credits & Attribution" },
   { id: "why", label: "Why Zenora UI" },
   { id: "prerequisites", label: "Prerequisites" },
   { id: "quick-start", label: "Quick start" },
@@ -103,6 +104,17 @@ export default function DocsIntro({ allComponents }: { allComponents: ComponentE
               </p>
             </Section>
 
+            <Section id="credits-attribution" title="Credits & Attribution">
+              <div className="p-5 sm:p-6 rounded-2xl bg-white/[0.03] border border-border-soft text-pearl text-[14px] sm:text-[15px] leading-relaxed backdrop-blur-sm space-y-3">
+                <p>
+                  Most components here are recreations of the best out there. I don&apos;t claim to be the original creator. This is my attempt to reverse-engineer, replicate and often add a few extra features, customization options and clean TypeScript code.
+                </p>
+                <p className="text-pearl/80">
+                  I&apos;ve tried to credit everyone, but if I missed something or if you&apos;d like attribution updated, please reach out and let me know.
+                </p>
+              </div>
+            </Section>
+
             <Section id="why" title="Why Zenora UI">
               <ul className="space-y-2.5">
                 {[
@@ -128,7 +140,7 @@ export default function DocsIntro({ allComponents }: { allComponents: ComponentE
                 <li>React 19 or newer and Next.js 16+ (App Router) recommended.</li>
                 <li>Tailwind CSS v4 configured in your project, since components are styled with native CSS Variables and utility classes.</li>
                 <li>
-                  <code className="text-accent font-mono text-sm">gsap</code>, <code className="text-accent font-mono text-sm">framer-motion</code>, or <code className="text-accent font-mono text-sm">three</code> depending on the component you select. The automated CLI will
+                  <code className="text-accent font-mono text-sm">gsap</code>, <code className="text-accent font-mono text-sm">framer-motion</code> or <code className="text-accent font-mono text-sm">three</code> depending on the component you select. The automated CLI will
                   install whatever a given component actually needs, nothing more.
                 </li>
               </ul>

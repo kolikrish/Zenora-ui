@@ -147,6 +147,13 @@ We welcome contributions of new animated components and improvements! Please see
 
 ---
 
+## Attribution & Credits
+
+Most components here are recreations of the best out there. I don't claim to be the original creator. This is my attempt to reverse-engineer, replicate, and often add a few extra features, performance improvements, and customizable props. I've tried to credit everyone, but if I missed something or if you'd like attribution updated, please let me know.
+
+---
+
 ## License
 
 [UNLICENSED](package.json). The components are free to copy and use in personal and commercial projects. The site platform and registry branding are not licensed for verbatim redistribution.
+
