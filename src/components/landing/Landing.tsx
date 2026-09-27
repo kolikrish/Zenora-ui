@@ -10,6 +10,7 @@ import { Pricing } from "./pricing";
 import { FAQ } from "./faq";
 import { Footer } from "./layout/Footer";
 import { SmoothScroll } from "@/components/smooth-scroll";
+import Rolling from "./RollingText";
 
 export default function Landing() {
   return (
@@ -21,6 +22,7 @@ export default function Landing() {
         <Features />
         <CircleGooey />
         <Horizon />
+        <Rolling />
         <Pricing />
         <FAQ />
         <Footer />
