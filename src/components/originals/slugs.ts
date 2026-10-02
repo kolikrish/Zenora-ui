@@ -2,6 +2,7 @@
 // pulling in the client-only lazy component registry in ./index.tsx.
 // Keep in sync with ORIGINAL_COMPONENTS there.
 export const ORIGINAL_SLUGS: ReadonlySet<string> = new Set([
+  "grid-infinite",
   "image-gallery",
   "savour-scroll",
   "scroll-tunnel",

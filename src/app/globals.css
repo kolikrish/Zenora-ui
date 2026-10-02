@@ -119,7 +119,7 @@
 
     --font-sans: 'Poppins', ui-sans-serif, system-ui, sans-serif;
     --font-heading: 'Gilroy', ui-sans-serif, system-ui, sans-serif;
-    --font-display: var(--font-display), 'Inter Tight', system-ui, sans-serif;
+    --font-display: 'Inter Tight', system-ui, sans-serif;
     --font-mono: var(--font-mono), ui-monospace, monospace;
 
     --animate-beam: beam 10s ease-in-out infinite;

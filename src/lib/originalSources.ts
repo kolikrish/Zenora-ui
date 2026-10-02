@@ -2,6 +2,7 @@
 // src/components/originals/. Generated from the ORIGINAL_COMPONENTS registry;
 // display names do not reliably match file names, so this mapping is explicit.
 export const ORIGINAL_SOURCE_FILES: Record<string, string> = {
+  "grid-infinite": "Grid-infinite",
   "spiral-gallery": "SpiralGallery",
   "luma-login-card": "LumaLoginCard",
   "falling-image-trail": "FallingImageTrail",

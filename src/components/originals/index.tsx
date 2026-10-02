@@ -7,6 +7,7 @@ import dynamic from "next/dynamic";
 // three.js, matter-js, recharts, GSAP plugins — into every page that showed
 // even one card.
 
+const InfiniteDragGrid = dynamic(() => import("./Grid-infinite"));
 const SpiralGallery = dynamic(() => import("./SpiralGallery"));
 const LumaLoginCard = dynamic(() => import("./LumaLoginCard"));
 const FallingImageTrail = dynamic(() => import("./FallingImageTrail"));
@@ -59,6 +60,7 @@ const MorphViews = dynamic(() => import("./mono-charts/MorphViews").then((m) => 
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export const ORIGINAL_COMPONENTS: Record<string, React.ComponentType<any>> = {
+  "grid-infinite": InfiniteDragGrid,
   "spiral-gallery": SpiralGallery,
   "luma-login-card": LumaLoginCard,
   "falling-image-trail": FallingImageTrail,
@@ -116,6 +118,7 @@ export const ORIGINAL_COMPONENTS: Record<string, React.ComponentType<any>> = {
  * card scrolls into view, instead of showing an empty box that pops in.
  */
 export const ORIGINAL_LOADERS: Record<string, () => Promise<unknown>> = {
+  "grid-infinite": () => import("./Grid-infinite"),
   "spiral-gallery": () => import("./SpiralGallery"),
   "luma-login-card": () => import("./LumaLoginCard"),
   "falling-image-trail": () => import("./FallingImageTrail"),

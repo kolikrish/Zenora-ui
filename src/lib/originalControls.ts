@@ -18,6 +18,62 @@ export function defaultsFrom(controls: ControlDef[]): Params {
 
 export const ORIGINALS: OriginalEntry[] = [
   {
+    key: "grid-infinite",
+    name: "Infinite Drag Grid",
+    category: "Galleries",
+    blurb: "An endless plane of image tiles that pans in every direction with inertia, dynamic zigzag offsets, and interactive drag-to-zoom physics.",
+    features: [
+      "Continuous 2D plane wrapping with frame-rate independent easing and inertia",
+      "Fluid drag-to-zoom perspective scaling and responsive pointer tilt parallax",
+      "Customizable zigzag drop and row-shift spacing for scattered print aesthetics"
+    ],
+    controls: [
+      {
+        key: "images",
+        label: "Images",
+        type: "imageList",
+        default: [
+          "/lumina-gallery/img1.jpg",
+          "/lumina-gallery/img2.jpg",
+          "/lumina-gallery/img3.jpg",
+          "/lumina-gallery/img4.jpg",
+          "/lumina-gallery/img5.jpg",
+          "/lumina-gallery/img6.jpg",
+          "/lumina-gallery/img7.jpg",
+          "/lumina-gallery/img8.jpg",
+          "/lumina-gallery/img9.jpg",
+          "/lumina-gallery/img10.jpg",
+          "/lumina-gallery/img11.jpg",
+          "/lumina-gallery/img12.jpg",
+          "/lumina-gallery/img13.jpg",
+          "/lumina-gallery/img14.jpg",
+          "/lumina-gallery/img15.jpg",
+          "/portrait-orbit/img1.jpg",
+          "/portrait-orbit/img2.jpg",
+          "/portrait-orbit/img3.jpg",
+          "/portrait-orbit/img4.jpg",
+          "/portrait-orbit/img5.jpg",
+          "/portrait-orbit/img6.jpg",
+          "/portrait-orbit/img7.jpg",
+          "/portrait-orbit/img8.jpg",
+          "/portrait-orbit/img9.jpg",
+          "/portrait-orbit/img10.jpg"
+        ],
+        description: "Tile images repeated across the plane."
+      },
+      { key: "columns", label: "Columns", type: "slider", default: 20, min: 4, max: 40, step: 2, description: "Tiles per row before repetition." },
+      { key: "rows", label: "Rows", type: "slider", default: 10, min: 4, max: 24, step: 2, description: "Rows before repetition." },
+      { key: "scale", label: "Scale %", type: "slider", default: 100, min: 50, max: 200, step: 5, description: "Size of tiles and spacing." },
+      { key: "zigzag", label: "Zigzag %", type: "slider", default: 100, min: 0, max: 200, step: 5, description: "How far alternate columns drop." },
+      { key: "rowShift", label: "Row Shift %", type: "slider", default: 36, min: 0, max: 100, step: 2, description: "Sideways offset of alternate rows." },
+      { key: "smoothing", label: "Smoothing", type: "slider", default: 60, min: 10, max: 95, step: 5, description: "Inertia smoothness for view follow." },
+      { key: "hoverScale", label: "Hover Scale %", type: "slider", default: 108, min: 100, max: 140, step: 2, description: "Zoom scale of a hovered tile." },
+      { key: "dragZoom", label: "Drag Zoom %", type: "slider", default: 80, min: 50, max: 100, step: 5, description: "Plane zoom level while dragging." },
+      { key: "background", label: "Background", type: "color", default: "#050505", description: "Canvas background color." },
+      { key: "autoPlay", label: "Auto Drift", type: "toggle", default: true, description: "Slow autonomous drift until touched." }
+    ]
+  },
+  {
     key: "image-gallery",
     name: "Arc Gallery",
     category: "Galleries",
