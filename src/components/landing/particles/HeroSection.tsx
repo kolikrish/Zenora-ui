@@ -1,6 +1,7 @@
 import React from 'react';
 import Link from 'next/link';
 import { ArrowUpRight, Command, Sparkles } from 'lucide-react';
+import ArrowFillButton from '@/components/effects/arrow-fill-button';
 
 export const HeroSection: React.FC = () => {
   return (
@@ -30,14 +31,21 @@ export const HeroSection: React.FC = () => {
 
         {/* Fresh, Sleek Action Button Bar */}
         <div className="flex flex-wrap items-center gap-3 pt-2">
+          {/* Previous Explore button:
           <Link href="/components">
             <button className="h-11 px-7 rounded-xl text-sm font-medium tracking-wide bg-primary text-white shadow-[0_0_25px_rgba(99,103,255,0.35)] flex items-center gap-2 transition-all hover:opacity-90">
               Explore Components
               <ArrowUpRight className="w-4 h-4" />
             </button>
           </Link>
+          */}
+          <ArrowFillButton
+            href="/components"
+            btnText="Explore Components"
+            className="bg-linear-to-r from-[#6367ff] to-[#7f82ff] shadow-[0_0_30px_rgba(99,103,255,0.4)]"
+          />
           <Link href="/docs">
-            <button className="h-11 px-6 rounded-xl text-sm font-light tracking-wide bg-white/[0.04] border border-white/10 text-white/90 hover:bg-white/[0.08] hover:border-white/20 transition-all duration-300 flex items-center gap-2.5 backdrop-blur-sm cursor-pointer">
+            <button className="h-[3.6vw] max-[1025px]:h-[8.5vw] max-md:h-[11.5vw] px-5 rounded-full text-[0.9vw] max-[1025px]:text-[2.4vw] max-md:text-[3.4vw] font-light tracking-wide bg-white/[0.04] border border-white/10 text-white/90 hover:bg-white/[0.08] hover:border-white/20 transition-all duration-300 flex items-center gap-2.5 backdrop-blur-sm cursor-pointer">
               <Command className="w-3.5 h-3.5 text-white/50" />
               Documentation
             </button>
