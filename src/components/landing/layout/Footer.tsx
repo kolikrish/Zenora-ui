@@ -228,8 +228,8 @@ export function Footer() {
                 </Link>
               </li>
               <li>
-                <Link href="/terms" className="hover:text-white transition-colors">
-                  License
+                <Link href="/llms.txt" className="hover:text-white transition-colors">
+                  LLMs
                 </Link>
               </li>
             </ul>
