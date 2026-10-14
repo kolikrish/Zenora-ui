@@ -69,7 +69,7 @@ export const ORIGINALS: OriginalEntry[] = [
       { key: "smoothing", label: "Smoothing", type: "slider", default: 60, min: 10, max: 95, step: 5, description: "Inertia smoothness for view follow." },
       { key: "hoverScale", label: "Hover Scale %", type: "slider", default: 108, min: 100, max: 140, step: 2, description: "Zoom scale of a hovered tile." },
       { key: "dragZoom", label: "Drag Zoom %", type: "slider", default: 80, min: 50, max: 100, step: 5, description: "Plane zoom level while dragging." },
-      { key: "background", label: "Background", type: "color", default: "#050505", description: "Canvas background color." },
+      { key: "background", label: "Background", type: "color", default: "#ffffff", description: "Canvas background color." },
       { key: "autoPlay", label: "Auto Drift", type: "toggle", default: true, description: "Slow autonomous drift until touched." }
     ]
   },
@@ -84,7 +84,8 @@ export const ORIGINALS: OriginalEntry[] = [
       "Dynamic center-focus titles mapped precisely to scroll tracking"
     ],
     controls: [
-      { key: "accentColor", label: "Accent Color", type: "color", default: "#ffffff", description: "Color for the active focus title text." }
+      { key: "background", label: "Background", type: "color", default: "#ffffff", description: "Canvas background color." },
+      { key: "accentColor", label: "Accent Color", type: "color", default: "#111111", description: "Color for the active focus title text." }
     ]
   },
   {
@@ -118,7 +119,8 @@ export const ORIGINALS: OriginalEntry[] = [
       { key: "totalImages", label: "Total Images", type: "slider", default: 12, min: 4, max: 32, step: 4, description: "Number of images rendered in the tunnel loops." },
       { key: "scrollSpeed", label: "Scroll Speed", type: "slider", default: 2, min: 0.5, max: 10, step: 0.5, description: "Speed multiplier for mouse wheel scrolling." },
       { key: "layerGap", label: "Layer Gap", type: "slider", default: 2500, min: 500, max: 5000, step: 100, description: "Distance between each Z-indexed layer of images." },
-      { key: "lerp", label: "Lerp Friction", type: "slider", default: 0.07, min: 0.01, max: 0.5, step: 0.01, description: "Linear interpolation factor defining the scroll smoothness." }
+      { key: "lerp", label: "Lerp Friction", type: "slider", default: 0.07, min: 0.01, max: 0.5, step: 0.01, description: "Linear interpolation factor defining the scroll smoothness." },
+      { key: "background", label: "Background", type: "color", default: "#ffffff", description: "Canvas background color." }
     ]
   },
   {
@@ -444,7 +446,7 @@ export const ORIGINALS: OriginalEntry[] = [
       { key: "tilt", label: "Tilt", type: "slider", default: 0, min: -45, max: 45, step: 1, description: "Lean of the spiral's axis." },
       { key: "curl", label: "Speed Curl", type: "slider", default: 60, min: 0, max: 150, step: 5, description: "How much card corners lift while scrolling." },
       { key: "blur", label: "Focus Blur", type: "slider", default: 100, min: 0, max: 200, step: 10, description: "How soft cards away from the centre become." },
-      { key: "background", label: "Background", type: "color", default: "#0b0b0b", description: "Backdrop colour." },
+      { key: "background", label: "Background", type: "color", default: "#ffffff", description: "Backdrop colour." },
       { key: "fontFamily", label: "Font", type: "font", default: "var(--font-instrument-sans), sans-serif", description: "Typeface for the caption." },
       { key: "textScale", label: "Text Scale", type: "fontScale", default: 100, min: 50, max: 200, step: 10, description: "Relative size of all text." },
     ],
@@ -494,9 +496,9 @@ export const ORIGINALS: OriginalEntry[] = [
     controls: [
       { key: "images", label: "Images", type: "imageList", default: ["/falling-image-trail/object-1.webp", "/falling-image-trail/object-2.webp", "/falling-image-trail/object-3.webp", "/falling-image-trail/object-4.webp", "/falling-image-trail/object-5.webp"], description: "Pictures that drop, cycled in order." },
       { key: "lines", label: "Lines", type: "textList", default: ["Leave a trail", "of floating memories"], description: "Two lines at the centre; the second is shown muted." },
-      { key: "background", label: "Background", type: "color", default: "#121212", description: "Colour behind everything." },
-      { key: "textColor", label: "Text Color", type: "color", default: "#f1f1f1", description: "Colour of the first line." },
-      { key: "mutedColor", label: "Muted Text", type: "color", default: "#999999", description: "Colour of the second line." },
+      { key: "background", label: "Background", type: "color", default: "#ffffff", description: "Colour behind everything." },
+      { key: "textColor", label: "Text Color", type: "color", default: "#111111", description: "Colour of the first line." },
+      { key: "mutedColor", label: "Muted Text", type: "color", default: "#737373", description: "Colour of the second line." },
       { key: "fontFamily", label: "Font", type: "font", default: "var(--font-inter), sans-serif", description: "Typeface for the lines." },
       { key: "textScale", label: "Text Scale", type: "fontScale", default: 100, min: 50, max: 200, step: 10, description: "Relative size of the text." },
       { key: "autoPlay", label: "Auto Play", type: "toggle", default: true, description: "Traces a path on its own until the pointer is used." },

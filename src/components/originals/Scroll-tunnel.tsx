@@ -29,6 +29,11 @@ interface TunnelEffectProps {
    * @default false
    */
   isStandalone?: boolean;
+  /**
+   * Background color of the tunnel canvas
+   * @default "#ffffff"
+   */
+  background?: string;
 }
 
 const TunnelEffect = ({
@@ -37,6 +42,7 @@ const TunnelEffect = ({
   layerGap = 2500,
   lerp = 0.07,
   isStandalone = false,
+  background = "#ffffff",
 }: TunnelEffectProps) => {
   const isPreview = !isStandalone;
   const spotlightRef = useRef<HTMLElement>(null);
@@ -116,7 +122,7 @@ const TunnelEffect = ({
       items.push(
         <div
           key={j}
-          className="absolute w-[180px] h-[220px]"
+          className="absolute w-[180px] h-[220px] rounded-xl overflow-hidden shadow-[0_10px_30px_rgba(0,0,0,0.12)] border border-black/5"
           style={{
             left: `${itemX}px`,
             top: `${itemY}px`,
@@ -127,7 +133,7 @@ const TunnelEffect = ({
             alt={`Image ${imageNumber}`} 
             className="w-full h-full object-cover" 
           />
-          <div className="absolute inset-0 bg-black pointer-events-none" style={{ opacity: 'var(--overlay, 1)' }} />
+          <div className="absolute inset-0 pointer-events-none" style={{ backgroundColor: background, opacity: 'var(--overlay, 1)' }} />
         </div>
       );
     }
@@ -146,13 +152,13 @@ const TunnelEffect = ({
   const positionClass = isPreview ? "absolute" : "fixed";
 
   return (
-    <section className={`${positionClass} inset-0 bg-[#0b0b0b] overflow-hidden select-none`} style={{ perspective: '1000px' }} ref={spotlightRef}>
+    <section className={`${positionClass} inset-0 overflow-hidden select-none`} style={{ perspective: '1000px', backgroundColor: background }} ref={spotlightRef}>
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2" style={{ transformStyle: 'preserve-3d' }} ref={tunnelRef}>
         {layers}
       </div>
       
       {/* Demo text */}
-      <div className="absolute top-8 left-8 text-white z-10 font-sans tracking-widest text-xs opacity-50 uppercase">
+      <div className="absolute top-8 left-8 text-black z-10 font-sans tracking-widest text-xs opacity-40 uppercase">
         Scroll To Descend
       </div>
     </section>

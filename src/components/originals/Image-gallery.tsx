@@ -13,6 +13,7 @@ interface ImgGalleryProps {
   images?: string[];
   titles?: string[];
   accentColor?: string;
+  background?: string;
   isPreview?: boolean;
 }
 
@@ -41,7 +42,8 @@ const defaultTitles = [
 export const ImgGallery: React.FC<ImgGalleryProps> = ({
   images = defaultImages,
   titles = defaultTitles,
-  accentColor = "#ffffff",
+  accentColor = "#111111",
+  background = "#ffffff",
   isPreview = false,
 }) => {
   const sliderRef = useRef<HTMLDivElement>(null);
@@ -204,7 +206,11 @@ export const ImgGallery: React.FC<ImgGalleryProps> = ({
   }, [images.length, isPreview, titles]);
 
   return (
-    <div className={`${isPreview ? 'absolute inset-0' : 'relative w-full h-screen'} overflow-hidden bg-[#0a0a0a] font-sans selection:bg-white/10 text-white`} ref={sliderRef}>
+    <div
+      className={`${isPreview ? 'absolute inset-0' : 'relative w-full h-screen'} overflow-hidden font-sans selection:bg-black/10 text-black`}
+      style={{ backgroundColor: background }}
+      ref={sliderRef}
+    >
       <style>{`
         @import url("https://fonts.cdnfonts.com/css/pp-neue-montreal");
         
@@ -217,8 +223,9 @@ export const ImgGallery: React.FC<ImgGalleryProps> = ({
           will-change: transform, width, height, opacity;
           border-radius: 12px;
           overflow: hidden;
-          box-shadow: 0 10px 30px rgba(0,0,0,0.5);
-          background: #1a1a1a;
+          box-shadow: 0 12px 35px rgba(0,0,0,0.12);
+          border: 1px solid rgba(0,0,0,0.06);
+          background: #f5f5f5;
           pointer-events: none;
           transform-style: preserve-3d;
           backface-visibility: hidden;
@@ -242,7 +249,7 @@ export const ImgGallery: React.FC<ImgGalleryProps> = ({
           text-transform: uppercase;
           pointer-events: none;
           z-index: 1000;
-          opacity: 0.6;
+          opacity: 0.85;
           color: ${accentColor};
           text-align: center;
           width: 100%;
@@ -256,7 +263,8 @@ export const ImgGallery: React.FC<ImgGalleryProps> = ({
             font-size: 0.6rem;
             text-transform: uppercase;
             letter-spacing: 0.4em;
-            opacity: 0.2;
+            opacity: 0.35;
+            color: #000000;
             pointer-events: none;
         }
       `}</style>

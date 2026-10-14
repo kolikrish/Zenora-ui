@@ -47,7 +47,7 @@ export default function InfiniteDragGrid({
   smoothing = 60,
   hoverScale = 108,
   dragZoom = 80,
-  background = "#050505",
+  background = "#ffffff",
   autoPlay = true,
 }: {
   /** Tile images, repeated across the plane. */
@@ -93,10 +93,10 @@ export default function InfiniteDragGrid({
 
   // Layout in px, all proportional to the frame's width.
   const u = (Math.max(size.w, 320) / 100) * (scale / 100);
-  const tile = u * 8.1;
-  const pitchX = u * 15.8;
-  const pitchY = u * 17.2;
-  const drop = u * 4.1 * (zigzag / 100);
+  const tile = u * 10.4;
+  const pitchX = u * 17.6;
+  const pitchY = u * 19.0;
+  const drop = u * 4.6 * (zigzag / 100);
   const planeW = cols * pitchX;
   const planeH = rowCount * pitchY;
 
@@ -258,7 +258,7 @@ export default function InfiniteDragGrid({
                 style={{ width: tile, height: tile, visibility: "hidden", willChange: "transform" }}
               >
                 <div
-                  className="h-full w-full overflow-hidden rounded-xl bg-white/5 shadow-2xl transition-transform duration-500 ease-out"
+                  className="h-full w-full overflow-hidden rounded-xl bg-neutral-100 shadow-[0_10px_30px_rgba(0,0,0,0.12)] border border-black/5 transition-transform duration-500 ease-out"
                   style={{ transformOrigin: "50% 50%" }}
                   onPointerEnter={(e) => {
                     if (!drag.current) e.currentTarget.style.transform = `scale(${hoverScale / 100})`;

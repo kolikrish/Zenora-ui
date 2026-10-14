@@ -92,7 +92,7 @@ export default function SpiralGallery({
   tilt = 0,
   curl = 60,
   blur = 100,
-  background = "#0b0b0b",
+  background = "#ffffff",
   fontFamily = "var(--font-instrument-sans), sans-serif",
   textScale = 100,
   autoPlay = true,
@@ -390,7 +390,7 @@ export default function SpiralGallery({
         className="pointer-events-none absolute inset-0"
         style={{
           backgroundImage:
-            "linear-gradient(rgba(255,255,255,0.035) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.035) 1px, transparent 1px)",
+            "linear-gradient(rgba(0,0,0,0.035) 1px, transparent 1px), linear-gradient(90deg, rgba(0,0,0,0.035) 1px, transparent 1px)",
           backgroundSize: "48px 48px",
           maskImage: "radial-gradient(ellipse at center, black 30%, transparent 85%)",
           WebkitMaskImage: "radial-gradient(ellipse at center, black 30%, transparent 85%)",
@@ -400,7 +400,7 @@ export default function SpiralGallery({
 
       {activeTitle && (
         <div
-          className="pointer-events-none absolute bottom-6 left-1/2 -translate-x-1/2 flex items-center gap-3 rounded-2xl bg-white p-1.5 pr-5 text-black shadow-xl"
+          className="pointer-events-none absolute bottom-6 left-1/2 -translate-x-1/2 flex items-center gap-3 rounded-2xl bg-white border border-black/10 p-1.5 pr-5 text-black shadow-[0_10px_35px_rgba(0,0,0,0.12)]"
           style={{ fontSize: `${16 * scale}px` }}
         >
           {/* eslint-disable-next-line @next/next/no-img-element */}
