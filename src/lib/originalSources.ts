@@ -7,6 +7,7 @@ export const ORIGINAL_SOURCE_FILES: Record<string, string> = {
   "luma-login-card": "LumaLoginCard",
   "falling-image-trail": "FallingImageTrail",
   "mask-page-transition": "MaskPageTransition",
+  "maven-transition": "Maven-transition",
   "counter-loader-hero": "CounterLoaderHero",
   "ink-reveal-cursor": "InkRevealCursor",
   "list-hover-cards": "ListHoverCards",

@@ -10,6 +10,7 @@ export const ORIGINAL_SLUGS: ReadonlySet<string> = new Set([
   "aurora-cursor",
   "swap-transition",
   "page-transition",
+  "maven-transition",
   "nav-animation",
   "image-reveal",
   "hover-name-gallery",

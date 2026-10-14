@@ -14,6 +14,7 @@ const data = buildOriginalEntries().filter(
 // ORIGINALS array, and new entries get slotted in beside their relatives there
 // rather than appended, so it tracks grouping rather than recency.
 const NEW_COMPONENTS = [
+  "maven-transition",
   "grid-infinite",
   "spiral-gallery",
   "ink-reveal-cursor",

@@ -505,6 +505,45 @@ export const ORIGINALS: OriginalEntry[] = [
     ],
   },
   {
+    key: "maven-transition",
+    name: "Maven Transition",
+    category: "Transitions",
+    blurb: "An organic WebGL ripple transition that displaces and dissolves images with chromatic aberration, noise warping, and kinetic wave physics.",
+    features: [
+      "Custom WebGL shader with multi-frequency radial sine waves and layered noise displacement",
+      "Interactive pointer-origin wave triggers with velocity, highlight bloom, and pinch distortion",
+      "RGB channel split chromatic aberration with seamless texture buffer cycling"
+    ],
+    controls: [
+      {
+        key: "images",
+        label: "Images",
+        type: "imageList",
+        default: [
+          "/portrait-orbit/img1.jpg",
+          "/portrait-orbit/img2.jpg",
+          "/portrait-orbit/img3.jpg",
+          "/portrait-orbit/img4.jpg"
+        ],
+        description: "Images to transition between."
+      },
+      { key: "heading", label: "Heading", type: "text", default: "Maven Transition", description: "Center heading title." },
+      { key: "description", label: "Description", type: "text", default: "Click anywhere to trigger kinetic radial ripple waves", description: "Center description text." },
+      { key: "duration", label: "Duration", type: "slider", default: 1.4, min: 0.5, max: 4, step: 0.1, unit: "s", description: "Transition animation duration in seconds." },
+      { key: "waveSpeed", label: "Wave Speed", type: "slider", default: 1.6, min: 0.5, max: 4, step: 0.1, description: "Propagation speed of the ripple boundary." },
+      { key: "sigma", label: "Thickness", type: "slider", default: 0.15, min: 0.02, max: 0.5, step: 0.01, description: "Wavefront thickness." },
+      { key: "waveFreq", label: "Frequency", type: "slider", default: 5, min: 1, max: 15, step: 0.5, description: "Ripple ring count." },
+      { key: "pushAmt", label: "Displacement", type: "slider", default: 0.145, min: 0.01, max: 0.4, step: 0.005, description: "Image refraction and distortion intensity." },
+      { key: "caStrength", label: "Chromatic Aberration", type: "slider", default: 0.02, min: 0, max: 0.1, step: 0.005, description: "RGB separation on wave crests." },
+      { key: "glow", label: "Glow", type: "slider", default: 0.73, min: 0, max: 2, step: 0.05, description: "Highlight shine intensity on the wavefront." },
+      { key: "noiseWarp", label: "Noise Warp", type: "slider", default: 1, min: 0, max: 3, step: 0.1, description: "Organic roughness perturbation." },
+      { key: "pinch", label: "Pinch Pull", type: "toggle", default: false, description: "Pinch center distortion." },
+      { key: "autoPlay", label: "Auto Play", type: "toggle", default: true, description: "Automatically trigger ripples periodically." },
+      { key: "autoPlayInterval", label: "Interval", type: "slider", default: 3200, min: 1000, max: 8000, step: 200, unit: "ms", description: "Auto play interval in milliseconds." },
+      { key: "background", label: "Background", type: "color", default: "#111416", description: "Container background color." }
+    ]
+  },
+  {
     key: "mask-page-transition",
     name: "Mask Page Transition",
     category: "Transitions",

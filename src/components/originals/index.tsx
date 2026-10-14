@@ -26,6 +26,7 @@ const ImageReveal = dynamic(() => import("./ImageReveal"));
 const NavAnimation = dynamic(() => import("./Nav-animation").then(m => m.NavAnimation));
 const PageTransition = dynamic(() => import("./Page-transition").then(m => m.PageTransition));
 const SwapTransition = dynamic(() => import("./swap-transition"));
+const MavenTransition = dynamic(() => import("./Maven-transition"));
 const AuroraCursor = dynamic(() => import("./Aurora-cursor").then(m => m.AuroraCursor));
 const SvgTextHover = dynamic(() => import("./SVG-text-hover").then(m => m.SvgTextHover));
 const ScrollTunnel = dynamic(() => import("./Scroll-tunnel"));
@@ -79,6 +80,7 @@ export const ORIGINAL_COMPONENTS: Record<string, React.ComponentType<any>> = {
   "nav-animation": NavAnimation,
   "page-transition": PageTransition,
   "swap-transition": SwapTransition,
+  "maven-transition": MavenTransition,
   "aurora-cursor": AuroraCursor,
   "svg-text-hover": SvgTextHover,
   "scroll-tunnel": ScrollTunnel,
@@ -123,6 +125,7 @@ export const ORIGINAL_LOADERS: Record<string, () => Promise<unknown>> = {
   "luma-login-card": () => import("./LumaLoginCard"),
   "falling-image-trail": () => import("./FallingImageTrail"),
   "mask-page-transition": () => import("./MaskPageTransition"),
+  "maven-transition": () => import("./Maven-transition"),
   "counter-loader-hero": () => import("./CounterLoaderHero"),
   "ink-reveal-cursor": () => import("./InkRevealCursor"),
   "mono-rounded-spline-line": () => import("./mono-charts/MonoRoundedLineChart"),
