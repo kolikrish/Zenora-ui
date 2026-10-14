@@ -20,7 +20,7 @@ const PricingCard = ({
     price: string; 
     description: string; 
     features: string[]; 
-    buttonText: string; 
+    buttonText: string;
     href?: string;
     popular?: boolean;
     delay?: number;
@@ -51,7 +51,7 @@ const PricingCard = ({
                 <h3 className="text-xl font-heading font-medium text-white mb-2">{title}</h3>
                 <div className="flex items-baseline gap-1">
                     <span className="text-4xl font-bold text-white">${price}</span>
-                    <span className="text-white/40 text-sm">/mo</span>
+                    <span className="text-white/40 text-sm">{price === "0" ? " / forever" : " / mo"}</span>
                 </div>
                 <p className="mt-4 text-white/50 text-sm leading-relaxed">
                     {description}
@@ -93,46 +93,32 @@ export function Pricing() {
         {
             title: "Starter",
             price: "0",
-            description: "Perfect for personal projects and exploring Zenora UI possibilities.",
-            buttonText: "Get Started",
-            href: "/docs",
+            description: "Perfect for personal projects, hobbyists, and exploring Zenora UI.",
+            buttonText: "Get Started Free",
+            href: "/components",
             features: [
-                "50+ Core Components",
-                "Community Support",
-                "Basic Documentation",
-                "Open Source updates",
-                "Responsive Layouts"
+                "Access to Core Free Components",
+                "Direct Copy-Paste Code Ownership",
+                "React 19 & Next.js Compatibility",
+                "Tailwind CSS & Spring Animations",
+                "Community Discord & Support",
+                "Standard Documentation"
             ]
         },
         {
             title: "Pro",
             price: "19",
-            description: "Unlock premium animated components and professional design assets.",
-            buttonText: "Go Pro",
+            description: "Unlock all premium animated components, interactive kits, and commercial license.",
+            buttonText: "Get Pro Access",
             href: "/pro",
             popular: true,
             features: [
                 "Everything in Starter",
-                "Premium Animated Components",
-                "Figma Design Files",
-                "Priority Support",
-                "Commercial License",
-                "Early Access to new features"
-            ]
-        },
-        {
-            title: "Enterprise",
-            price: "49",
-            description: "Advanced tools and dedicated support for large teams and organizations.",
-            buttonText: "Contact Sales",
-            href: "/pro",
-            features: [
-                "Everything in Pro",
-                "Custom Component Development",
-                "Team Collaboration Tools",
-                "Dedicated Account Manager",
-                "White-labeling Options",
-                "SLA & Compliance"
+                "All Premium Animated Originals",
+                "Monochromatic Charts & UI Kits",
+                "Figma Design System Files",
+                "Commercial License (Unlimited Projects)",
+                "Priority Support & Lifetime Updates"
             ]
         }
     ];
@@ -179,7 +165,7 @@ export function Pricing() {
                     </motion.p>
                 </div>
 
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto items-stretch md:items-center">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto items-stretch">
                     {plans.map((plan, index) => (
                         <PricingCard key={index} {...plan} delay={index * 0.1} />
                     ))}

@@ -13,6 +13,9 @@ import {
   SlidersHorizontal,
   Wand2,
   X,
+  Terminal,
+  Copy,
+  Check,
 } from "lucide-react";
 import ComponentDelivery from "./ComponentDelivery";
 import Sidebar from "@/components/landing/layout/Sidebar";
@@ -106,6 +109,16 @@ export default function OriginalDetailView({
   const [replayKey, setReplayKey] = useState(0);
   const [customizeOpen, setCustomizeOpen] = useState(false);
   const [detailsOpen, setDetailsOpen] = useState(false);
+  const [copiedCli, setCopiedCli] = useState(false);
+  const cliCommand = `npx zenora-ui-registry@latest add ${entry.slug}`;
+
+  async function copyCliCommand() {
+    try {
+      await navigator.clipboard.writeText(cliCommand);
+      setCopiedCli(true);
+      setTimeout(() => setCopiedCli(false), 2000);
+    } catch {}
+  }
 
   // The left nav is the same full site index as the browse page, where search,
   // sort, and category here are purely cosmetic (there's no grid on this page
@@ -244,6 +257,31 @@ export default function OriginalDetailView({
               <pre className="w-full h-full overflow-auto p-6 text-xs leading-relaxed text-white/80 font-mono whitespace-pre bg-[#0a0a0b]">
                 {snippet}
               </pre>
+            )}
+
+            {/* Bottom Center Floating CLI Install Command */}
+            {tab === "preview" && (
+              <div className="absolute bottom-6 left-1/2 -translate-x-1/2 z-30 pointer-events-auto max-w-[92vw]">
+                <div className="flex items-center gap-2.5 px-4 py-2 rounded-full bg-black/85 backdrop-blur-xl border border-white/10 shadow-[0_8px_32px_rgba(0,0,0,0.6)] text-xs font-mono text-zinc-300 hover:border-white/25 transition-all group">
+                  <Terminal size={13} className="text-zinc-400 group-hover:text-white transition-colors shrink-0" />
+                  <span className="select-all text-white/90 truncate max-w-[240px] sm:max-w-none">
+                    {cliCommand}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={copyCliCommand}
+                    className="ml-1 p-1 hover:bg-white/10 rounded-md transition-colors text-zinc-400 hover:text-white shrink-0 cursor-pointer flex items-center justify-center"
+                    title="Copy CLI command"
+                    aria-label="Copy CLI command"
+                  >
+                    {copiedCli ? (
+                      <Check size={13} className="text-emerald-400" />
+                    ) : (
+                      <Copy size={13} />
+                    )}
+                  </button>
+                </div>
+              </div>
             )}
           </div>
 

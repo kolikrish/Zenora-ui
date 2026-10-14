@@ -290,22 +290,22 @@ export function Footer() {
               </li>
               <li>
                 <a
-                  href="https://www.linkedin.com/in/krish-koli-21291a285"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="hover:text-white transition-colors"
-                >
-                  LinkedIn
-                </a>
-              </li>
-              <li>
-                <a
                   href="https://www.instagram.com/krishh_koli?igsh=dGt6ZG1qbDJmZHUz"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="hover:text-white transition-colors"
                 >
                   Instagram
+                </a>
+              </li>
+              <li>
+                <a
+                  href="https://heyykrishh.vercel.app/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-white transition-colors"
+                >
+                  Portfolio
                 </a>
               </li>
             </ul>
@@ -336,7 +336,7 @@ export function Footer() {
                   rel="noopener noreferrer"
                   className="hover:text-white transition-colors"
                 >
-                  LinkedIn Profile
+                  LinkedIn
                 </a>
               </p>
             </div>

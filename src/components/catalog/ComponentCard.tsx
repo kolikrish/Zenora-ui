@@ -1,20 +1,14 @@
 "use client";
 
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { Eye } from "lucide-react";
 import MediaPreview from "./MediaPreview";
 import type { ComponentEntry } from "@/lib/types";
 
 /** Anything a chart preview uses as its own control. Clicks on these stay in the grid. */
 const CONTROL_SELECTOR =
   'button, a, input, select, textarea, label, [role="button"], [role="tab"], [role="slider"], [role="switch"], [role="checkbox"], [role="radio"], [data-card-control]';
-
-function formatViews(n: number) {
-  if (n >= 1000) return `${(n / 1000).toFixed(1).replace(/\.0$/, "")}k`;
-  return `${n}`;
-}
 
 export default function ComponentCard({
   entry,
@@ -23,9 +17,7 @@ export default function ComponentCard({
   entry: ComponentEntry;
   still?: boolean;
 }) {
-  // Charts are usable right in the grid, so their preview sits above the card's
-  // link. A click on the preview still opens the component, unless it lands on
-  // one of the chart's own controls or ends a drag.
+  const [isHovered, setIsHovered] = useState(false);
   const interactive = entry.category === "Charts" && !still;
   const router = useRouter();
   const href = `/components/${entry.slug}`;
@@ -52,29 +44,43 @@ export default function ComponentCard({
     router.push(href);
   }
 
+  // Previews play smoothly when hovered (or when chart is interactive).
+  // At rest, they stay cleanly paused, avoiding dropped frames and glittering.
+  const isPlaying = !still && (isHovered || interactive);
+
   return (
     // A container with a link stretched over it, rather than one big <a>:
     // several previews render links of their own (menus, a "Sign up"), and a
     // link inside a link is invalid HTML that React flags as a hydration error.
-    <div className="group relative block rounded-cards overflow-hidden border border-border bg-card hover:border-pearl/30 transition-colors">
+    <div
+      onMouseEnter={() => setIsHovered(true)}
+      onMouseLeave={() => setIsHovered(false)}
+      className="group relative flex flex-col rounded-2xl overflow-hidden bg-[#121214] border border-white/[0.08] hover:border-white/25 transition-[border-color,box-shadow] duration-200 hover:shadow-xl hover:shadow-black/50"
+    >
       <Link href={href} aria-label={entry.name} className="absolute inset-0 z-10" />
       <div
-        className={`relative aspect-video bg-void overflow-hidden ${interactive ? "z-20 cursor-pointer" : ""}`}
+        className={`relative aspect-[16/10] bg-[#0c0c0e] overflow-hidden flex items-center justify-center ${
+          interactive ? "z-20 cursor-pointer" : ""
+        }`}
         onPointerDown={interactive ? (e) => (down.current = { x: e.clientX, y: e.clientY }) : undefined}
         onClick={interactive ? openFromPreview : undefined}
       >
-        <MediaPreview entry={entry} className="w-full h-full" still={still} interactive={interactive} />
-        <div className="pointer-events-none absolute top-2 right-2 bg-void/85 border border-pearl/10 text-[10px] font-medium text-pearl/80 px-2 py-0.5 rounded-pills">
-          Free
-        </div>
+        <MediaPreview
+          entry={entry}
+          className="w-full h-full"
+          still={!isPlaying}
+          interactive={interactive}
+        />
       </div>
-      <div className="flex items-center justify-between px-3.5 py-3">
-        <span className="text-sm font-medium text-pearl truncate">{entry.name}</span>
-        <span className="flex items-center gap-1 text-xs text-muted shrink-0 ml-2">
-          <Eye size={13} />
-          {formatViews(entry.views)}
+      <div className="flex items-center justify-between px-4 py-3.5 border-t border-white/[0.06] bg-[#121214]">
+        <span className="text-sm font-medium text-white/90 group-hover:text-white transition-colors truncate">
+          {entry.name}
+        </span>
+        <span className="text-[11px] font-mono text-zinc-400 bg-white/[0.04] px-2 py-0.5 rounded-md border border-white/[0.06] shrink-0 ml-2">
+          {entry.category}
         </span>
       </div>
     </div>
   );
 }
+
