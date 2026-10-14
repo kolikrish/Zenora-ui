@@ -7,23 +7,27 @@ import { Plus, Minus, MessageCircle } from 'lucide-react';
 const faqs = [
     {
         question: "Is Zenora UI free for commercial use?",
-        answer: "Yes, Zenora UI is released under the MIT license. You can use it in personal, client, or commercial projects without any attribution required, though we always appreciate a shoutout!"
+        answer: "Yes, Zenora UI is 100% open source under the MIT license. You can use all free components in personal, client, and commercial projects with zero attribution required."
     },
     {
-        question: "How do I install the components?",
-        answer: "Zenora UI follows the 'copy-paste' philosophy. Simply find the component you want, copy the source code, and paste it into your project. You'll need Tailwind CSS and Framer Motion for most animations."
+        question: "How do I install and add components to my project?",
+        answer: "You have complete flexibility: run `npx zenora-ui-registry add <component>` via our CLI to inject components directly, prompt your AI agent using our Model Context Protocol (MCP) server, or copy-paste clean single-file source code directly into your repository."
     },
     {
-        question: "Is it compatible with Next.js App Router?",
-        answer: "Absolutely. All our components are built with modern Next.js patterns in mind. Interactive components are marked with 'use client' so they work seamlessly in the App Router."
+        question: "Is there any extra configuration or vendor lock-in?",
+        answer: "Zero extra configuration required. There are no bloated runtime packages or proprietary wrappers. Components are standard Tailwind CSS and React/Next.js files that you own 100% in your own codebase."
     },
     {
-        question: "Can I customize the primary brand color?",
-        answer: "Yes. Zenora UI uses a central primary color variable defined in your CSS. Changing this single value will update the accents across all components in your project."
+        question: "Does Zenora UI support data visualization and charts?",
+        answer: "Yes! Zenora UI includes high-performance Mono-Charts and data visualization kits with interactive tooltips, responsive viewports, and fluid kinetic physics ready for modern dashboards."
     },
     {
-        question: "Do you provide Figma files?",
-        answer: "Figma design files are currently available for our Pro tier members. This includes all component variants, grid systems, and the full Zenora design tokens."
+        question: "How does the AI-Native MCP (Model Context Protocol) integration work?",
+        answer: "Zenora provides an AI-native MCP server that connects directly with AI coding assistants like Cursor, Claude Desktop, and Windsurf, allowing your AI agent to discover, inspect, and implement Zenora components contextually."
+    },
+    {
+        question: "Is it compatible with Next.js App Router and React 19?",
+        answer: "Absolutely. Every component is optimized for Next.js App Router and React 19 with 'use client' directives where necessary and smooth 60fps Framer Motion transitions."
     }
 ];
 
@@ -141,10 +145,15 @@ export function FAQ() {
                 >
                     <div className="h-px w-12 bg-primary/30" />
                     <p className="text-white/40 font-light text-sm tracking-widest uppercase">Still have questions?</p>
-                    <button className="flex items-center gap-3 px-8 py-4 rounded-2xl bg-white/3 border border-white/10 hover:bg-white/6 hover:border-white/20 transition-all text-white font-light group">
+                    <a
+                        href="https://www.linkedin.com/in/krish-koli-21291a285/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="flex items-center gap-3 px-8 py-4 rounded-2xl bg-white/3 border border-white/10 hover:bg-white/6 hover:border-white/20 transition-all text-white font-light group"
+                    >
                         <MessageCircle className="w-5 h-5 text-primary group-hover:scale-110 transition-transform" />
-                        Chat with the Team
-                    </button>
+                        Chat with the Founder
+                    </a>
                 </motion.div>
                 </>
                 )}

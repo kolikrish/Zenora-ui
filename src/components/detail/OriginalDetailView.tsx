@@ -315,6 +315,28 @@ export default function OriginalDetailView({
                   <span>{formatViews(entry.copies)} uses</span>
                 </div>
 
+                {/* 1. Get this component */}
+                <ComponentDelivery slug={entry.slug} />
+
+                {/* 2. Key Features & Blurb */}
+                {original?.blurb && (
+                  <p className="text-sm text-white/70 leading-relaxed mb-6">{original.blurb}</p>
+                )}
+                {original?.features && original.features.length > 0 && (
+                  <div className="mb-6">
+                    <h4 className="text-xs font-semibold tracking-wide text-white/50 mb-3">KEY FEATURES</h4>
+                    <ul className="space-y-2 mb-4">
+                      {original.features.map((f, i) => (
+                        <li key={i} className="text-sm text-white/70 flex gap-2">
+                          <span className="text-white/40">·</span>
+                          {f}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+
+                {/* 3. Props */}
                 <div className="border border-white/10 rounded-cards p-4 mb-6">
                   <div className="flex items-center justify-between mb-4">
                     <h4 className="text-sm font-semibold text-white">Props</h4>
@@ -335,25 +357,6 @@ export default function OriginalDetailView({
                     ))}
                   </div>
                 </div>
-
-                <ComponentDelivery slug={entry.slug} />
-
-                {original?.blurb && (
-                  <p className="text-sm text-white/70 leading-relaxed mb-6">{original.blurb}</p>
-                )}
-                {original?.features && original.features.length > 0 && (
-                  <>
-                    <h4 className="text-xs font-semibold tracking-wide text-white/50 mb-3">KEY FEATURES</h4>
-                    <ul className="space-y-2 mb-4">
-                      {original.features.map((f, i) => (
-                        <li key={i} className="text-sm text-white/70 flex gap-2">
-                          <span className="text-white/40">·</span>
-                          {f}
-                        </li>
-                      ))}
-                    </ul>
-                  </>
-                )}
               </div>
             </div>
           </div>
@@ -366,3 +369,4 @@ export default function OriginalDetailView({
     </div>
   );
 }
+

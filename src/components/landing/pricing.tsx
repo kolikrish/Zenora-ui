@@ -98,11 +98,11 @@ export function Pricing() {
             href: "/components",
             features: [
                 "Access to Core Free Components",
-                "Direct Copy-Paste Code Ownership",
-                "React 19 & Next.js Compatibility",
-                "Tailwind CSS & Spring Animations",
-                "Community Discord & Support",
-                "Standard Documentation"
+                "CLI (`npx zenora-ui-registry add`) & Copy-Paste",
+                "AI-Native MCP Server Integration",
+                "Zero Extra Configuration Required",
+                "React 19 & Next.js App Router Ready",
+                "Community Discord & Documentation"
             ]
         },
         {

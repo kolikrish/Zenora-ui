@@ -30,21 +30,21 @@ const CARDS_DATA: CardData[] = [
   },
   {
     id: 3,
-    title: 'Dependency-\nhonest',
+    title: 'Zero config,\nCLI delivered',
     description:
-      'Effects use serious tools where needed: GSAP, Motion, Three.js, WebGL, Lenis, React, and Next.js. No surprise magic. No mystery layer.',
+      'Install single-file components with auto-installed peer dependencies via npx zenora-ui-registry add. Zero extra configuration required.',
   },
   {
     id: 4,
-    title: 'Architectural,\nnot copy-paste',
+    title: 'Interactive Charts\n& UI Kits',
     description:
-      'Designed for scale and production readiness. Modular components, clean prop interfaces, and zero hidden styles or global pollution.',
+      '50+ monochromatic dashboard visualizers, gauges, sparklines, and radar telemetry charts crafted with minimalist typography and theme support.',
   },
   {
     id: 5,
-    title: 'Performant by\ndefault',
+    title: 'AI-Native with\nBuilt-in MCP',
     description:
-      '60fps animations powered by GPU hardware acceleration, optimized composition, and leak-free lifecycle management.',
+      'Connect Cursor, Claude Code, or Windsurf directly via Model Context Protocol to query, preview, and generate component code straight in your editor.',
   },
 ];
 

@@ -2,46 +2,46 @@
 
 import React from 'react'
 import { 
-    Code2, 
-    Sliders, 
+    Terminal, 
+    BarChart3, 
+    Bot, 
     Zap, 
-    Layers, 
-    Cpu, 
-    MousePointer2,
-    Sparkles
+    Sparkles, 
+    Code2,
+    MousePointer2
 } from "lucide-react"
 import { motion } from "framer-motion"
 
 const featureList = [
     {
-        icon: Zap,
-        title: "GSAP Powered",
-        desc: "Ultra-smooth, timeline-based animations for complex UI transitions and state-driven motion.",
+        icon: Terminal,
+        title: "Zero-Config CLI",
+        desc: "Add self-contained components in seconds with npx zenora-ui-registry add. Automatically installs peer packages and static assets.",
     },
     {
-        icon: Cpu,
-        title: "Three.js / R3F",
-        desc: "Immersive 3D experiences integrated directly into your React components via React Three Fiber.",
+        icon: Bot,
+        title: "AI-Native MCP Server",
+        desc: "Full Model Context Protocol server built-in. Query, browse, and inject component code directly in Cursor, Claude Code, and Windsurf.",
+    },
+    {
+        icon: BarChart3,
+        title: "Interactive Mono Charts",
+        desc: "50+ monochromatic dashboard visualizers, gauges, and telemetry streams engineered with clean minimalist aesthetics.",
+    },
+    {
+        icon: Zap,
+        title: "Zero Configuration",
+        desc: "No vendor lock-in or complex config files. Every component is an isolated single file with complete copy-paste code ownership.",
     },
     {
         icon: Sparkles,
-        title: "Framer Motion",
-        desc: "Physics-based animations that feel natural and responsive to every interaction.",
+        title: "Kinetic Spring Physics",
+        desc: "Tactile, responsive animations powered by Framer Motion, GSAP timelines, and Three.js WebGL with frame-rate independent easing.",
     },
     {
         icon: Code2,
-        title: "Copy-Paste Ready",
-        desc: "No complex installations. Just copy the code and drop it into your project with ease.",
-    },
-    {
-        icon: Layers,
-        title: "Modular Design",
-        desc: "Components are built as high-level primitives that can be composed and extended.",
-    },
-    {
-        icon: Sliders,
-        title: "Tailwind Ready",
-        desc: "Powered by Tailwind CSS utility classes for effortless customization and theming.",
+        title: "React 19 & Tailwind CSS",
+        desc: "Engineered for Next.js App Router and modern React 19. Styled with standard Tailwind utility classes for effortless theming.",
     }
 ]
 
@@ -80,7 +80,7 @@ export function Features() {
                         transition={{ duration: 0.6, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
                         className="text-[#ffffff60] font-light max-w-2xl mx-auto text-lg leading-relaxed"
                     >
-                        Supercharge your development workflow with precision-crafted components designed for modern web applications.
+                        Supercharge your development workflow with CLI-delivered components, interactive charts, and AI-native MCP tooling.
                     </motion.p>
                 </div>
 

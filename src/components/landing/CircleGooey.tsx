@@ -16,8 +16,8 @@ export interface CircleGooeyProps {
 }
 
 export const CircleGooey: React.FC<CircleGooeyProps> = ({
-  text1 = 'Google Forms is too plain with no data. Typeform is too expensive and bloated.',
-  text2 = 'Zenora UI is the sweetest spot - free, fast and powered by AI to help you build and track forms that actually perform.',
+  text1 = 'Generic component libraries are rigid and bloated. Traditional UI kits require tedious setup.',
+  text2 = 'Zenora UI is crafted for speed — zero extra configuration, AI-native MCP integration, and interactive charts for modern interfaces.',
   className = '',
 }) => {
   const containerRef = useRef<HTMLDivElement>(null);

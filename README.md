@@ -155,5 +155,5 @@ Most components here are recreations of the best out there. I don't claim to be 
 
 ## License
 
-[UNLICENSED](package.json). The components are free to copy and use in personal and commercial projects. The site platform and registry branding are not licensed for verbatim redistribution.
+This project is licensed under the [MIT License](LICENSE) - see the [LICENSE](LICENSE) file for details. Free to use in personal and commercial projects.
 

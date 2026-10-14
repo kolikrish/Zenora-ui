@@ -18,12 +18,12 @@ if (typeof window !== 'undefined') {
 const CONFIG_WORDS = [
     "We craft",
     "living interfaces.",
-    "Next dimension",
-    "of motion.",
-    "Physics-driven.",
-    "GSAP & Three.js.",
-    "Framer Motion.",
+    "Zero config CLI.",
+    "Interactive charts.",
+    "AI-native MCP.",
+    "Spring physics.",
     "Real source code",
+    "you truly own.",
 ];
 
 // 2. CYLINDER RADIUS (translateZ in pixels)

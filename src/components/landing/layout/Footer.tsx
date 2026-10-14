@@ -65,12 +65,14 @@ export function Footer() {
           </div>
 
           {/* Feature Badge / Lock Info */}
-          <div className="flex items-center gap-2 text-xs md:text-sm text-white/50 font-light">
-            <span>React + Next.js</span>
+          <div className="flex flex-wrap items-center gap-2 text-xs md:text-sm text-white/50 font-light">
+            <span>React 19 &amp; Next.js</span>
             <span>·</span>
-            <span>Copy - paste</span>
+            <span>CLI &amp; MCP</span>
             <span>·</span>
-            <span>Source-first code</span>
+            <span>Interactive Charts</span>
+            <span>·</span>
+            <span>Zero Configuration</span>
           </div>
         </div>
       </div>
@@ -221,8 +223,8 @@ export function Footer() {
                 </Link>
               </li>
               <li>
-                <Link href="/docs" className="hover:text-white transition-colors">
-                  Dependencies
+                <Link href="/mcp" className="hover:text-white transition-colors">
+                  MCP
                 </Link>
               </li>
               <li>
@@ -383,8 +385,10 @@ export function Footer() {
         {/* Bottom Bar Copyright */}
         <div className="pt-10 border-t border-white/10 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-white/40 font-light">
           <p>
-            © {new Date().getFullYear()} Zenora UI. All rights reserved. · Zenora UI is built for developers · Small motion. Big signal.
+            © {new Date().getFullYear()} Zenora UI. MIT Licensed. · Built for developers · Small motion. Big signal.
           </p>
+
+          <p>Built & Designed By Krishh.</p>
         </div>
       </div>
     </footer>

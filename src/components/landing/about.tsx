@@ -22,7 +22,7 @@ export function About() {
         offset: ["start end", "end start"]
     });
 
-    const text = "We are Zenora, we help developers like you to build beautiful and interactive user interfaces with ease using our premium animated components built with GSAP, Three.js and Framer Motion.";
+    const text = "Zenora UI delivers production-ready animated components, interactive charts, and AI-native MCP tooling with zero configuration and seamless CLI delivery.";
     const words = text.split(" ");
 
     const containerVariants = {
