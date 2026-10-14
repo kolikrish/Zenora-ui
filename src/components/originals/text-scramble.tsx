@@ -154,21 +154,21 @@ export const ScrambleIn = forwardRef<ScrambleInHandle, ScrambleInProps>(
 ScrambleIn.displayName = "ScrambleIn"
 
 const DEFAULT_TITLES = [
-  "1. One More Time (featuring Romanthony) - 5:20",
-  "2. Aerodynamic - 3:27",
-  "3. Digital Love - 4:58",
-  "4. Harder, Better, Faster, Stronger - 3:45",
-  "5. Crescendolls - 3:31",
-  "6. Nightvision - 1:44",
-  "7. Superheroes - 3:57",
-  "8. High Life - 3:22",
-  "9. Something About Us - 3:51",
-  "10. Voyager - 3:47",
-  "11. Veridis Quo - 5:44",
-  "12. Short Circuit - 3:26",
-  "13. Face to Face (featuring Todd Edwards) - 3:58",
-  "14. Too Long (featuring Romanthony) - 10:00",
-]
+  "1. Midnight Dreams (Lost in the City Lights) - 3:42",
+  "2. Neon Skies (Driving Through the Night) - 4:15",
+  "3. Lost in the Echo (Memories of Yesterday) - 3:58",
+  "4. Waves of Silence (Whispers of the Ocean) - 4:32",
+  "5. City Lights (Under the Golden Moon) - 3:26",
+  "6. Afterglow (When the Sun Goes Down) - 2:54",
+  "7. Floating Away (Beyond the Clouds) - 4:08",
+  "8. Cosmic Journey (Across the Universe) - 3:37",
+  "9. Somewhere in Time (A Place We Used to Know) - 3:51",
+  "10. Ocean Eyes (Reflections in the Water) - 4:22",
+  "11. Digital Sunset (A New World Awaits) - 5:14",
+  "12. Fading Memories (Echoes of Our Past) - 3:46",
+  "13. Beyond the Horizon (Chasing Endless Dreams) - 4:05",
+  "14. Endless Night (Until the Morning Comes) - 6:18",
+];
 
 export interface TextScrambleProps {
   titles?: string[]
