@@ -28,6 +28,7 @@ const PageTransition = dynamic(() => import("./Page-transition").then(m => m.Pag
 const SwapTransition = dynamic(() => import("./swap-transition"));
 const MavenTransition = dynamic(() => import("./Maven-transition"));
 const TextAnimation = dynamic(() => import("./text-animation"));
+const TextScramble = dynamic(() => import("./text-scramble"));
 const AuroraCursor = dynamic(() => import("./Aurora-cursor").then(m => m.AuroraCursor));
 const SvgTextHover = dynamic(() => import("./SVG-text-hover").then(m => m.SvgTextHover));
 const ScrollTunnel = dynamic(() => import("./Scroll-tunnel"));
@@ -83,6 +84,7 @@ export const ORIGINAL_COMPONENTS: Record<string, React.ComponentType<any>> = {
   "swap-transition": SwapTransition,
   "maven-transition": MavenTransition,
   "text-animation": TextAnimation,
+  "text-scramble": TextScramble,
   "aurora-cursor": AuroraCursor,
   "svg-text-hover": SvgTextHover,
   "scroll-tunnel": ScrollTunnel,
@@ -129,6 +131,7 @@ export const ORIGINAL_LOADERS: Record<string, () => Promise<unknown>> = {
   "mask-page-transition": () => import("./MaskPageTransition"),
   "maven-transition": () => import("./Maven-transition"),
   "text-animation": () => import("./text-animation"),
+  "text-scramble": () => import("./text-scramble"),
   "counter-loader-hero": () => import("./CounterLoaderHero"),
   "ink-reveal-cursor": () => import("./InkRevealCursor"),
   "mono-rounded-spline-line": () => import("./mono-charts/MonoRoundedLineChart"),

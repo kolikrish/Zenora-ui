@@ -9,6 +9,7 @@ export const ORIGINAL_SOURCE_FILES: Record<string, string> = {
   "mask-page-transition": "MaskPageTransition",
   "maven-transition": "Maven-transition",
   "text-animation": "text-animation",
+  "text-scramble": "text-scramble",
   "counter-loader-hero": "CounterLoaderHero",
   "ink-reveal-cursor": "InkRevealCursor",
   "list-hover-cards": "ListHoverCards",

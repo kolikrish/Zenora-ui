@@ -160,6 +160,25 @@ export const ORIGINALS: OriginalEntry[] = [
     ]
   },
   {
+    key: "text-scramble",
+    name: "Text Scramble",
+    category: "Typography",
+    blurb: "A cryptographic text scramble animation that decodes character strings with configurable stagger, speed, and randomized glyph sequences.",
+    features: [
+      "Imperative handle ref controls for synchronized or staggered line-by-line animations",
+      "Dynamic random glyph substitution with smooth character-reveal progression",
+      "Interactive tap or click to re-trigger sequence with custom speed and character pools"
+    ],
+    controls: [
+      { key: "scrambleSpeed", label: "Scramble Speed", type: "slider", default: 25, min: 10, max: 100, step: 5, unit: "ms", description: "Speed of individual character reshuffling." },
+      { key: "scrambledLetterCount", label: "Scrambled Letters", type: "slider", default: 5, min: 1, max: 12, step: 1, description: "Number of randomized trailing characters per word." },
+      { key: "staggerDelay", label: "Stagger Delay", type: "slider", default: 50, min: 10, max: 200, step: 10, unit: "ms", description: "Delay in ms between sequential lines." },
+      { key: "background", label: "Background", type: "color", default: "#ffffff", description: "Container background color." },
+      { key: "color", label: "Text Color", type: "color", default: "#111416", description: "Resolved text color." },
+      { key: "scrambledColor", label: "Scramble Color", type: "color", default: "#2563eb", description: "Highlight color for actively scrambling glyphs." }
+    ]
+  },
+  {
     key: "aurora-cursor",
     name: "Aurora Cursor",
     category: "Cursors",
