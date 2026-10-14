@@ -8,6 +8,7 @@ export const ORIGINAL_SOURCE_FILES: Record<string, string> = {
   "falling-image-trail": "FallingImageTrail",
   "mask-page-transition": "MaskPageTransition",
   "maven-transition": "Maven-transition",
+  "text-animation": "text-animation",
   "counter-loader-hero": "CounterLoaderHero",
   "ink-reveal-cursor": "InkRevealCursor",
   "list-hover-cards": "ListHoverCards",

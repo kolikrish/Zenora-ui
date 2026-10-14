@@ -140,6 +140,26 @@ export const ORIGINALS: OriginalEntry[] = [
     ]
   },
   {
+    key: "text-animation",
+    name: "Text Animation",
+    category: "Typography",
+    blurb: "A dynamic signature-style calligraphy text animation that draws glyph outlines in real-time using vector font parsing and stroke-dasharray SVG masking.",
+    features: [
+      "Dynamic opentype.js vector path extraction from TrueType and OpenType fonts",
+      "Layered stroke-dasharray reveal masks with sequential stagger delays",
+      "Fully customizable font size, animation duration, colors, and interactive replay"
+    ],
+    controls: [
+      { key: "text", label: "Text", type: "text", default: "Zenora UI", description: "Text string to render and animate." },
+      { key: "description", label: "Description", type: "text", default: "Dynamic calligraphy vectors brought to life with stroke-by-stroke SVG masks.", description: "Small tagline or description beneath the animated heading." },
+      { key: "color", label: "Color", type: "color", default: "#ffffff", description: "Stroke and fill color of the text." },
+      { key: "fontSize", label: "Font Size", type: "slider", default: 54, min: 20, max: 120, step: 2, description: "Font size in pixels." },
+      { key: "duration", label: "Duration", type: "slider", default: 1.6, min: 0.5, max: 4, step: 0.1, unit: "s", description: "Stroke drawing duration." },
+      { key: "delay", label: "Delay", type: "slider", default: 0.1, min: 0, max: 2, step: 0.1, unit: "s", description: "Initial animation delay." },
+      { key: "once", label: "Animate Once", type: "toggle", default: false, description: "Whether to animate only once when in view." }
+    ]
+  },
+  {
     key: "aurora-cursor",
     name: "Aurora Cursor",
     category: "Cursors",

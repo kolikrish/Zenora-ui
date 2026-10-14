@@ -11,6 +11,7 @@ export const ORIGINAL_SLUGS: ReadonlySet<string> = new Set([
   "swap-transition",
   "page-transition",
   "maven-transition",
+  "text-animation",
   "nav-animation",
   "image-reveal",
   "hover-name-gallery",
