@@ -308,3 +308,72 @@ html.lenis, html.lenis body {
     pointer-events: none;
 }
 
+/* From Uiverse.io by alexmaracinaru - Zenora UI Theme */
+.cta {
+  position: relative;
+  margin: auto;
+  padding: 11px 22px;
+  height: 42px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+  border: none;
+  background: none;
+  cursor: pointer;
+  text-decoration: none;
+  border-radius: 50px;
+}
+
+.cta:before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: block;
+  border-radius: 50px;
+  background: linear-gradient(135deg, #666BFF, #8286FF);
+  width: 42px;
+  height: 42px;
+  transition: all 0.3s ease;
+  z-index: 0;
+}
+
+.cta span {
+  position: relative;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  color: #ffffff;
+  z-index: 1;
+}
+
+.cta svg {
+  position: relative;
+  top: 0;
+  margin-left: 10px;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke: #ffffff;
+  stroke-width: 2;
+  transform: translateX(-5px);
+  transition: all 0.3s ease;
+  z-index: 1;
+}
+
+.cta:hover:before {
+  width: 100%;
+  background: linear-gradient(135deg, #666BFF, #8286FF);
+  box-shadow: 0 0 25px rgba(102, 107, 255, 0.20);
+}
+
+.cta:hover svg {
+  transform: translateX(0);
+}
+
+.cta:active {
+  transform: scale(0.95);
+}
+
