@@ -282,7 +282,7 @@ export function Footer() {
             <ul className="space-y-3 text-sm text-white/60 font-light pt-2">
               <li>
                 <a
-                  href="https://twitter.com"
+                  href="https://x.com/Krishkoli163797"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="hover:text-white transition-colors"

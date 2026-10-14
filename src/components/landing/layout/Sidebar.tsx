@@ -70,11 +70,11 @@ export default function Sidebar({
   const isShowing = useRef(false);
 
   // ── Collapse state ────────────────────────────────────────────────────
-  const [hoverCollapsed, setHoverCollapsed] = useState(true);
-  const collapsed = hoverCollapsed && !mobileOpen;
+  const [isCollapsed, setIsCollapsed] = useState(false);
+  const collapsed = isCollapsed && !mobileOpen;
 
   function toggleCollapsed() {
-    setHoverCollapsed((c) => !c);
+    setIsCollapsed((c) => !c);
   }
 
   function clearHoverTimer() {
@@ -144,8 +144,6 @@ export default function Sidebar({
         />
       )}
       <aside
-        onMouseEnter={() => setHoverCollapsed(false)}
-        onMouseLeave={() => setHoverCollapsed(true)}
         className={`fixed inset-y-0 left-0 z-[60] bg-bg border-r border-border overflow-y-auto overflow-x-hidden no-scrollbar transition-[width,padding,transform] duration-[420ms] ease-[cubic-bezier(0.65,0,0.35,1)] ${
           mobileOpen ? "translate-x-0" : "-translate-x-full"
         } lg:static lg:z-auto lg:shrink-0 lg:h-full lg:translate-x-0 ${
@@ -201,7 +199,7 @@ export default function Sidebar({
               <Tooltip text="Search">
                 <button
                   onClick={() => {
-                    setHoverCollapsed(false);
+                    setIsCollapsed(false);
                     requestAnimationFrame(() => searchInputRef.current?.focus());
                   }}
                   className="flex justify-center py-2 rounded-medium text-muted hover:text-chalk transition-colors"
