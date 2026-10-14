@@ -1,6 +1,6 @@
 "use client";
 
-import { Suspense, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { Suspense, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import Link from "next/link";
 import {
   ChevronLeft,
@@ -94,11 +94,16 @@ function formatDefault(v: unknown) {
 
 export default function OriginalDetailView({
   entry,
+  similar,
   allComponents,
+  sourceCode: initialSourceCode,
+  fileName: initialFileName,
 }: {
   entry: ComponentEntry;
-  similar: ComponentEntry[];
+  similar?: ComponentEntry[];
   allComponents: ComponentEntry[];
+  sourceCode?: string;
+  fileName?: string;
 }) {
   const original = getOriginal(entry.slug);
   const Comp = ORIGINAL_COMPONENTS[entry.slug];
@@ -106,11 +111,37 @@ export default function OriginalDetailView({
 
   const [params, setParams] = useState<Params>(() => getOriginalDefaults(entry.slug));
   const [tab, setTab] = useState<"preview" | "code">("preview");
+  const [codeView, setCodeView] = useState<"component" | "usage">("component");
+  const [componentCode, setComponentCode] = useState<string>(initialSourceCode ?? "");
+  const [componentFileName, setComponentFileName] = useState<string>(initialFileName ?? `${entry.slug}.tsx`);
+  const [copiedCode, setCopiedCode] = useState(false);
+  const [loadingCode, setLoadingCode] = useState(!initialSourceCode);
   const [replayKey, setReplayKey] = useState(0);
   const [customizeOpen, setCustomizeOpen] = useState(false);
   const [detailsOpen, setDetailsOpen] = useState(false);
   const [copiedCli, setCopiedCli] = useState(false);
   const cliCommand = `npx zenora-ui-registry@latest add ${entry.slug}`;
+
+  useEffect(() => {
+    if (componentCode) return;
+    let cancelled = false;
+    setLoadingCode(true);
+    fetch(`/api/components/${entry.slug}`)
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (!cancelled && data?.code) {
+          setComponentCode(data.code);
+          if (data.fileName) setComponentFileName(data.fileName);
+        }
+      })
+      .catch(() => {})
+      .finally(() => {
+        if (!cancelled) setLoadingCode(false);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [entry.slug, componentCode]);
 
   async function copyCliCommand() {
     try {
@@ -146,6 +177,15 @@ export default function OriginalDetailView({
   }
 
   const snippet = generateUsageSnippet(entry.name, schema, params);
+  const activeCode = codeView === "component" ? (componentCode || snippet) : snippet;
+
+  async function copyActiveCode() {
+    try {
+      await navigator.clipboard.writeText(activeCode);
+      setCopiedCode(true);
+      setTimeout(() => setCopiedCode(false), 2000);
+    } catch {}
+  }
 
   function openDetails() {
     setCustomizeOpen(false);
@@ -254,9 +294,71 @@ export default function OriginalDetailView({
                 </DesktopFrame>
               )
             ) : (
-              <pre className="w-full h-full overflow-auto p-6 text-xs leading-relaxed text-white/80 font-mono whitespace-pre bg-[#0a0a0b]">
-                {snippet}
-              </pre>
+              <div className="w-full h-full flex flex-col bg-[#090a0d]">
+                {/* Code Viewer Sub-header */}
+                <div className="shrink-0 flex items-center justify-between gap-2 px-3 sm:px-6 py-2.5 border-b border-white/10 bg-[#0d0f12]">
+                  {/* Tabs: Component Code vs Usage */}
+                  <div className="flex items-center gap-1.5 p-1 bg-black/50 border border-white/10 rounded-lg">
+                    <button
+                      type="button"
+                      onClick={() => setCodeView("component")}
+                      className={`flex items-center gap-1.5 px-3 py-1 rounded-md text-xs font-mono transition-all ${
+                        codeView === "component"
+                          ? "bg-white/15 text-white font-medium shadow-sm"
+                          : "text-white/50 hover:text-white/80"
+                      }`}
+                    >
+                      <Code2 size={13} />
+                      <span className="truncate max-w-[140px] sm:max-w-none">{componentFileName}</span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setCodeView("usage")}
+                      className={`flex items-center gap-1.5 px-3 py-1 rounded-md text-xs font-mono transition-all ${
+                        codeView === "usage"
+                          ? "bg-white/15 text-white font-medium shadow-sm"
+                          : "text-white/50 hover:text-white/80"
+                      }`}
+                    >
+                      <span>Usage</span>
+                    </button>
+                  </div>
+
+                  {/* Right: Copy Button */}
+                  <button
+                    type="button"
+                    onClick={copyActiveCode}
+                    className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-mono text-zinc-300 hover:text-white transition-colors cursor-pointer"
+                    title="Copy code to clipboard"
+                  >
+                    {copiedCode ? (
+                      <>
+                        <Check size={13} className="text-emerald-400" />
+                        <span className="text-emerald-400 font-sans">Copied!</span>
+                      </>
+                    ) : (
+                      <>
+                        <Copy size={13} />
+                        <span className="font-sans hidden sm:inline">Copy {codeView === "component" ? "Component" : "Usage"}</span>
+                        <span className="font-sans sm:hidden">Copy</span>
+                      </>
+                    )}
+                  </button>
+                </div>
+
+                {/* Code Content */}
+                <div className="relative flex-1 min-h-0 overflow-auto p-4 sm:p-6 font-mono text-xs leading-relaxed text-zinc-300 selection:bg-white/20">
+                  {loadingCode && codeView === "component" && !componentCode ? (
+                    <div className="flex items-center justify-center h-full text-white/40 font-mono text-sm">
+                      Loading component source...
+                    </div>
+                  ) : (
+                    <pre className="whitespace-pre overflow-x-auto no-scrollbar">
+                      <code>{activeCode}</code>
+                    </pre>
+                  )}
+                </div>
+              </div>
             )}
 
             {/* Bottom Center Floating CLI Install Command */}

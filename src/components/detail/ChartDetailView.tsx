@@ -1,6 +1,6 @@
 "use client";
 
-import { Suspense, useMemo, useState } from "react";
+import { Suspense, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { ArrowLeft, Check, Code2, Copy, Eye, PanelLeft, RotateCw, SlidersHorizontal, Terminal } from "lucide-react";
 import Header from "@/components/landing/layout/Header";
@@ -24,19 +24,49 @@ const BASE_CHART_PROPS = [
 export default function ChartDetailView({
   entry,
   allComponents,
+  sourceCode: initialSourceCode,
+  fileName: initialFileName,
 }: {
   entry: ComponentEntry;
   allComponents: ComponentEntry[];
+  sourceCode?: string;
+  fileName?: string;
 }) {
   const original = getOriginal(entry.slug);
   const Comp = ORIGINAL_COMPONENTS[entry.slug];
   const schema = useMemo(() => original?.controls ?? [], [original]);
 
   const [tab, setTab] = useState<"preview" | "code">("preview");
+  const [codeView, setCodeView] = useState<"component" | "usage">("component");
+  const [componentCode, setComponentCode] = useState<string>(initialSourceCode ?? "");
+  const [componentFileName, setComponentFileName] = useState<string>(initialFileName ?? `${entry.slug}.tsx`);
+  const [copiedCode, setCopiedCode] = useState(false);
+  const [loadingCode, setLoadingCode] = useState(!initialSourceCode);
   const [theme, setTheme] = useState<"dark" | "light">("dark");
   const [params, setParams] = useState<Params>(() => getOriginalDefaults(entry.slug));
   const [replayKey, setReplayKey] = useState(0);
   const [copied, setCopied] = useState(false);
+
+  useEffect(() => {
+    if (componentCode) return;
+    let cancelled = false;
+    setLoadingCode(true);
+    fetch(`/api/components/${entry.slug}`)
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (!cancelled && data?.code) {
+          setComponentCode(data.code);
+          if (data.fileName) setComponentFileName(data.fileName);
+        }
+      })
+      .catch(() => {})
+      .finally(() => {
+        if (!cancelled) setLoadingCode(false);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [entry.slug, componentCode]);
 
   // Same left nav as the component detail page. Search, sort and category are
   // cosmetic here as there's no grid on this page to apply them to; they just
@@ -53,6 +83,16 @@ export default function ChartDetailView({
 
   const installCommand = `npx zenora-ui-registry@latest add ${entry.slug}`;
   const snippet = generateUsageSnippet(entry.name, schema, params);
+
+  const activeCode = codeView === "component" ? (componentCode || snippet) : snippet;
+
+  async function copyActiveCode() {
+    try {
+      await navigator.clipboard.writeText(activeCode);
+      setCopiedCode(true);
+      setTimeout(() => setCopiedCode(false), 2000);
+    } catch {}
+  }
 
   function updateParam(key: string, value: ParamValue) {
     setParams((p) => ({ ...p, [key]: value }));
@@ -187,9 +227,50 @@ export default function ChartDetailView({
             )}
 
             {tab === "code" && (
-              <pre className="border border-border rounded-cards p-5 text-xs leading-relaxed text-pearl font-mono whitespace-pre overflow-x-auto bg-panel">
-                {snippet}
-              </pre>
+              <div className="border border-border rounded-cards overflow-hidden bg-panel">
+                <div className="flex items-center justify-between px-4 py-2.5 border-b border-border-soft bg-card">
+                  <div className="flex items-center gap-1.5 p-1 bg-panel border border-border rounded-lg">
+                    <button
+                      type="button"
+                      onClick={() => setCodeView("component")}
+                      className={`flex items-center gap-1.5 px-3 py-1 rounded-md text-xs font-mono transition-all ${
+                        codeView === "component"
+                          ? "bg-white/15 text-white font-semibold"
+                          : "text-muted hover:text-pearl"
+                      }`}
+                    >
+                      <Code2 size={13} />
+                      <span>{componentFileName}</span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setCodeView("usage")}
+                      className={`flex items-center gap-1.5 px-3 py-1 rounded-md text-xs font-mono transition-all ${
+                        codeView === "usage"
+                          ? "bg-white/15 text-white font-semibold"
+                          : "text-muted hover:text-pearl"
+                      }`}
+                    >
+                      <span>Usage</span>
+                    </button>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={copyActiveCode}
+                    className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-panel hover:bg-card border border-border text-xs font-mono text-pearl transition-colors cursor-pointer"
+                  >
+                    {copiedCode ? <Check size={13} className="text-emerald-400" /> : <Copy size={13} />}
+                    <span>{copiedCode ? "Copied!" : `Copy ${codeView === "component" ? "Component" : "Usage"}`}</span>
+                  </button>
+                </div>
+                <div className="p-5 font-mono text-xs leading-relaxed text-pearl whitespace-pre overflow-x-auto max-h-[600px]">
+                  {loadingCode && codeView === "component" && !componentCode ? (
+                    <div className="text-muted">Loading component source...</div>
+                  ) : (
+                    <code>{activeCode}</code>
+                  )}
+                </div>
+              </div>
             )}
 
             {(
