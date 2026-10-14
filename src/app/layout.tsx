@@ -14,6 +14,7 @@ import {
   Nanum_Pen_Script,
 } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
+import { SpeedInsights } from "@vercel/speed-insights/next";
 import AcceptConditionsModal from "@/components/common/AcceptConditionsModal";
 import "./globals.css";
 
@@ -130,6 +131,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         {children}
         <AcceptConditionsModal />
         <Analytics />
+        <SpeedInsights />
       </body>
     </html>
   );
