@@ -3,7 +3,6 @@
 import React from 'react'
 import { 
     Terminal, 
-    BarChart3, 
     Bot, 
     Zap, 
     Sparkles, 
@@ -24,9 +23,9 @@ const featureList = [
         desc: "Full Model Context Protocol server built-in. Query, browse, and inject component code directly in Cursor, Claude Code, and Windsurf.",
     },
     {
-        icon: BarChart3,
-        title: "Interactive Mono Charts",
-        desc: "50+ monochromatic dashboard visualizers, gauges, and telemetry streams engineered with clean minimalist aesthetics.",
+        icon: MousePointer2,
+        title: "Kinetic Micro-Interactions",
+        desc: "Fluid hover trails, kinetic transitions, dynamic galleries, and cursor effects engineered with clean minimalist aesthetics.",
     },
     {
         icon: Zap,
@@ -80,7 +79,7 @@ export function Features() {
                         transition={{ duration: 0.6, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
                         className="text-[#ffffff60] font-light max-w-2xl mx-auto text-lg leading-relaxed"
                     >
-                        Supercharge your development workflow with CLI-delivered components, interactive charts, and AI-native MCP tooling.
+                        Supercharge your development workflow with CLI-delivered components, kinetic animations, and AI-native MCP tooling.
                     </motion.p>
                 </div>
 

@@ -22,7 +22,7 @@ export function About() {
         offset: ["start end", "end start"]
     });
 
-    const text = "Zenora UI delivers production-ready animated components, interactive charts, and AI-native MCP tooling with zero configuration and seamless CLI delivery.";
+    const text = "Zenora UI delivers production-ready animated components, kinetic micro-interactions, and AI-native MCP tooling with zero configuration and seamless CLI delivery.";
     const words = text.split(" ");
 
     const containerVariants = {

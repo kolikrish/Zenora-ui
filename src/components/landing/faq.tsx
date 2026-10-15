@@ -18,8 +18,8 @@ const faqs = [
         answer: "Zero extra configuration required. There are no bloated runtime packages or proprietary wrappers. Components are standard Tailwind CSS and React/Next.js files that you own 100% in your own codebase."
     },
     {
-        question: "Does Zenora UI support data visualization and charts?",
-        answer: "Yes! Zenora UI includes high-performance Mono-Charts and data visualization kits with interactive tooltips, responsive viewports, and fluid kinetic physics ready for modern dashboards."
+        question: "Can I customize component animations and styles?",
+        answer: "Yes! Every component is delivered as readable, uncompiled source code styled with Tailwind CSS and animated with GSAP or Motion. You can tweak props, timing, colors, and layout directly in your project."
     },
     {
         question: "How does the AI-Native MCP (Model Context Protocol) integration work?",

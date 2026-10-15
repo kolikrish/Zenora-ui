@@ -4,7 +4,7 @@ import dynamic from "next/dynamic";
 
 // Every component is split into its own chunk and only downloaded when a page
 // actually renders it. Importing them statically put the whole library —
-// three.js, matter-js, recharts, GSAP plugins — into every page that showed
+// three.js, GSAP plugins — into every page that showed
 // even one card.
 
 const InfiniteDragGrid = dynamic(() => import("./Grid-infinite"));
@@ -35,31 +35,6 @@ const ScrollTunnel = dynamic(() => import("./Scroll-tunnel"));
 const SavourScroll = dynamic(() => import("./Savour-scroll").then(m => m.SavourScroll));
 const ImgGallery = dynamic(() => import("./Image-gallery").then(m => m.ImgGallery));
 const MagneticCards = dynamic(() => import("./magneticCards"));
-const MonoRoundedLineChart = dynamic(() => import("./mono-charts/MonoRoundedLineChart").then((m) => m.MonoRoundedLineChart));
-const MonoRoundedAreaChart = dynamic(() => import("./mono-charts/MonoRoundedAreaChart").then((m) => m.MonoRoundedAreaChart));
-const MonoRoundedDonutChart = dynamic(() => import("./mono-charts/MonoRoundedDonutChart").then((m) => m.MonoRoundedDonutChart));
-const MonoRoundedComposedChart = dynamic(() => import("./mono-charts/MonoRoundedComposedChart").then((m) => m.MonoRoundedComposedChart));
-const MonoRoundedScatterChart = dynamic(() => import("./mono-charts/MonoRoundedScatterChart").then((m) => m.MonoRoundedScatterChart));
-const MonoRoundedStepChart = dynamic(() => import("./mono-charts/MonoRoundedStepChart").then((m) => m.MonoRoundedStepChart));
-const MonoRoundedRadarChart = dynamic(() => import("./mono-charts/MonoRoundedRadarChart").then((m) => m.MonoRoundedRadarChart));
-const MonoRoundedSparklineChart = dynamic(() => import("./mono-charts/MonoRoundedSparklineChart").then((m) => m.MonoRoundedSparklineChart));
-const MonoRoundedMeterChart = dynamic(() => import("./mono-charts/MonoRoundedMeterChart").then((m) => m.MonoRoundedMeterChart));
-const MonoRoundedWaterfallChart = dynamic(() => import("./mono-charts/MonoRoundedWaterfallChart").then((m) => m.MonoRoundedWaterfallChart));
-const MagneticColumns = dynamic(() => import("./mono-charts/MagneticColumns").then((m) => m.MagneticColumns));
-const RankRace = dynamic(() => import("./mono-charts/RankRace").then((m) => m.RankRace));
-const HourDial = dynamic(() => import("./mono-charts/HourDial").then((m) => m.HourDial));
-const VelocityGauge = dynamic(() => import("./mono-charts/VelocityGauge").then((m) => m.VelocityGauge));
-const DrillSunburst = dynamic(() => import("./mono-charts/DrillSunburst").then((m) => m.DrillSunburst));
-const SplinePulse = dynamic(() => import("./mono-charts/SplinePulse").then((m) => m.SplinePulse));
-const PulseRings = dynamic(() => import("./mono-charts/PulseRings").then((m) => m.PulseRings));
-const LensRange = dynamic(() => import("./mono-charts/LensRange").then((m) => m.LensRange));
-const LiveSignal = dynamic(() => import("./mono-charts/LiveSignal").then((m) => m.LiveSignal));
-const OrbitSegments = dynamic(() => import("./mono-charts/OrbitSegments").then((m) => m.OrbitSegments));
-const LiquidTank = dynamic(() => import("./mono-charts/LiquidTank").then((m) => m.LiquidTank));
-const ScrubTimeline = dynamic(() => import("./mono-charts/ScrubTimeline").then((m) => m.ScrubTimeline));
-const FlowStream = dynamic(() => import("./mono-charts/FlowStream").then((m) => m.FlowStream));
-const TiltGlowPanel = dynamic(() => import("./mono-charts/TiltGlowPanel").then((m) => m.TiltGlowPanel));
-const MorphViews = dynamic(() => import("./mono-charts/MorphViews").then((m) => m.MorphViews));
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export const ORIGINAL_COMPONENTS: Record<string, React.ComponentType<any>> = {
@@ -91,31 +66,6 @@ export const ORIGINAL_COMPONENTS: Record<string, React.ComponentType<any>> = {
   "savour-scroll": SavourScroll,
   "image-gallery": ImgGallery,
   "magnetic-cards": MagneticCards,
-  "mono-rounded-spline-line": MonoRoundedLineChart,
-  "mono-curved-wave-area": MonoRoundedAreaChart,
-  "mono-rounded-donut-ring": MonoRoundedDonutChart,
-  "mono-hybrid-spline-bar": MonoRoundedComposedChart,
-  "mono-scatter-matrix": MonoRoundedScatterChart,
-  "mono-step-progression": MonoRoundedStepChart,
-  "mono-polygon-web-radar": MonoRoundedRadarChart,
-  "mono-sparkline-telemetry": MonoRoundedSparklineChart,
-  "mono-arc-meter-gauge": MonoRoundedMeterChart,
-  "mono-waterfall-steps": MonoRoundedWaterfallChart,
-  "magnetic-columns": MagneticColumns,
-  "rank-race": RankRace,
-  "hour-dial": HourDial,
-  "velocity-gauge": VelocityGauge,
-  "drill-sunburst": DrillSunburst,
-  "spline-pulse": SplinePulse,
-  "pulse-rings": PulseRings,
-  "lens-range": LensRange,
-  "live-signal": LiveSignal,
-  "orbit-segments": OrbitSegments,
-  "liquid-tank": LiquidTank,
-  "scrub-timeline": ScrubTimeline,
-  "flow-stream": FlowStream,
-  "tilt-glow-panel": TiltGlowPanel,
-  "morph-views": MorphViews,
 };
 
 /**
@@ -134,29 +84,4 @@ export const ORIGINAL_LOADERS: Record<string, () => Promise<unknown>> = {
   "text-scramble": () => import("./text-scramble"),
   "counter-loader-hero": () => import("./CounterLoaderHero"),
   "ink-reveal-cursor": () => import("./InkRevealCursor"),
-  "mono-rounded-spline-line": () => import("./mono-charts/MonoRoundedLineChart"),
-  "mono-curved-wave-area": () => import("./mono-charts/MonoRoundedAreaChart"),
-  "mono-rounded-donut-ring": () => import("./mono-charts/MonoRoundedDonutChart"),
-  "mono-hybrid-spline-bar": () => import("./mono-charts/MonoRoundedComposedChart"),
-  "mono-scatter-matrix": () => import("./mono-charts/MonoRoundedScatterChart"),
-  "mono-step-progression": () => import("./mono-charts/MonoRoundedStepChart"),
-  "mono-polygon-web-radar": () => import("./mono-charts/MonoRoundedRadarChart"),
-  "mono-sparkline-telemetry": () => import("./mono-charts/MonoRoundedSparklineChart"),
-  "mono-arc-meter-gauge": () => import("./mono-charts/MonoRoundedMeterChart"),
-  "mono-waterfall-steps": () => import("./mono-charts/MonoRoundedWaterfallChart"),
-  "magnetic-columns": () => import("./mono-charts/MagneticColumns"),
-  "rank-race": () => import("./mono-charts/RankRace"),
-  "hour-dial": () => import("./mono-charts/HourDial"),
-  "velocity-gauge": () => import("./mono-charts/VelocityGauge"),
-  "drill-sunburst": () => import("./mono-charts/DrillSunburst"),
-  "spline-pulse": () => import("./mono-charts/SplinePulse"),
-  "pulse-rings": () => import("./mono-charts/PulseRings"),
-  "lens-range": () => import("./mono-charts/LensRange"),
-  "live-signal": () => import("./mono-charts/LiveSignal"),
-  "orbit-segments": () => import("./mono-charts/OrbitSegments"),
-  "liquid-tank": () => import("./mono-charts/LiquidTank"),
-  "scrub-timeline": () => import("./mono-charts/ScrubTimeline"),
-  "flow-stream": () => import("./mono-charts/FlowStream"),
-  "tilt-glow-panel": () => import("./mono-charts/TiltGlowPanel"),
-  "morph-views": () => import("./mono-charts/MorphViews"),
 };

@@ -26,7 +26,7 @@ import { getOriginal, getOriginalDefaults } from "@/lib/originalControls";
 import { ORIGINAL_COMPONENTS } from "@/components/originals";
 import { generateUsageSnippet } from "@/lib/usageSnippet";
 import type { Params, ParamValue } from "@/lib/effects";
-import { CHARTS_PAGE_CATEGORIES, type ComponentEntry, type SortKey } from "@/lib/types";
+import type { ComponentEntry, SortKey } from "@/lib/types";
 
 /** Below tablet width, render the preview at a desktop-sized canvas scaled down to fit,
  *  so phones see the component as it looks on desktop instead of a squashed full-screen version. */
@@ -211,7 +211,7 @@ export default function OriginalDetailView({
       <main className="flex-1 min-w-0 h-full overflow-y-auto no-scrollbar">
         {/* Phones get the site navbar back, since the sidebar is hidden there */}
         <div className="md:hidden">
-          <Header section={CHARTS_PAGE_CATEGORIES.includes(entry.category) ? "charts" : undefined} />
+          <Header />
         </div>
         {/* ── Preview fills the viewport below a solid toolbar row. The
             controls used to float over the component, which covered whatever
@@ -228,11 +228,7 @@ export default function OriginalDetailView({
                 <SlidersHorizontal size={14} />
               </button>
               <Link
-                href={
-                  CHARTS_PAGE_CATEGORIES.includes(entry.category)
-                    ? `/charts${entry.category === CHARTS_PAGE_CATEGORIES[0] ? "" : `?category=${encodeURIComponent(entry.category)}`}`
-                    : "/components"
-                }
+                href="/components"
                 className="flex md:hidden lg:flex items-center gap-1.5 p-2 rounded-pills bg-black/60 backdrop-blur border border-white/10 text-white/80 hover:text-white shrink-0"
                 aria-label="Back to components"
               >

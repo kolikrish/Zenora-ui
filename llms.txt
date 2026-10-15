@@ -1,13 +1,12 @@
 # Zenora UI
 
-> Animated React 19 + TypeScript components, interactive mono-charts, and AI-native tooling you copy directly into your project — not an npm dependency you install. 100% open-source under the MIT License with zero vendor lock-in and zero extra configuration.
+> Animated React 19 + TypeScript components and AI-native tooling you copy directly into your project — not an npm dependency you install. 100% open-source under the MIT License with zero vendor lock-in and zero extra configuration.
 
 ## Overview
-Zenora UI is a curated design engineering registry of 74 production-ready UI components and monochromatic data visualization kits. Each component is a single, self-contained file with direct source code ownership.
+Zenora UI is a curated design engineering registry of 28 production-ready UI components. Each component is a single, self-contained file with direct source code ownership.
 
 - Website: https://zenora-21.vercel.app
 - Component Directory: https://zenora-21.vercel.app/components
-- Mono Charts & UI Kits: https://zenora-21.vercel.app/charts
 - Documentation: https://zenora-21.vercel.app/docs
 - MCP Server Endpoint: https://zenora-21.vercel.app/api/mcp
 - GitHub Repository: https://github.com/kolikrish/Zenora-2.1
@@ -83,15 +82,3 @@ Available MCP Tools:
 - [access-gateway](https://zenora-21.vercel.app/components/access-gateway): Cyber-styled security access gateway form.
 - [magnetic-cards](https://zenora-21.vercel.app/components/magnetic-cards): 3D perspective tilt cards tracking cursor magnetic pull.
 - [list-hover-cards](https://zenora-21.vercel.app/components/list-hover-cards): Floating media preview following interactive item list hover.
-
-### Mono-Charts & Dashboard Kits
-- [mono-rounded-spline-line](https://zenora-21.vercel.app/components/mono-rounded-spline-line): Smooth spline trend chart with animated tooltips.
-- [mono-curved-wave-area](https://zenora-21.vercel.app/components/mono-curved-wave-area): Gradient filled curved wave area chart.
-- [mono-rounded-donut-ring](https://zenora-21.vercel.app/components/mono-rounded-donut-ring): Segmented donut ring chart with kinetic percentage counters.
-- [mono-hybrid-spline-bar](https://zenora-21.vercel.app/components/mono-hybrid-spline-bar): Composed dual-axis line and bar comparison chart.
-- [mono-scatter-matrix](https://zenora-21.vercel.app/components/mono-scatter-matrix): Multi-dimensional scatter plot matrix.
-- [mono-step-progression](https://zenora-21.vercel.app/components/mono-step-progression): Discrete stepped progression timeline chart.
-- [mono-polygon-web-radar](https://zenora-21.vercel.app/components/mono-polygon-web-radar): Multi-axis radar polygon spider chart.
-- [mono-sparkline-telemetry](https://zenora-21.vercel.app/components/mono-sparkline-telemetry): High-density micro sparkline telemetry widget.
-- [mono-arc-meter-gauge](https://zenora-21.vercel.app/components/mono-arc-meter-gauge): Radial arc meter gauge with live readout.
-- [mono-waterfall-steps](https://zenora-21.vercel.app/components/mono-waterfall-steps): Financial and analytical waterfall bridge chart.

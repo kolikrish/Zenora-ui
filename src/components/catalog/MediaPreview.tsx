@@ -1,7 +1,7 @@
 "use client";
 
 import { Suspense, useEffect, useRef, useState } from "react";
-import { CHARTS_PAGE_CATEGORIES, type ComponentEntry } from "@/lib/types";
+import type { ComponentEntry } from "@/lib/types";
 import { ORIGINAL_COMPONENTS, ORIGINAL_LOADERS } from "@/components/originals";
 
 /** Width full-page originals are laid out at before being scaled into a card. */
@@ -9,8 +9,6 @@ const STAGE_WIDTH = 1280;
 
 const MOUNT_MARGIN = 400;
 const UNMOUNT_MARGIN = 800;
-const CARD_MOUNT_MARGIN = 200;
-const CARD_UNMOUNT_MARGIN = 500;
 
 const STILL_PREVIEWS: Record<string, string> = {};
 
@@ -47,24 +45,21 @@ export default function MediaPreview({
     const rect = el.getBoundingClientRect();
     const vh = window.innerHeight || 0;
     const vw = window.innerWidth || 0;
-    const m = CHARTS_PAGE_CATEGORIES.includes(entry.category) ? CARD_MOUNT_MARGIN : MOUNT_MARGIN;
+    const m = MOUNT_MARGIN;
     setVisible(rect.bottom > -m && rect.top < vh + m && rect.right > -m && rect.left < vw + m);
 
     const root = scrollParent(el);
-    const cardSizedEntry = CHARTS_PAGE_CATEGORIES.includes(entry.category);
-    const mountMargin = cardSizedEntry ? CARD_MOUNT_MARGIN : MOUNT_MARGIN;
-    const unmountMargin = cardSizedEntry ? CARD_UNMOUNT_MARGIN : UNMOUNT_MARGIN;
     const mountIo = new IntersectionObserver(
       (entries) => {
         if (entries[0]?.isIntersecting) setVisible(true);
       },
-      { root, rootMargin: `${mountMargin}px` }
+      { root, rootMargin: `${MOUNT_MARGIN}px` }
     );
     const unmountIo = new IntersectionObserver(
       (entries) => {
         if (!entries[0]?.isIntersecting) setVisible(false);
       },
-      { root, rootMargin: `${unmountMargin}px` }
+      { root, rootMargin: `${UNMOUNT_MARGIN}px` }
     );
     const preloadIo = new IntersectionObserver(
       (entries) => {
@@ -115,16 +110,6 @@ export default function MediaPreview({
     </Suspense>
   );
 
-  const cardSized = CHARTS_PAGE_CATEGORIES.includes(entry.category);
-  if (stillSrc) {
-    return (
-      <div ref={wrapRef} className={`relative bg-black overflow-hidden ${className ?? ""}`}>
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={stillSrc} alt="" loading="lazy" decoding="async" draggable={false} className="h-full w-full object-cover" />
-      </div>
-    );
-  }
-
   // Smooth GPU-composited hardware scale instead of non-standard CSS zoom
   const scale = cardSize && cardSize.w > 0 ? cardSize.w / STAGE_WIDTH : null;
 
@@ -133,23 +118,19 @@ export default function MediaPreview({
       ref={wrapRef}
       className={`relative bg-black overflow-hidden ${className ?? ""}`}
     >
-      {cardSized ? (
-        node
-      ) : (
-        scale && (
-          <div
-            className="absolute left-0 top-0"
-            style={{
-              width: STAGE_WIDTH,
-              height: cardSize ? cardSize.h / scale : 800,
-              transform: `scale(${scale})`,
-              transformOrigin: "0 0",
-              willChange: "transform",
-            }}
-          >
-            {node}
-          </div>
-        )
+      {scale && (
+        <div
+          className="absolute left-0 top-0"
+          style={{
+            width: STAGE_WIDTH,
+            height: cardSize ? cardSize.h / scale : 800,
+            transform: `scale(${scale})`,
+            transformOrigin: "0 0",
+            willChange: "transform",
+          }}
+        >
+          {node}
+        </div>
       )}
     </div>
   );

@@ -115,7 +115,7 @@ export function Pricing() {
             features: [
                 "Everything in Starter",
                 "All Premium Animated Originals",
-                "Monochromatic Charts & UI Kits",
+                "Kinetic Components & Micro-interactions",
                 "Figma Design System Files",
                 "Commercial License (Unlimited Projects)",
                 "Priority Support & Lifetime Updates"

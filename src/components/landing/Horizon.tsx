@@ -36,9 +36,9 @@ const CARDS_DATA: CardData[] = [
   },
   {
     id: 4,
-    title: 'Interactive Charts\n& UI Kits',
+    title: 'Kinetic Motion\n& Interactions',
     description:
-      '50+ monochromatic dashboard visualizers, gauges, sparklines, and radar telemetry charts crafted with minimalist typography and theme support.',
+      'Cinematic transitions, 3D WebGL galleries, fluid cursor reveals, and spring-loaded UI components crafted with minimalist typography and theme support.',
   },
   {
     id: 5,

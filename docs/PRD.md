@@ -39,10 +39,6 @@
 - **Supported Tools**: `list_components`, `get_component` (with custom prop overrides).
 - **Use Case**: Enables AI coding agents to autonomously discover and integrate Zenora components.
 
-### D. Mono-Charts Suite (UI Kit)
-- Over 50 dark-themed data visualization widgets, telemetry gauges, and charts built on Recharts and SVG.
-- Unified monochromatic aesthetic with glowing accents for modern analytics dashboards.
-
 ---
 
 ## 5. Technical Requirements & Architecture Constraints

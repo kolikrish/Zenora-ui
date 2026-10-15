@@ -70,7 +70,7 @@ export function Footer() {
             <span>·</span>
             <span>CLI &amp; MCP</span>
             <span>·</span>
-            <span>Interactive Charts</span>
+            <span>Kinetic Interactions</span>
             <span>·</span>
             <span>Zero Configuration</span>
           </div>

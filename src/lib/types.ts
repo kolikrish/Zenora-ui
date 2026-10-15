@@ -13,9 +13,6 @@ export type ComponentEntry = {
   defaults: Params;
 };
 
-export const CATEGORY_ORDER = ["Forms", "Hover", "Transitions", "Gallery", "Animations", "Charts"] as const;
-
-/** Categories that live on the /charts catalog instead of /components. */
-export const CHARTS_PAGE_CATEGORIES: readonly string[] = ["Charts"];
+export const CATEGORY_ORDER = ["Forms", "Hover", "Transitions", "Gallery", "Animations"] as const;
 
 export type SortKey = "trending" | "recent" | "copied" | "recommended";

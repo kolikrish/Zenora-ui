@@ -1,13 +1,9 @@
 import { Suspense } from "react";
 import Header from "@/components/landing/layout/Header";
 import Explorer from "@/components/catalog/Explorer";
-import { CHARTS_PAGE_CATEGORIES } from "@/lib/types";
 import { buildOriginalEntries } from "@/lib/originalEntries";
 
-// Charts and Widgets originals live on their own /charts catalog, not mixed in here.
-const data = buildOriginalEntries().filter(
-  (d) => !CHARTS_PAGE_CATEGORIES.includes(d.category)
-);
+const data = buildOriginalEntries();
 
 // Newest additions lead the grid, in this order, whatever the sort is set to.
 // `addedRank` can't carry this on its own: it's derived from position in the

@@ -2,9 +2,9 @@
 
 **Animated React + TypeScript components you copy into your project — not a dependency you install.**
 
-[zenora-21.vercel.app](https://zenora-21.vercel.app) · [Components](https://zenora-21.vercel.app/components) · [UI Kit](https://zenora-21.vercel.app/charts) · [Docs](https://zenora-21.vercel.app/docs) · [MCP](https://zenora-21.vercel.app/mcp)
+[zenora-21.vercel.app](https://zenora-21.vercel.app) · [Components](https://zenora-21.vercel.app/components) · [Docs](https://zenora-21.vercel.app/docs) · [MCP](https://zenora-21.vercel.app/mcp)
 
-**74 production components**: 24 cinematic custom originals and 50 dashboard mono-charts & widgets. Every one is a **single self-contained file** with zero runtime vendor dependency on Zenora UI itself. Once it is in your repository, it is your code — edit, style, and customize it freely.
+**28 production components**: Cinematic custom animated originals. Every one is a **single self-contained file** with zero runtime vendor dependency on Zenora UI itself. Once it is in your repository, it is your code — edit, style, and customize it freely.
 
 ---
 
@@ -83,7 +83,6 @@ curl https://zenora-21.vercel.app/api/components/luma-login-card?format=file
 
 | Category | Count | Highlights |
 | :--- | :---:| :--- |
-| **Charts & Widgets** | 50 | Mono-chart series, telemetry gauges, sparklines, radar, financial candlesticks |
 | **Galleries & 3D** | 9 | Spiral gallery, Lumina 3D gallery, Prism vision gallery, Scroll tunnel |
 | **Transitions** | 5 | Mask page transition, Blob transition, Dual stairs transition, Swap transition |
 | **Hover & Cards** | 4 | List hover cards, Magnetic cards, Image reveal |
@@ -112,7 +111,7 @@ npm run cli list
 
 **Environment Requirements:**
 - Node.js 20+
-- Next.js 16 (App Router), React 19, Tailwind CSS 4, GSAP, Motion, Three.js, Recharts.
+- Next.js 16 (App Router), React 19, Tailwind CSS 4, GSAP, Motion, Three.js.
 
 ---
 
@@ -130,12 +129,12 @@ spark-ui/
 │   └── design-references/ # Design system tokens & Tailwind v4 themes
 ├── public/              # Static media: demo videos, local fonts, component images
 ├── src/
-│   ├── app/             # Next.js App Router (/, /components, /charts, /docs, /mcp, api/)
+│   ├── app/             # Next.js App Router (/, /components, /docs, /mcp, api/)
 │   ├── components/      # UI components (catalog, detail sandbox, landing, originals)
 │   │   ├── catalog/     # Component explorer, cards, previews
 │   │   ├── detail/      # Sandbox controls, code tabs, install drawers
 │   │   ├── landing/     # Hero, marquee, about, features, pricing, footer
-│   │   └── originals/   # The 74 animated components (including mono-charts/)
+│   │   └── originals/   # The 28 animated components
 │   └── lib/             # Data models, control schemas & registry engine
 ```
 

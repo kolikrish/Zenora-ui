@@ -4,28 +4,18 @@ import { useMemo, useState } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import {
-  BarChart3,
   Camera,
   Clapperboard,
-  LayoutGrid,
   Search,
   X,
   Sparkles,
-  type LucideIcon,
 } from "lucide-react";
 import { motion, AnimatePresence } from "motion/react";
-// Sidebar is commented out as requested
-// import Sidebar from "@/components/landing/layout/Sidebar";
 import ComponentCard from "./ComponentCard";
 import { Footer } from "@/components/landing/layout/Footer";
 import type { ComponentEntry, SortKey } from "@/lib/types";
 
 const SORT_KEYS: SortKey[] = ["trending", "recent", "copied", "recommended"];
-
-const TAB_ICONS: Record<string, LucideIcon> = {
-  Charts: BarChart3,
-  Widgets: LayoutGrid,
-};
 
 // EasyUI reference navigation tabs
 const DIRECTORY_TABS = [
@@ -43,13 +33,10 @@ const DIRECTORY_TABS = [
 export default function Explorer({
   data,
   pinnedFirst = [],
-  categoryTabs,
 }: {
   data: ComponentEntry[];
   /** Slugs forced to the top of the grid, in this order, ahead of any sort. */
   pinnedFirst?: string[];
-  /** When set, replaces the preview-type toggle with category tabs; the first tab is selected by default. */
-  categoryTabs?: string[];
 }) {
   const searchParams = useSearchParams();
   const originalsOnly = searchParams.get("view") === "originals";
@@ -63,26 +50,6 @@ export default function Explorer({
   const [activeTab, setActiveTab] = useState<string>("All");
   const [isInspirationOpen, setIsInspirationOpen] = useState(false);
 
-  // Category handling for kit/charts tabs
-  const initialCategory = searchParams.get("category");
-  const [category, setCategoryState] = useState<string | null>(
-    categoryTabs
-      ? initialCategory && categoryTabs.includes(initialCategory)
-        ? initialCategory
-        : categoryTabs[0]
-      : null
-  );
-
-  const setCategory = (next: string | null) => {
-    setCategoryState(next);
-    if (!categoryTabs) return;
-    const params = new URLSearchParams(window.location.search);
-    if (next && next !== categoryTabs[0]) params.set("category", next);
-    else params.delete("category");
-    const qs = params.toString();
-    window.history.replaceState(null, "", `${window.location.pathname}${qs ? `?${qs}` : ""}`);
-  };
-
   const [sort] = useState<SortKey>(
     initialSort && SORT_KEYS.includes(initialSort) ? initialSort : "trending"
   );
@@ -91,10 +58,7 @@ export default function Explorer({
   const filtered = useMemo(() => {
     let list = scoped;
 
-    // If charts categoryTabs are passed, use standard category filter
-    if (categoryTabs && category) {
-      list = list.filter((d) => d.category === category);
-    } else if (activeTab !== "All") {
+    if (activeTab !== "All") {
       if (activeTab === "Recent") {
         list = list.filter(
           (d) => pinnedFirst.includes(d.slug) || d.addedRank <= 1010
@@ -169,7 +133,7 @@ export default function Explorer({
       .map((slug) => sorted.find((d) => d.slug === slug))
       .filter((d): d is ComponentEntry => Boolean(d));
     return [...pinned, ...sorted.filter((d) => !pinnedFirst.includes(d.slug))];
-  }, [scoped, categoryTabs, category, activeTab, search, sort, pinnedFirst]);
+  }, [scoped, activeTab, search, sort, pinnedFirst]);
 
   return (
     <div className="flex flex-1 min-h-0 w-full overflow-hidden">
@@ -203,9 +167,7 @@ export default function Explorer({
               Zenora UI
             </Link>
             <span className="text-zinc-600">/</span>
-            <span className="text-zinc-200 font-medium">
-              {categoryTabs ? `${categoryTabs.join(" & ")}` : "All components"}
-            </span>
+            <span className="text-zinc-200 font-medium">All components</span>
           </div>
 
           {/* Directory Header Section */}
@@ -215,7 +177,7 @@ export default function Explorer({
                 DIRECTORY
               </div>
               <h1 className="text-4xl sm:text-5xl font-bold tracking-tight text-white mb-3">
-                {categoryTabs ? "UI Kit Components" : "All components"}
+                All components
               </h1>
               <p className="text-sm sm:text-sm text-zinc-400 max-w-xl mb-14">
                 {scoped.length} components. Crafted with spring physics, copy-paste ownership,
@@ -259,8 +221,7 @@ export default function Explorer({
                 </div>
 
                 {/* Preview Still/Live toggle */}
-                {!categoryTabs && (
-                  <div className="hidden sm:flex items-center gap-1 bg-[#121215] border border-white/10 rounded-full p-1 shrink-0">
+                <div className="hidden sm:flex items-center gap-1 bg-[#121215] border border-white/10 rounded-full p-1 shrink-0">
                     <button
                       type="button"
                       onClick={() => setPreviewType("live")}
@@ -282,45 +243,10 @@ export default function Explorer({
                       <Camera size={14} />
                     </button>
                   </div>
-                )}
               </div>
             </div>
           </div>
 
-          {/* Category Tabs (EasyUI style with clean active underline) */}
-          {categoryTabs ? (
-            <div
-              role="tablist"
-              aria-label="Kit category"
-              className="flex items-center gap-1 bg-[#121215] border border-white/10 rounded-xl p-1 mb-8 w-fit"
-            >
-              {categoryTabs.map((tab) => {
-                const Icon = TAB_ICONS[tab];
-                const active = category === tab;
-                return (
-                  <button
-                    key={tab}
-                    role="tab"
-                    aria-selected={active}
-                    onClick={() => setCategory(tab)}
-                    className={`relative flex cursor-pointer items-center gap-2 px-4 py-2 text-sm font-medium rounded-lg transition-colors shrink-0 focus-visible:outline-none ${
-                      active ? "text-white" : "text-zinc-400 hover:text-zinc-200"
-                    }`}
-                  >
-                    {active && (
-                      <motion.span
-                        layoutId="kit-tab-highlight"
-                        className="absolute inset-0 rounded-lg bg-white/10 border border-white/20"
-                        transition={{ type: "spring", stiffness: 420, damping: 34 }}
-                      />
-                    )}
-                    {Icon && <Icon size={15} className={`relative ${active ? "text-white" : ""}`} />}
-                    <span className="relative">{tab}</span>
-                  </button>
-                );
-              })}
-            </div>
-          ) : (
             <div className="flex items-center gap-6 overflow-x-auto no-scrollbar mb-14">
               {DIRECTORY_TABS.map((tab) => {
                 const active = activeTab === tab;
@@ -345,7 +271,6 @@ export default function Explorer({
                 );
               })}
             </div>
-          )}
 
           {/* Components Grid View */}
           {filtered.length === 0 ? (

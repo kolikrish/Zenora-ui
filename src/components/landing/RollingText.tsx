@@ -19,7 +19,7 @@ const CONFIG_WORDS = [
     "We craft",
     "living interfaces.",
     "Zero config CLI.",
-    "Interactive charts.",
+    "Kinetic motion.",
     "AI-native MCP.",
     "Spring physics.",
     "Real source code",

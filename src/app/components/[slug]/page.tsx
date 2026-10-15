@@ -1,6 +1,5 @@
 import { notFound } from "next/navigation";
 import OriginalDetailView from "@/components/detail/OriginalDetailView";
-import ChartDetailView from "@/components/detail/ChartDetailView";
 import { buildOriginalEntries } from "@/lib/originalEntries";
 import { getComponentSource } from "@/lib/componentSource";
 
@@ -25,28 +24,16 @@ export default async function ComponentDetailPage({
     .filter((d) => d.category === entry.category && d.slug !== entry.slug)
     .slice(0, 8);
 
-  // Charts get a documentation-style page; everything else opens full-bleed
-  // with its toolbar above the preview and the sidebar as the only other chrome.
   return (
     <div className="h-screen">
-      {entry.category === "Charts" ? (
-        <ChartDetailView
-          key={entry.slug}
-          entry={entry}
-          allComponents={data}
-          sourceCode={source?.code}
-          fileName={source?.fileName}
-        />
-      ) : (
-        <OriginalDetailView
-          key={entry.slug}
-          entry={entry}
-          similar={similar}
-          allComponents={data}
-          sourceCode={source?.code}
-          fileName={source?.fileName}
-        />
-      )}
+      <OriginalDetailView
+        key={entry.slug}
+        entry={entry}
+        similar={similar}
+        allComponents={data}
+        sourceCode={source?.code}
+        fileName={source?.fileName}
+      />
     </div>
   );
 }

@@ -13,7 +13,7 @@ export const HeroSection: React.FC = () => {
           className="group inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/[0.04] border border-white/10 text-xs font-light text-white/80 backdrop-blur-md hover:border-primary/40 hover:bg-white/[0.07] transition-all duration-300 cursor-pointer"
         >
           <Sparkles className="w-3.5 h-3.5 text-primary" />
-          <span className="tracking-wide">Zenora UI 2.1 · MCP, CLI & Charts</span>
+          <span className="tracking-wide">Zenora UI 2.1 · MCP, CLI & Components</span>
           <ArrowUpRight className="w-3 h-3 text-white/50 group-hover:text-primary group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
         </Link>
 
@@ -24,7 +24,7 @@ export const HeroSection: React.FC = () => {
             <span className="text-primary italic">dimension</span> of motion
           </h1>
           <p className="text-sm sm:text-base md:text-base text-white/60 max-w-lg font-light leading-relaxed">
-            Animated React components, interactive charts, and AI-native MCP tooling.
+            Animated React components, kinetic interactions, and AI-native MCP tooling.
             Zero configuration. Direct copy-paste ownership with our built-in CLI.
           </p>
         </div>

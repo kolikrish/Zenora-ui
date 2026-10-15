@@ -8,7 +8,7 @@ This document details the architectural design, technical layers, data flow, and
 
 Zenora UI operates as a dual-purpose platform:
 
-1. **Interactive Showcase Web Application**: A Next.js 16 (App Router) web application providing a live sandbox, tweakable control knobs, real-time previews, and documentation for 74 animated components.
+1. **Interactive Showcase Web Application**: A Next.js 16 (App Router) web application providing a live sandbox, tweakable control knobs, real-time previews, and documentation for 28 animated components.
 2. **Shadcn-style Distribution Engine & Registry**: An open registry serving clean, self-contained React + TypeScript source code through a **CLI tool** (`npx zenora-ui-registry add <slug>`), a **REST API** (`/api/components`), and an **AI Model Context Protocol (MCP) server** (`/api/mcp`).
 
 ```mermaid
@@ -22,7 +22,7 @@ graph TD
         
         subgraph "Public Web Interface"
             Landing["/ (Landing Page)"]
-            Catalog["/components & /charts (Catalog Grid)"]
+            Catalog["/components (Catalog Grid)"]
             Detail["/components/[slug] (Interactive Sandbox)"]
             Docs["/docs & /mcp (Documentation)"]
         end
@@ -41,8 +41,7 @@ graph TD
         end
 
         subgraph "Component Library (src/components/originals/)"
-            Originals["24 Custom Originals (GSAP, Three.js, Motion)"]
-            MonoCharts["50 Data & Widget Charts (Recharts, SVG)"]
+            Originals["28 Custom Originals (GSAP, Three.js, Motion)"]
         end
     end
 
@@ -78,7 +77,6 @@ spark-ui/
 ├── src/
 │   ├── app/             # Next.js App Router (Routes and API handlers)
 │   │   ├── api/         # Backend endpoints (components catalogue, source reader, MCP)
-│   │   ├── charts/      # Data-visualization and mono-charts gallery
 │   │   ├── components/  # Main component explorer grid
 │   │   │   └── [slug]/  # Dynamic component detail sandbox
 │   │   ├── docs/        # Documentation view
@@ -88,11 +86,10 @@ spark-ui/
 │   │   └── page.tsx     # Homepage: DonutHero, About, Features, Pricing, Footer
 │   ├── components/      # UI Layer
 │   │   ├── catalog/     # Explorer, ComponentCard, MediaPreview
-│   │   ├── detail/      # OriginalDetailView, ChartDetailView, ComponentActions, ComponentDelivery
+│   │   ├── detail/      # OriginalDetailView, ComponentActions, ComponentDelivery
 │   │   ├── docs/        # DocsIntro, McpSetup
 │   │   ├── landing/     # DonuteHero, CircleGooey, Horizon, Marquee, Footer, Header, Sidebar
-│   │   └── originals/   # The 74 animated component implementations
-│   │       ├── mono-charts/ # 50 Recharts & SVG charts suite
+│   │   └── originals/   # The 28 animated component implementations
 │   │       ├── index.tsx    # Client-side dynamic import registry
 │   │       └── slugs.ts     # Lightweight server-safe slug set
 │   └── lib/             # Data models & registry utilities
