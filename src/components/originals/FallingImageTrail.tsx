@@ -56,8 +56,27 @@ export default function FallingImageTrail({
 
     // The reference measures the window; a component measures its own box.
     const isCoarsePointer = window.matchMedia("(hover: none)").matches;
-    const width = () => root.clientWidth;
-    const height = () => root.clientHeight;
+    let cachedW = root.clientWidth;
+    let cachedH = root.clientHeight;
+    let cachedRect: DOMRect | null = null;
+    let cachedSx = 1;
+    let cachedSy = 1;
+
+    function updateMetrics() {
+      if (!root) return;
+      cachedW = root.clientWidth;
+      cachedH = root.clientHeight;
+      cachedRect = root.getBoundingClientRect();
+      const ow = root.offsetWidth || cachedRect.width;
+      const oh = root.offsetHeight || cachedRect.height;
+      cachedSx = ow > 0 ? cachedRect.width / ow : 1;
+      cachedSy = oh > 0 ? cachedRect.height / oh : 1;
+    }
+    updateMetrics();
+    window.addEventListener("resize", updateMetrics);
+
+    const width = () => cachedW || root.clientWidth;
+    const height = () => cachedH || root.clientHeight;
 
     function applyMove(localX: number, localY: number) {
       const valX = gsap.utils.clamp(0, width(), localX);
@@ -82,11 +101,10 @@ export default function FallingImageTrail({
     }
 
     function fromEvent(clientX: number, clientY: number) {
-      const r = root!.getBoundingClientRect();
-      // The detail page can render the frame scaled; map back to its own pixels.
-      const sx = r.width / (root!.offsetWidth || r.width);
-      const sy = r.height / (root!.offsetHeight || r.height);
-      applyMove((clientX - r.left) / sx, (clientY - r.top) / sy);
+      if (!cachedRect) updateMetrics();
+      const r = cachedRect || root?.getBoundingClientRect();
+      if (!r) return;
+      applyMove((clientX - r.left) / cachedSx, (clientY - r.top) / cachedSy);
     }
 
     function handleMouseMove(e: MouseEvent) {
@@ -231,6 +249,7 @@ export default function FallingImageTrail({
 
     return () => {
       cancelAnimationFrame(raf);
+      window.removeEventListener("resize", updateMetrics);
       root.removeEventListener("mousemove", handleMouseMove);
       root.removeEventListener("touchstart", handleTouchMove);
       root.removeEventListener("touchmove", handleTouchMove);

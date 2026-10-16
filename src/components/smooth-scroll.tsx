@@ -38,7 +38,16 @@ export function SmoothScroll({ children }: { children: React.ReactNode }) {
     gsap.ticker.add(updateTicker);
     gsap.ticker.lagSmoothing(0);
 
+    // Support back/forward cache (bfcache) restoration
+    const handlePageShow = (e: PageTransitionEvent) => {
+      if (e.persisted) {
+        ScrollTrigger.refresh();
+      }
+    };
+    window.addEventListener("pageshow", handlePageShow);
+
     return () => {
+      window.removeEventListener("pageshow", handlePageShow);
       gsap.ticker.remove(updateTicker);
       lenis.destroy();
       lenisRef.current = null;

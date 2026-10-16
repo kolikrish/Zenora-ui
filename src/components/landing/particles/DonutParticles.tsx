@@ -354,12 +354,35 @@ export const DonutParticles: React.FC<DonutParticlesProps> = ({ config, onPerfSt
     const localMousePos = new THREE.Vector3();
     const localMouseVel = new THREE.Vector3();
 
+    // Cached container rect for reflow elimination
+    let cachedRect: DOMRect | null = null;
+    const updateContainerRect = () => {
+      if (containerRef.current) {
+        cachedRect = containerRef.current.getBoundingClientRect();
+      }
+    };
+    updateContainerRect();
+    window.addEventListener('scroll', updateContainerRect, { passive: true });
+
+    // Intersection observer to pause physics loop when hero is offscreen
+    let isVisible = true;
+    const visibilityObserver = new IntersectionObserver(
+      (entries) => {
+        isVisible = entries[0]?.isIntersecting ?? true;
+      },
+      { threshold: 0.05 }
+    );
+    if (containerRef.current) {
+      visibilityObserver.observe(containerRef.current);
+    }
+
     // Cursor movement listeners
     const handleMouseMove = (e: MouseEvent) => {
       if (!config.mouseInteraction || prefersReducedMotion.current || !pointsRef.current || !containerRef.current)
         return;
 
-      const rect = containerRef.current.getBoundingClientRect();
+      if (!cachedRect) updateContainerRect();
+      const rect = cachedRect || containerRef.current.getBoundingClientRect();
       mouse2D.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
       mouse2D.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
 
@@ -388,6 +411,7 @@ export const DonutParticles: React.FC<DonutParticlesProps> = ({ config, onPerfSt
 
     // Resize Handler
     const handleResize = () => {
+      updateContainerRect();
       if (!containerRef.current || !rendererRef.current || !cameraRef.current) return;
       const w = containerRef.current.clientWidth;
       const h = containerRef.current.clientHeight;
@@ -410,6 +434,8 @@ export const DonutParticles: React.FC<DonutParticlesProps> = ({ config, onPerfSt
 
     const animate = () => {
       animationFrameId.current = requestAnimationFrame(animate);
+
+      if (!isVisible || document.hidden) return;
 
       const now = performance.now();
       const delta = Math.min((now - lastTime) / 1000, 0.1);
@@ -582,6 +608,8 @@ export const DonutParticles: React.FC<DonutParticlesProps> = ({ config, onPerfSt
     // Cleanup
     return () => {
       if (animationFrameId.current) cancelAnimationFrame(animationFrameId.current);
+      visibilityObserver.disconnect();
+      window.removeEventListener('scroll', updateContainerRect);
       window.removeEventListener('mousemove', handleMouseMove);
       window.removeEventListener('mouseleave', handleMouseLeave);
       window.removeEventListener('resize', handleResize);

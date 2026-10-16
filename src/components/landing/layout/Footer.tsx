@@ -7,6 +7,23 @@ import { Lock } from "lucide-react";
 export function Footer() {
   const [email, setEmail] = useState("");
   const [subscribed, setSubscribed] = useState(false);
+  const [loadVideo, setLoadVideo] = useState(false);
+  const bannerRef = React.useRef<HTMLDivElement>(null);
+
+  React.useEffect(() => {
+    if (!bannerRef.current) return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries[0]?.isIntersecting) {
+          setLoadVideo(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: "400px" }
+    );
+    observer.observe(bannerRef.current);
+    return () => observer.disconnect();
+  }, []);
 
   const handleSubscribe = (e: React.FormEvent) => {
     e.preventDefault();
@@ -19,17 +36,20 @@ export function Footer() {
   return (
     <footer className="w-full bg-[#050505] text-white relative overflow-hidden font-sans">
       {/* Top CTA Banner Section with Video Background */}
-      <div className="relative w-full pt-20 pb-24 md:pt-32 md:pb-36 px-6 md:px-12 overflow-hidden">
+      <div ref={bannerRef} className="relative w-full pt-20 pb-24 md:pt-32 md:pb-36 px-6 md:px-12 overflow-hidden">
         {/* Background Video */}
-        <video
-          autoPlay
-          loop
-          muted
-          playsInline
-          className="absolute inset-0 w-full h-full object-cover opacity-50 pointer-events-none z-0"
-        >
-          <source src="/glass-flower.mp4" type="video/mp4" />
-        </video>
+        {loadVideo && (
+          <video
+            autoPlay
+            loop
+            muted
+            playsInline
+            preload="metadata"
+            className="absolute inset-0 w-full h-full object-cover opacity-50 pointer-events-none z-0"
+          >
+            <source src="/glass-flower.mp4" type="video/mp4" />
+          </video>
+        )}
 
         {/* Video Overlay Gradients for smooth blending into dark footer */}
         <div className="absolute inset-0 bg-gradient-to-t from-[#050505] via-[#050505]/40 to-[#050505]/70 pointer-events-none z-0" />

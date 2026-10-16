@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import {
   Inter,
+  Inter_Tight,
   JetBrains_Mono,
   Barlow_Condensed,
   Instrument_Sans,
@@ -23,11 +24,20 @@ const inter = Inter({
   variable: "--font-inter",
   subsets: ["latin"],
   weight: ["400", "500", "600"],
+  display: "swap",
+});
+
+const interTight = Inter_Tight({
+  variable: "--font-inter-tight",
+  subsets: ["latin"],
+  weight: ["500", "600"],
+  display: "swap",
 });
 
 const commitMono = JetBrains_Mono({
   variable: "--font-commit-mono",
   subsets: ["latin"],
+  display: "swap",
 });
 
 // --- Component typefaces ---------------------------------------------------
@@ -93,6 +103,7 @@ const nanumPenScript = Nanum_Pen_Script({
 
 const fontVars = [
   inter,
+  interTight,
   commitMono,
   barlowCondensed,
   instrumentSans,
@@ -118,15 +129,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={`${fontVars} h-full antialiased`}>
-      <head>
-        {/* Site chrome typeface. Not on next/font/google, so loaded the same
-            way individual components already pull in their own reference
-            fonts elsewhere - a direct stylesheet link. */}
-        <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,600,700&display=swap" />
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600&display=swap" />
-      </head>
+      <head />
       <body className="min-h-full flex flex-col bg-bg text-text font-sans">
         {children}
         <AcceptConditionsModal />

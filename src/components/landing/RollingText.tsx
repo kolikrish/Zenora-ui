@@ -98,8 +98,14 @@ export const Rolling: React.FC<RollingProps> = ({
                 0
             );
 
-            // Refresh ScrollTrigger to ensure accurate pin position after mount
-            ScrollTrigger.refresh();
+            // Defer refresh to non-blocking frame to avoid forced reflow on mount
+            const rafId = requestAnimationFrame(() => {
+                ScrollTrigger.refresh();
+            });
+
+            return () => {
+                cancelAnimationFrame(rafId);
+            };
         },
         { scope: containerRef, dependencies: [words, scrollDistance, totalRotation] }
     );

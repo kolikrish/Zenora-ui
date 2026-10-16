@@ -99,8 +99,20 @@ export function HeroBackground({ className }: HeroBackgroundProps = {}) {
         window.addEventListener("resize", handleResize);
 
         let animationFrameId: number;
+        let isVisible = true;
+        const visibilityObserver = new IntersectionObserver(
+            ([entry]) => {
+                isVisible = entry?.isIntersecting ?? true;
+            },
+            { threshold: 0.05 }
+        );
+        visibilityObserver.observe(canvas);
 
         const render = () => {
+            animationFrameId = requestAnimationFrame(render);
+
+            if (!isVisible || document.hidden) return;
+
             ctx.clearRect(0, 0, getCanvasWidth(), getCanvasHeight());
 
             // Update and draw connections
@@ -125,15 +137,14 @@ export function HeroBackground({ className }: HeroBackgroundProps = {}) {
                     }
                 }
             }
-
-            animationFrameId = requestAnimationFrame(render);
         }
 
         render();
 
         return () => {
-            window.removeEventListener("resize", handleResize)
-            cancelAnimationFrame(animationFrameId)
+            visibilityObserver.disconnect();
+            window.removeEventListener("resize", handleResize);
+            cancelAnimationFrame(animationFrameId);
         }
     }, [])
 
