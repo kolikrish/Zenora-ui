@@ -16,7 +16,6 @@ import {
 } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
-import AcceptConditionsModal from "@/components/common/AcceptConditionsModal";
 import "./globals.css";
 
 // --- Site chrome -----------------------------------------------------------
@@ -179,10 +178,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <head />
       <body className="min-h-full flex flex-col bg-bg text-text font-sans">
         {children}
-        <AcceptConditionsModal />
         <Analytics />
         <SpeedInsights />
       </body>
     </html>
   );
 }
+
