@@ -16,6 +16,7 @@ import {
 } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
+import PageLoadingProvider from "@/components/common/PageLoadingProvider";
 import "./globals.css";
 
 // --- Site chrome -----------------------------------------------------------
@@ -177,7 +178,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html lang="en" className={`${fontVars} h-full antialiased`}>
       <head />
       <body className="min-h-full flex flex-col bg-bg text-text font-sans">
-        {children}
+        <PageLoadingProvider>{children}</PageLoadingProvider>
         <Analytics />
         <SpeedInsights />
       </body>
