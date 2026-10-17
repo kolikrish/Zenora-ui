@@ -15,7 +15,7 @@ export const metadata: Metadata = {
     title: "Zenora UI - Premium Open-Source Animated Components",
     description:
       "Explore curated, production-ready animated components for React and Next.js. Interactive micro-interactions, page transitions, 3D gallery effects, and GSAP/Framer Motion UI.",
-    url: "https://zenora-21.vercel.app",
+    url: "https://www.zenora-ui.in",
     type: "website",
   },
   twitter: {

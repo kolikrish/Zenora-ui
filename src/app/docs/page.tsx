@@ -16,7 +16,7 @@ export const metadata: Metadata = {
     title: "Documentation & Getting Started | Zenora UI",
     description:
       "Learn how to install, configure, and integrate Zenora UI animated components into your React, Next.js, and Tailwind CSS projects.",
-    url: "https://zenora-21.vercel.app/docs",
+    url: "https://www.zenora-ui.in/docs",
   },
   twitter: {
     card: "summary_large_image",

@@ -14,7 +14,7 @@ export const metadata: Metadata = {
     title: "Legal & Compliance Center | Zenora UI",
     description:
       "Review legal notices, licensing agreements, privacy practices, and compliance terms for Zenora UI components and developer tools.",
-    url: "https://zenora-21.vercel.app/legal",
+    url: "https://www.zenora-ui.in/legal",
   },
   twitter: {
     card: "summary_large_image",

@@ -14,7 +14,7 @@ export const metadata: Metadata = {
     title: "Terms of Service & License Agreement | Zenora UI",
     description:
       "Read the Terms of Service and License Agreement for Zenora UI components, source files, and developer services.",
-    url: "https://zenora-21.vercel.app/terms",
+    url: "https://www.zenora-ui.in/terms",
   },
   twitter: {
     card: "summary_large_image",

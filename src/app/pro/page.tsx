@@ -14,7 +14,7 @@ export const metadata: Metadata = {
     title: "Pro Components & Plan (Early Access) | Zenora UI",
     description:
       "Get early access to Zenora Pro: advanced 3D animations, interactive WebGL shaders, and premium templates.",
-    url: "https://zenora-21.vercel.app/pro",
+    url: "https://www.zenora-ui.in/pro",
   },
   twitter: {
     card: "summary_large_image",

@@ -5,10 +5,10 @@
 ## Overview
 Zenora UI is a curated design engineering registry of 28 production-ready UI components. Each component is a single, self-contained file with direct source code ownership.
 
-- Website: https://zenora-21.vercel.app
-- Component Directory: https://zenora-21.vercel.app/components
-- Documentation: https://zenora-21.vercel.app/docs
-- MCP Server Endpoint: https://zenora-21.vercel.app/api/mcp
+- Website: https://www.zenora-ui.in
+- Component Directory: https://www.zenora-ui.in/components
+- Documentation: https://www.zenora-ui.in/docs
+- MCP Server Endpoint: https://www.zenora-ui.in/api/mcp
 - GitHub Repository: https://github.com/kolikrish/Zenora-2.1
 
 ## Core Integration Methods
@@ -20,12 +20,12 @@ npx zenora-ui-registry@latest add <component-slug>
 ```
 Flags:
 - `-d, --dir <path>`: Target destination folder (default: `components/zenora-ui`)
-- `-r, --registry <url>`: Custom registry URL (default: `https://zenora-21.vercel.app`)
+- `-r, --registry <url>`: Custom registry URL (default: `https://www.zenora-ui.in`)
 - `-y, --yes`: Overwrite existing files without prompt
 
 ### 2. Model Context Protocol (MCP) Server
 Connect AI coding assistants (Cursor, Windsurf, Claude Desktop) directly to the Zenora UI registry:
-- Server URL: `https://zenora-21.vercel.app/api/mcp`
+- Server URL: `https://www.zenora-ui.in/api/mcp`
 - Transport: `http` / SSE
 - Config (`cursor.json` / `claude_desktop_config.json`):
 ```json
@@ -33,7 +33,7 @@ Connect AI coding assistants (Cursor, Windsurf, Claude Desktop) directly to the 
   "mcpServers": {
     "zenora-ui": {
       "type": "http",
-      "url": "https://zenora-21.vercel.app/api/mcp"
+      "url": "https://www.zenora-ui.in/api/mcp"
     }
   }
 }
@@ -56,29 +56,29 @@ Available MCP Tools:
 ## Component Categories & Slugs
 
 ### Galleries & 3D WebGL
-- [grid-infinite](https://zenora-21.vercel.app/components/grid-infinite): Endless 2D drag plane with inertia, zigzag rows, and interactive drag-to-zoom.
-- [spiral-gallery](https://zenora-21.vercel.app/components/spiral-gallery): Cylindrical 3D WebGL helix gallery with speed-curl physics and golden-angle tap blur.
-- [image-gallery](https://zenora-21.vercel.app/components/image-gallery): 3D arcing image carousel with fluid lerped scrolling and center-focus tracking.
-- [scroll-tunnel](https://zenora-21.vercel.app/components/scroll-tunnel): Infinite 3D perspective tunnel with depth culling and smooth wheel descent.
-- [savour-scroll](https://zenora-21.vercel.app/components/savour-scroll): Cinematic sine-wave scrolling gallery with dynamic clip-path insets and Lenis momentum.
-- [lumina-gallery](https://zenora-21.vercel.app/components/lumina-gallery): Immersive 3D photo exhibition with depth layering.
-- [prism-vision-gallery](https://zenora-21.vercel.app/components/prism-vision-gallery): Refractive multi-angle prism perspective gallery.
+- [grid-infinite](https://www.zenora-ui.in/components/grid-infinite): Endless 2D drag plane with inertia, zigzag rows, and interactive drag-to-zoom.
+- [spiral-gallery](https://www.zenora-ui.in/components/spiral-gallery): Cylindrical 3D WebGL helix gallery with speed-curl physics and golden-angle tap blur.
+- [image-gallery](https://www.zenora-ui.in/components/image-gallery): 3D arcing image carousel with fluid lerped scrolling and center-focus tracking.
+- [scroll-tunnel](https://www.zenora-ui.in/components/scroll-tunnel): Infinite 3D perspective tunnel with depth culling and smooth wheel descent.
+- [savour-scroll](https://www.zenora-ui.in/components/savour-scroll): Cinematic sine-wave scrolling gallery with dynamic clip-path insets and Lenis momentum.
+- [lumina-gallery](https://www.zenora-ui.in/components/lumina-gallery): Immersive 3D photo exhibition with depth layering.
+- [prism-vision-gallery](https://www.zenora-ui.in/components/prism-vision-gallery): Refractive multi-angle prism perspective gallery.
 
 ### Interactive Physics & Cursors
-- [falling-image-trail](https://zenora-21.vercel.app/components/falling-image-trail): Interactive physics trail that flings, bounces, and drops floating transparent objects.
-- [ink-reveal-cursor](https://zenora-21.vercel.app/components/ink-reveal-cursor): Fluid dynamics GPU shader canvas trailing organic liquid ink.
-- [aurora-cursor](https://zenora-21.vercel.app/components/aurora-cursor): Lagging ambient cursor trail with rotating conic gradients.
+- [falling-image-trail](https://www.zenora-ui.in/components/falling-image-trail): Interactive physics trail that flings, bounces, and drops floating transparent objects.
+- [ink-reveal-cursor](https://www.zenora-ui.in/components/ink-reveal-cursor): Fluid dynamics GPU shader canvas trailing organic liquid ink.
+- [aurora-cursor](https://www.zenora-ui.in/components/aurora-cursor): Lagging ambient cursor trail with rotating conic gradients.
 
 ### Transitions & Reveals
-- [mask-page-transition](https://zenora-21.vercel.app/components/mask-page-transition): Circular mask clip-path page transition.
-- [blob-transition](https://zenora-21.vercel.app/components/blob-transition): Organic SVG gooey blob morph transition.
-- [dual-stairs-transition](https://zenora-21.vercel.app/components/dual-stairs-transition): Split-column stepped shutter transition.
-- [swap-transition](https://zenora-21.vercel.app/components/swap-transition): Kinetic card slide and swap transition.
-- [ascii-image-reveal](https://zenora-21.vercel.app/components/ascii-image-reveal): Interactive ASCII typography canvas rasterizer.
-- [image-reveal](https://zenora-21.vercel.app/components/image-reveal): Curtain slice reveal on pointer interaction.
+- [mask-page-transition](https://www.zenora-ui.in/components/mask-page-transition): Circular mask clip-path page transition.
+- [blob-transition](https://www.zenora-ui.in/components/blob-transition): Organic SVG gooey blob morph transition.
+- [dual-stairs-transition](https://www.zenora-ui.in/components/dual-stairs-transition): Split-column stepped shutter transition.
+- [swap-transition](https://www.zenora-ui.in/components/swap-transition): Kinetic card slide and swap transition.
+- [ascii-image-reveal](https://www.zenora-ui.in/components/ascii-image-reveal): Interactive ASCII typography canvas rasterizer.
+- [image-reveal](https://www.zenora-ui.in/components/image-reveal): Curtain slice reveal on pointer interaction.
 
 ### Forms & Cards
-- [luma-login-card](https://zenora-21.vercel.app/components/luma-login-card): Frosted glass authentication window with spinning conic gradient button.
-- [access-gateway](https://zenora-21.vercel.app/components/access-gateway): Cyber-styled security access gateway form.
-- [magnetic-cards](https://zenora-21.vercel.app/components/magnetic-cards): 3D perspective tilt cards tracking cursor magnetic pull.
-- [list-hover-cards](https://zenora-21.vercel.app/components/list-hover-cards): Floating media preview following interactive item list hover.
+- [luma-login-card](https://www.zenora-ui.in/components/luma-login-card): Frosted glass authentication window with spinning conic gradient button.
+- [access-gateway](https://www.zenora-ui.in/components/access-gateway): Cyber-styled security access gateway form.
+- [magnetic-cards](https://www.zenora-ui.in/components/magnetic-cards): 3D perspective tilt cards tracking cursor magnetic pull.
+- [list-hover-cards](https://www.zenora-ui.in/components/list-hover-cards): Floating media preview following interactive item list hover.

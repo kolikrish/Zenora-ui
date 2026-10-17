@@ -120,7 +120,7 @@ const fontVars = [
   .join(" ");
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://zenora-21.vercel.app"),
+  metadataBase: new URL("https://www.zenora-ui.in"),
   title: {
     default: "Zenora UI | Premium Open-Source Animated Component Library",
     template: "%s | Zenora UI",
@@ -159,7 +159,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: "https://zenora-21.vercel.app",
+    url: "https://www.zenora-ui.in",
     siteName: "Zenora UI",
     title: "Zenora UI | Premium Open-Source Animated Component Library",
     description:

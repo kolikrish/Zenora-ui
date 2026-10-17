@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next";
 import { ORIGINALS } from "@/lib/originalControls";
 import { ORIGINAL_SLUGS } from "@/components/originals/slugs";
 
-const BASE_URL = "https://zenora-21.vercel.app";
+const BASE_URL = "https://www.zenora-ui.in";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const componentUrls: MetadataRoute.Sitemap = ORIGINALS.filter((o) =>

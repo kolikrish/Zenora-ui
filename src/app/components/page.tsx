@@ -34,7 +34,7 @@ export const metadata: Metadata = {
     title: "Animated React Components Catalog | Zenora UI",
     description:
       "Browse the full catalog of animated React and Next.js components in Zenora UI: text animations, hover effects, interactive 3D galleries, page transitions, loaders, and forms.",
-    url: "https://zenora-21.vercel.app/components",
+    url: "https://www.zenora-ui.in/components",
   },
   twitter: {
     card: "summary_large_image",

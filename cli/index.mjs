@@ -15,7 +15,7 @@ import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { spawnSync } from "node:child_process";
 
-const DEFAULT_REGISTRY = process.env.ZENORA_UI_REGISTRY ?? "https://zenora-21.vercel.app";
+const DEFAULT_REGISTRY = process.env.ZENORA_UI_REGISTRY ?? "https://www.zenora-ui.in";
 
 const c = {
   dim: (s) => `\x1b[2m${s}\x1b[0m`,

@@ -14,7 +14,7 @@ export const metadata: Metadata = {
     title: "Privacy Policy | Zenora UI",
     description:
       "Read the Privacy Policy for Zenora UI components, website, and developer tools. Learn how developer data is handled and protected.",
-    url: "https://zenora-21.vercel.app/privacy",
+    url: "https://www.zenora-ui.in/privacy",
   },
   twitter: {
     card: "summary_large_image",

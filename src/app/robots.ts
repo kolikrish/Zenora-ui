@@ -19,7 +19,7 @@ export default function robots(): MetadataRoute.Robots {
         disallow: ["/api/"],
       },
     ],
-    sitemap: "https://zenora-21.vercel.app/sitemap.xml",
-    host: "https://zenora-21.vercel.app",
+    sitemap: "https://www.zenora-ui.in/sitemap.xml",
+    host: "https://www.zenora-ui.in",
   };
 }

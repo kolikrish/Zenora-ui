@@ -2,7 +2,7 @@
 
 **Animated React + TypeScript components you copy into your project — not a dependency you install.**
 
-[zenora-21.vercel.app](https://zenora-21.vercel.app) · [Components](https://zenora-21.vercel.app/components) · [Docs](https://zenora-21.vercel.app/docs) · [MCP](https://zenora-21.vercel.app/mcp)
+[zenora-ui.in](https://www.zenora-ui.in) · [Components](https://www.zenora-ui.in/components) · [Docs](https://www.zenora-ui.in/docs) · [MCP](https://www.zenora-ui.in/mcp)
 
 **28 production components**: Cinematic custom animated originals. Every one is a **single self-contained file** with zero runtime vendor dependency on Zenora UI itself. Once it is in your repository, it is your code — edit, style, and customize it freely.
 
@@ -22,7 +22,7 @@ npx zenora-ui-registry@latest add luma-login-card
 | Option | Default | Description |
 | :--- | :--- | :--- |
 | `-d, --dir <path>` | `components/zenora-ui` | Directory where the component will be written |
-| `-r, --registry <url>` | `https://zenora-21.vercel.app` | Pull from a custom or local registry URL |
+| `-r, --registry <url>` | `https://www.zenora-ui.in` | Pull from a custom or local registry URL |
 | `-y, --yes` | `false` | Overwrite existing files without prompt |
 
 ---
@@ -32,7 +32,7 @@ npx zenora-ui-registry@latest add luma-login-card
 Zenora UI ships a full Model Context Protocol server. Claude Code, Cursor, Windsurf, Claude Desktop, or any MCP client can search the catalog and pull source code directly into your workspace.
 
 ```bash
-claude mcp add --transport http zenora-ui https://zenora-21.vercel.app/api/mcp
+claude mcp add --transport http zenora-ui https://www.zenora-ui.in/api/mcp
 ```
 
 For editors configuring `mcpServers` via JSON (`cursor.json`, `claude_desktop_config.json`):
@@ -42,7 +42,7 @@ For editors configuring `mcpServers` via JSON (`cursor.json`, `claude_desktop_co
   "mcpServers": {
     "zenora-ui": {
       "type": "http",
-      "url": "https://zenora-21.vercel.app/api/mcp"
+      "url": "https://www.zenora-ui.in/api/mcp"
     }
   }
 }
@@ -59,7 +59,7 @@ For editors configuring `mcpServers` via JSON (`cursor.json`, `claude_desktop_co
 
 ### 3. Interactive Sandbox (Browse & Copy)
 
-Open any component page on [zenora-21.vercel.app/components](https://zenora-21.vercel.app/components), adjust live control knobs (colors, speeds, spreads, image pickers), and copy the configured JSX or download the `.tsx` file directly.
+Open any component page on [zenora-ui.in/components](https://www.zenora-ui.in/components), adjust live control knobs (colors, speeds, spreads, image pickers), and copy the configured JSX or download the `.tsx` file directly.
 
 ---
 
@@ -68,9 +68,9 @@ Open any component page on [zenora-21.vercel.app/components](https://zenora-21.v
 Zenora UI exposes a public, read-only REST catalog over plain HTTP:
 
 ```bash
-curl https://zenora-21.vercel.app/api/components
-curl https://zenora-21.vercel.app/api/components/luma-login-card
-curl https://zenora-21.vercel.app/api/components/luma-login-card?format=file
+curl https://www.zenora-ui.in/api/components
+curl https://www.zenora-ui.in/api/components/luma-login-card
+curl https://www.zenora-ui.in/api/components/luma-login-card?format=file
 ```
 
 - `GET /api/components` → `{ count, components: [{ slug, name, category, description, props }] }`

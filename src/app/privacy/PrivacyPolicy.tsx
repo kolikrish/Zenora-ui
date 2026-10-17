@@ -81,7 +81,7 @@ export function PrivacyPolicy() {
         {/* Overview */}
         <Section id="overview" title="Overview & Scope">
           <p>
-            <strong className="text-chalk">Zenora UI</strong> (&quot;we&quot;, &quot;us&quot;, or &quot;our&quot;) operates <code className="text-accent font-mono text-sm">zenora-21.vercel.app</code>, the Zenora UI CLI, and component registries (the &quot;Service&quot;). This policy describes what data we process, why we need it, and how your rights are protected.
+            <strong className="text-chalk">Zenora UI</strong> (&quot;we&quot;, &quot;us&quot;, or &quot;our&quot;) operates <code className="text-accent font-mono text-sm">www.zenora-ui.in</code>, the Zenora UI CLI, and component registries (the &quot;Service&quot;). This policy describes what data we process, why we need it, and how your rights are protected.
           </p>
           <p>
             We are committed to absolute transparency and data minimization. We only collect the minimal data necessary to deliver components, handle account authentication, and prevent malicious catalog scraping.

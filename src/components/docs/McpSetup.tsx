@@ -4,7 +4,7 @@ import { useState } from "react";
 import { Check, Copy, Terminal } from "lucide-react";
 import { Footer } from "@/components/landing/layout/Footer";
 
-const SITE_URL = "https://zenora-21.vercel.app";
+const SITE_URL = "https://www.zenora-ui.in";
 
 const TOOLS = [
   {

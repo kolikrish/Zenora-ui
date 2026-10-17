@@ -9,7 +9,7 @@ export const HeroSection: React.FC = () => {
       <div className="w-full max-w-2xl space-y-6 pointer-events-auto text-left">
         {/* Sleek Intro Pill */}
         <Link
-          href="/components"
+          href="/"
           className="group inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/[0.04] border border-white/10 text-xs font-light text-white/80 backdrop-blur-md hover:border-primary/40 hover:bg-white/[0.07] transition-all duration-300 cursor-pointer"
         >
           <Sparkles className="w-3.5 h-3.5 text-primary" />

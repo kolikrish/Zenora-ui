@@ -38,7 +38,7 @@ export async function generateMetadata({
     openGraph: {
       title: `${original.name} | Zenora UI`,
       description,
-      url: `https://zenora-21.vercel.app/components/${slug}`,
+      url: `https://www.zenora-ui.in/components/${slug}`,
       type: "article",
     },
     twitter: {

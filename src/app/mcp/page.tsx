@@ -15,7 +15,7 @@ export const metadata: Metadata = {
     title: "Model Context Protocol (MCP) Server | Zenora UI",
     description:
       "Connect Zenora UI to Cursor, Claude Desktop, and Windsurf via Model Context Protocol (MCP). Let AI coding assistants search and install animated UI components directly.",
-    url: "https://zenora-21.vercel.app/mcp",
+    url: "https://www.zenora-ui.in/mcp",
   },
   twitter: {
     card: "summary_large_image",
