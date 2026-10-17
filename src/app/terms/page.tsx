@@ -4,11 +4,23 @@ import { Footer } from "@/components/landing/layout/Footer";
 import { TermsOfService } from "./Tos";
 
 export const metadata: Metadata = {
-  title: "Terms of Service & License Agreement - Zenora UI",
+  title: "Terms of Service & License Agreement",
   description:
     "Read the Terms of Service and License Agreement for Zenora UI components, source files, and developer services.",
   alternates: {
     canonical: "/terms",
+  },
+  openGraph: {
+    title: "Terms of Service & License Agreement | Zenora UI",
+    description:
+      "Read the Terms of Service and License Agreement for Zenora UI components, source files, and developer services.",
+    url: "https://zenora-21.vercel.app/terms",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Terms of Service & License Agreement | Zenora UI",
+    description:
+      "Read the Terms of Service and License Agreement for Zenora UI components.",
   },
 };
 

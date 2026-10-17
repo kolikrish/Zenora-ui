@@ -4,11 +4,22 @@ import { Footer } from "@/components/landing/layout/Footer";
 import { PrivacyPolicy } from "./PrivacyPolicy";
 
 export const metadata: Metadata = {
-  title: "Privacy Policy - Zenora UI",
+  title: "Privacy Policy",
   description:
-    "Read the Privacy Policy for Zenora UI components, website, and developer tools. Learn how your data is handled and protected.",
+    "Read the Privacy Policy for Zenora UI components, website, and developer tools. Learn how developer data is handled and protected.",
   alternates: {
     canonical: "/privacy",
+  },
+  openGraph: {
+    title: "Privacy Policy | Zenora UI",
+    description:
+      "Read the Privacy Policy for Zenora UI components, website, and developer tools. Learn how developer data is handled and protected.",
+    url: "https://zenora-21.vercel.app/privacy",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Privacy Policy | Zenora UI",
+    description: "Read the Privacy Policy for Zenora UI components, website, and developer tools.",
   },
 };
 

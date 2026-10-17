@@ -4,11 +4,23 @@ import { Footer } from "@/components/landing/layout/Footer";
 import { LegalHub } from "./LegalHub";
 
 export const metadata: Metadata = {
-  title: "Legal & Compliance Center - Zenora UI",
+  title: "Legal & Compliance Center",
   description:
     "Review legal notices, licensing agreements, privacy practices, and compliance terms for Zenora UI components and developer tools.",
   alternates: {
     canonical: "/legal",
+  },
+  openGraph: {
+    title: "Legal & Compliance Center | Zenora UI",
+    description:
+      "Review legal notices, licensing agreements, privacy practices, and compliance terms for Zenora UI components and developer tools.",
+    url: "https://zenora-21.vercel.app/legal",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Legal & Compliance Center | Zenora UI",
+    description:
+      "Review legal notices, licensing agreements, privacy practices, and compliance terms for Zenora UI.",
   },
 };
 

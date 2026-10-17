@@ -4,11 +4,23 @@ import { Footer } from "@/components/landing/layout/Footer";
 import { ProComingSoon } from "./ProComingSoon";
 
 export const metadata: Metadata = {
-  title: "Pro Components & Plan Coming Soon - Zenora UI",
+  title: "Pro Components & Plan (Early Access)",
   description:
-    "Zenora Pro components and subscription features are launching soon. Get early access to advanced 3D animations and WebGL UI components.",
+    "Zenora Pro components and subscription features are launching soon. Get early access to advanced 3D animations, interactive WebGL shaders, and premium templates.",
   alternates: {
     canonical: "/pro",
+  },
+  openGraph: {
+    title: "Pro Components & Plan (Early Access) | Zenora UI",
+    description:
+      "Get early access to Zenora Pro: advanced 3D animations, interactive WebGL shaders, and premium templates.",
+    url: "https://zenora-21.vercel.app/pro",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Pro Components & Plan (Early Access) | Zenora UI",
+    description:
+      "Get early access to Zenora Pro: advanced 3D animations, interactive WebGL shaders, and premium templates.",
   },
 };
 

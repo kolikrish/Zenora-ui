@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import type { Metadata } from "next";
 import Header from "@/components/landing/layout/Header";
 import Explorer from "@/components/catalog/Explorer";
 import { buildOriginalEntries } from "@/lib/originalEntries";
@@ -22,9 +23,25 @@ const NEW_COMPONENTS = [
   "luma-login-card",
 ];
 
-export const metadata = {
-  title: "Components | Zenora UI",
-  description: "Browse every animated React component in the Zenora UI library.",
+export const metadata: Metadata = {
+  title: "Animated React Components Catalog",
+  description:
+    "Browse the full catalog of animated React and Next.js components in Zenora UI: text animations, hover effects, interactive 3D galleries, page transitions, loaders, and forms.",
+  alternates: {
+    canonical: "/components",
+  },
+  openGraph: {
+    title: "Animated React Components Catalog | Zenora UI",
+    description:
+      "Browse the full catalog of animated React and Next.js components in Zenora UI: text animations, hover effects, interactive 3D galleries, page transitions, loaders, and forms.",
+    url: "https://zenora-21.vercel.app/components",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Animated React Components Catalog | Zenora UI",
+    description:
+      "Browse the full catalog of animated React and Next.js components in Zenora UI.",
+  },
 };
 
 export default function ComponentsPage() {
