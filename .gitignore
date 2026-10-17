@@ -1,7 +1,7 @@
-# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
-
-# dependencies
-/node_modules
+# ==========================================
+# Dependencies & Package Managers
+# ==========================================
+node_modules/
 /.pnp
 .pnp.*
 .yarn/*
@@ -10,47 +10,101 @@
 !.yarn/releases
 !.yarn/versions
 
-# testing
-/coverage
-
-# next.js
+# ==========================================
+# Next.js & Production Builds
+# ==========================================
 /.next/
 /out/
-/build
+/build/
+/dist/
+.turbo/
 
-# misc
+# ==========================================
+# Environment Variables & Secrets
+# (Never commit secrets, tokens, or private keys)
+# ==========================================
+.env
+.env.local
+.env.*.local
+.env.development
+.env.test
+.env.production
 *.pem
+*.key
+*.cert
+*.crt
+*.pfx
+*.p12
 
-# debug & logs
-logs
+# ==========================================
+# Logs & Debugging
+# ==========================================
+logs/
 *.log
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
+pnpm-debug.log*
 .pnpm-debug.log*
 
-# env files (can opt-in for committing if needed)
-.env
-.env*.local
-.env.development
-.env.test
-.env.production
+# ==========================================
+# Testing & Coverage
+# ==========================================
+/coverage/
+.nyc_output/
 
-# vercel
-.vercel
-
-# typescript
+# ==========================================
+# TypeScript & Linters
+# ==========================================
 *.tsbuildinfo
 next-env.d.ts
-
-# IDEs and Editors
-.idea/
-.vscode/
-*.swp
-*.swo
 .eslintcache
 
-# OS Files
-.DS_Store
-Thumbs.db
+# ==========================================
+# Hosting & Deployments
+# ==========================================
+.vercel
 
+# ==========================================
+# IDEs, Editors & Tools
+# ==========================================
+.idea/
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+*.sublime-workspace
+*.sublime-project
+*.swp
+*.swo
+*~
+*.bak
+
+# ==========================================
+# AI Assistants, Agent Cache & Scratch
+# ==========================================
+.agents/
+.gemini/
+scratch/
+*.local.md
+
+# ==========================================
+# Operating System Files
+# ==========================================
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+.Spotlight-V100
+.Trashes
+
+# Windows
+Thumbs.db
+Thumbs.db:encryptable
+ehthumbs.db
+ehthumbs_vista.db
+desktop.ini
+$RECYCLE.BIN/
+*.lnk
