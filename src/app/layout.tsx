@@ -142,6 +142,9 @@ export const metadata: Metadata = {
   authors: [{ name: "Zenora UI Team" }],
   creator: "Zenora UI",
   publisher: "Zenora UI",
+  alternates: {
+    canonical: "./",
+  },
   robots: {
     index: true,
     follow: true,
