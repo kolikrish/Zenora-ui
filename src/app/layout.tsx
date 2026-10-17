@@ -164,12 +164,21 @@ export const metadata: Metadata = {
     title: "Zenora UI | Premium Open-Source Animated Component Library",
     description:
       "Premium Open-Source Animated Component Library for React & Next.js. Build stunning, interactive UIs powered by GSAP, Framer Motion, and Tailwind CSS.",
+    images: [
+      {
+        url: "/opengraph-image",
+        width: 1200,
+        height: 630,
+        alt: "Zenora UI - Premium Open-Source Animated Components for React & Next.js",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: "Zenora UI | Premium Open-Source Animated Component Library",
     description:
       "Premium Open-Source Animated Component Library for React & Next.js. Build stunning, interactive UIs powered by GSAP, Framer Motion, and Tailwind CSS.",
+    images: ["/twitter-image"],
   },
 };
 
