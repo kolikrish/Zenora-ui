@@ -14,13 +14,27 @@ export async function GET(
     return NextResponse.json({ error: `Unknown component: ${slug}` }, { status: 404 });
   }
 
-  // ?format=file streams the raw .tsx as a download; default returns JSON metadata.
-  const format = new URL(request.url).searchParams.get("format");
+  // ?format=file streams the raw file as a download; default returns JSON metadata.
+  const url = new URL(request.url);
+  const format = url.searchParams.get("format");
   if (format === "file") {
-    return new NextResponse(source.code, {
+    const requestedFileName = url.searchParams.get("file");
+    const targetFile = requestedFileName
+      ? source.files.find(
+          (f) =>
+            f.name === requestedFileName ||
+            f.name.endsWith(`/${requestedFileName}`) ||
+            f.name.split("/").pop() === requestedFileName,
+        )
+      : null;
+
+    const fileToDownload = targetFile ?? { name: source.fileName, code: source.code };
+    const basename = fileToDownload.name.split("/").pop() ?? fileToDownload.name;
+
+    return new NextResponse(fileToDownload.code, {
       headers: {
         "Content-Type": "text/plain; charset=utf-8",
-        "Content-Disposition": `attachment; filename="${source.fileName}"`,
+        "Content-Disposition": `attachment; filename="${basename}"`,
       },
     });
   }

@@ -99,12 +99,14 @@ export default function OriginalDetailView({
   allComponents,
   sourceCode: initialSourceCode,
   fileName: initialFileName,
+  files: initialFiles,
 }: {
   entry: ComponentEntry;
   similar?: ComponentEntry[];
   allComponents: ComponentEntry[];
   sourceCode?: string;
   fileName?: string;
+  files?: Array<{ name: string; code: string; isEntry?: boolean }>;
 }) {
   const original = getOriginal(entry.slug);
   const Comp = ORIGINAL_COMPONENTS[entry.slug];
@@ -115,6 +117,12 @@ export default function OriginalDetailView({
   const [codeView, setCodeView] = useState<"component" | "usage">("component");
   const [componentCode, setComponentCode] = useState<string>(initialSourceCode ?? "");
   const [componentFileName, setComponentFileName] = useState<string>(initialFileName ?? `${entry.slug}.tsx`);
+  const [componentFiles, setComponentFiles] = useState<Array<{ name: string; code: string; isEntry?: boolean }>>(() => {
+    if (initialFiles && initialFiles.length > 0) return initialFiles;
+    if (initialSourceCode) return [{ name: initialFileName ?? `${entry.slug}.tsx`, code: initialSourceCode, isEntry: true }];
+    return [];
+  });
+  const [activeFileIndex, setActiveFileIndex] = useState(0);
   const [copiedCode, setCopiedCode] = useState(false);
   const [loadingCode, setLoadingCode] = useState(!initialSourceCode);
   const [replayKey, setReplayKey] = useState(0);
@@ -124,15 +132,18 @@ export default function OriginalDetailView({
   const cliCommand = `npx zenora-ui-registry@latest add ${entry.slug}`;
 
   useEffect(() => {
-    if (componentCode) return;
+    if (componentCode && componentFiles.length > 0) return;
     let cancelled = false;
     setLoadingCode(true);
     fetch(`/api/components/${entry.slug}`)
       .then((res) => (res.ok ? res.json() : null))
       .then((data) => {
-        if (!cancelled && data?.code) {
-          setComponentCode(data.code);
+        if (!cancelled && data) {
+          if (data.code) setComponentCode(data.code);
           if (data.fileName) setComponentFileName(data.fileName);
+          if (Array.isArray(data.files) && data.files.length > 0) {
+            setComponentFiles(data.files);
+          }
         }
       })
       .catch(() => {})
@@ -142,7 +153,7 @@ export default function OriginalDetailView({
     return () => {
       cancelled = true;
     };
-  }, [entry.slug, componentCode]);
+  }, [entry.slug, componentCode, componentFiles.length]);
 
   async function copyCliCommand() {
     try {
@@ -178,7 +189,8 @@ export default function OriginalDetailView({
   }
 
   const snippet = generateUsageSnippet(entry.name, schema, params);
-  const activeCode = codeView === "component" ? (componentCode || snippet) : snippet;
+  const currentFile = componentFiles[activeFileIndex] ?? componentFiles[0] ?? { name: componentFileName, code: componentCode };
+  const activeCode = codeView === "component" ? (currentFile?.code || componentCode || snippet) : snippet;
 
   async function copyActiveCode() {
     try {
@@ -295,23 +307,51 @@ export default function OriginalDetailView({
                 {/* Code Viewer Sub-header */}
                 <div className="shrink-0 flex items-center justify-between gap-2 px-3 sm:px-6 py-2.5 border-b border-white/10 bg-[#0d0f12]">
                   {/* Tabs: Component Code vs Usage */}
-                  <div className="flex items-center gap-1.5 p-1 bg-black/50 border border-white/10 rounded-lg">
-                    <button
-                      type="button"
-                      onClick={() => setCodeView("component")}
-                      className={`flex items-center gap-1.5 px-3 py-1 rounded-md text-xs font-mono transition-all ${
-                        codeView === "component"
-                          ? "bg-white/15 text-white font-medium shadow-sm"
-                          : "text-white/50 hover:text-white/80"
-                      }`}
-                    >
-                      <Code2 size={13} />
-                      <span className="truncate max-w-[140px] sm:max-w-none">{componentFileName}</span>
-                    </button>
+                  <div className="flex items-center gap-1.5 p-1 bg-black/50 border border-white/10 rounded-lg overflow-x-auto no-scrollbar max-w-[calc(100%-140px)]">
+                    {componentFiles.length > 1 ? (
+                      componentFiles.map((file, idx) => {
+                        const displayName = file.name.split("/").pop() ?? file.name;
+                        const isSelected = codeView === "component" && activeFileIndex === idx;
+                        return (
+                          <button
+                            key={file.name}
+                            type="button"
+                            onClick={() => {
+                              setCodeView("component");
+                              setActiveFileIndex(idx);
+                            }}
+                            className={`flex items-center gap-1.5 px-3 py-1 rounded-md text-xs font-mono transition-all shrink-0 ${
+                              isSelected
+                                ? "bg-white/15 text-white font-medium shadow-sm"
+                                : "text-white/50 hover:text-white/80"
+                            }`}
+                          >
+                            <Code2 size={13} />
+                            <span className="truncate max-w-[140px] sm:max-w-none">{displayName}</span>
+                            {file.isEntry && (
+                              <span className="text-[10px] text-white/40 border border-white/10 px-1 rounded">entry</span>
+                            )}
+                          </button>
+                        );
+                      })
+                    ) : (
+                      <button
+                        type="button"
+                        onClick={() => setCodeView("component")}
+                        className={`flex items-center gap-1.5 px-3 py-1 rounded-md text-xs font-mono transition-all ${
+                          codeView === "component"
+                            ? "bg-white/15 text-white font-medium shadow-sm"
+                            : "text-white/50 hover:text-white/80"
+                        }`}
+                      >
+                        <Code2 size={13} />
+                        <span className="truncate max-w-[140px] sm:max-w-none">{componentFileName}</span>
+                      </button>
+                    )}
                     <button
                       type="button"
                       onClick={() => setCodeView("usage")}
-                      className={`flex items-center gap-1.5 px-3 py-1 rounded-md text-xs font-mono transition-all ${
+                      className={`flex items-center gap-1.5 px-3 py-1 rounded-md text-xs font-mono transition-all shrink-0 ${
                         codeView === "usage"
                           ? "bg-white/15 text-white font-medium shadow-sm"
                           : "text-white/50 hover:text-white/80"
@@ -325,7 +365,7 @@ export default function OriginalDetailView({
                   <button
                     type="button"
                     onClick={copyActiveCode}
-                    className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-mono text-zinc-300 hover:text-white transition-colors cursor-pointer"
+                    className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-mono text-zinc-300 hover:text-white transition-colors cursor-pointer shrink-0"
                     title="Copy code to clipboard"
                   >
                     {copiedCode ? (
@@ -336,7 +376,9 @@ export default function OriginalDetailView({
                     ) : (
                       <>
                         <Copy size={13} />
-                        <span className="font-sans hidden sm:inline">Copy {codeView === "component" ? "Component" : "Usage"}</span>
+                        <span className="font-sans hidden sm:inline">
+                          Copy {codeView === "component" ? (componentFiles.length > 1 ? (currentFile?.name.split("/").pop() ?? "File") : "Component") : "Usage"}
+                        </span>
                         <span className="font-sans sm:hidden">Copy</span>
                       </>
                     )}

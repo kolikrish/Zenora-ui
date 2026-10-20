@@ -7,6 +7,7 @@ import { Check, Copy, Download, Plug, Terminal } from "lucide-react";
 type Meta = {
   fileName: string;
   code: string;
+  files?: Array<{ name: string; code: string; isEntry?: boolean }>;
   dependencies: string[];
   assets: string[];
 };
@@ -83,7 +84,7 @@ export default function ComponentDelivery({ slug }: { slug: string }) {
       {tab === "cli" ? (
         <div className="space-y-2">
           <p className="text-xs text-muted mb-3">
-            Copies the component into your project, installs what it needs, and pulls down its
+            Copies the component{meta && meta.files && meta.files.length > 1 ? ` (${meta.files.length} files)` : ""} into your project, installs what it needs, and pulls down its
             images. Nothing to download by hand.
           </p>
           <CommandRow command={`npx zenora-ui-registry@latest add ${slug}`} />
@@ -95,21 +96,53 @@ export default function ComponentDelivery({ slug }: { slug: string }) {
         </div>
       ) : (
         <div className="space-y-2">
-          <div className="flex items-center gap-2 mb-3">
-            <p className="text-xs text-muted flex-1">
-              Take the file directly
-              {meta ? `: ${meta.fileName}` : ""}. It is one self-contained React + TypeScript file.
-            </p>
-            {meta && <CopyButton text={meta.code} label="Copy source" />}
-            <a
-              href={`/api/components/${slug}?format=file`}
-              download
-              className="flex items-center gap-1.5 text-xs bg-chalk text-void rounded-pills px-2.5 py-1.5 font-medium hover:bg-pearl transition-colors shrink-0"
-            >
-              <Download size={13} />
-              Download
-            </a>
-          </div>
+          {meta && meta.files && meta.files.length > 1 ? (
+            <div className="mb-3 space-y-2">
+              <p className="text-xs text-muted">
+                This component consists of {meta.files.length} files. Take each file below into your project:
+              </p>
+              <div className="space-y-1.5">
+                {meta.files.map((file) => {
+                  const displayName = file.name.split("/").pop() ?? file.name;
+                  return (
+                    <div key={file.name} className="flex items-center justify-between gap-2 p-2 rounded-lg bg-panel border border-border-soft text-xs">
+                      <span className="font-mono text-pearl truncate">
+                        {file.name}
+                        {file.isEntry && <span className="ml-2 text-[10px] text-muted border border-border px-1 rounded">entry</span>}
+                      </span>
+                      <div className="flex items-center gap-1.5 shrink-0">
+                        <CopyButton text={file.code} label="Copy" />
+                        <a
+                          href={`/api/components/${slug}?format=file&file=${encodeURIComponent(displayName)}`}
+                          download
+                          className="p-1.5 rounded-pills border border-border hover:border-pearl/40 text-pearl transition-colors"
+                          title={`Download ${displayName}`}
+                        >
+                          <Download size={13} />
+                        </a>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+          ) : (
+            <div className="flex items-center gap-2 mb-3">
+              <p className="text-xs text-muted flex-1">
+                Take the file directly
+                {meta ? `: ${meta.fileName}` : ""}. It is one self-contained React + TypeScript file.
+              </p>
+              {meta && <CopyButton text={meta.code} label="Copy source" />}
+              <a
+                href={`/api/components/${slug}?format=file`}
+                download
+                className="flex items-center gap-1.5 text-xs bg-chalk text-void rounded-pills px-2.5 py-1.5 font-medium hover:bg-pearl transition-colors shrink-0"
+              >
+                <Download size={13} />
+                Download
+              </a>
+            </div>
+          )}
 
           {deps.length > 0 && (
             <>
