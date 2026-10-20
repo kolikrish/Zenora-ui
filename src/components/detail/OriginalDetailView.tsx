@@ -18,6 +18,7 @@ import {
   Check,
 } from "lucide-react";
 import ComponentDelivery from "./ComponentDelivery";
+import CodeViewer from "./CodeViewer";
 import Sidebar from "@/components/landing/layout/Sidebar";
 import ComponentActions from "./ComponentActions";
 import Header from "@/components/landing/layout/Header";
@@ -349,9 +350,7 @@ export default function OriginalDetailView({
                       Loading component source...
                     </div>
                   ) : (
-                    <pre className="whitespace-pre overflow-x-auto no-scrollbar">
-                      <code>{activeCode}</code>
-                    </pre>
+                    <CodeViewer code={activeCode} language="tsx" />
                   )}
                 </div>
               </div>
