@@ -73,6 +73,7 @@ export default async function ComponentDetailPage({
         allComponents={data}
         sourceCode={source?.code}
         fileName={source?.fileName}
+        files={source?.files}
       />
     </div>
   );

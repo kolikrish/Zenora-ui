@@ -84,14 +84,21 @@ async function addComponent(slug, opts, cwd) {
   const meta = await getJson(`${opts.registry}/api/components/${slug}`);
 
   const targetDir = opts.dir ?? (await defaultTargetDir(cwd));
-  const outPath = path.join(cwd, targetDir, meta.fileName);
+  const files = Array.isArray(meta.files) && meta.files.length > 0
+    ? meta.files
+    : [{ name: meta.fileName, code: meta.code }];
 
-  if (existsSync(outPath) && !opts.yes) {
-    console.log(c.yellow(`  ! ${path.relative(cwd, outPath)} already exists, skipping (use --yes to overwrite)`));
-  } else {
-    await mkdir(path.dirname(outPath), { recursive: true });
-    await writeFile(outPath, meta.code, "utf8");
-    console.log(`  ${c.green("+")} ${path.relative(cwd, outPath)}`);
+  for (const file of files) {
+    if (!file?.name || typeof file.code !== "string") continue;
+    const outPath = path.join(cwd, targetDir, file.name);
+
+    if (existsSync(outPath) && !opts.yes) {
+      console.log(c.yellow(`  ! ${path.relative(cwd, outPath)} already exists, skipping (use --yes to overwrite)`));
+    } else {
+      await mkdir(path.dirname(outPath), { recursive: true });
+      await writeFile(outPath, file.code, "utf8");
+      console.log(`  ${c.green("+")} ${path.relative(cwd, outPath)}`);
+    }
   }
 
   // Pull down any static assets the component references.

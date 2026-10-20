@@ -137,12 +137,27 @@ async function callTool(name: string, args: Record<string, unknown>, origin: str
         (warnings.length ? `\n(${warnings.join(" ")})\n` : "");
     }
 
+    const filesBlock =
+      source.files && source.files.length > 1
+        ? source.files
+            .map(
+              (f) =>
+                `\n\n--- ${f.name} (${f.isEntry ? "main entry component" : "supporting file"}) ---\n${f.code}`,
+            )
+            .join("")
+        : `\n\n--- ${source.fileName} (unmodified, always drop this in as-is) ---\n${source.code}`;
+
+    const fileLabel =
+      source.files && source.files.length > 1
+        ? `Files (${source.files.length}):\n${source.files.map((f) => `  - ${f.name}${f.isEntry ? " (entry)" : ""}`).join("\n")}`
+        : `File: ${source.fileName}`;
+
     return textResult(
       `${source.name} (${source.category})\n${source.description}\n\n` +
-        `File: ${source.fileName}\nDependencies: ${deps}\n\nAssets (fetch these into your project's public/ folder):\n${assetsBlock}\n\n` +
+        `${fileLabel}\nDependencies: ${deps}\n\nAssets (fetch these into your project's public/ folder):\n${assetsBlock}\n\n` +
         `Props:\n${propsList}` +
         customBlock +
-        `\n\n--- ${source.fileName} (unmodified, always drop this in as-is) ---\n${source.code}`,
+        filesBlock,
     );
   }
 

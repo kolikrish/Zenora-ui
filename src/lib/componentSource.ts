@@ -1,10 +1,16 @@
-import { readFile } from "node:fs/promises";
+import { readFile, readdir } from "node:fs/promises";
 import path from "node:path";
 import { ORIGINALS, getOriginal } from "./originalControls";
 import { sourceFileFor } from "./originalSources";
 import { ORIGINAL_SOURCE_FILES } from "./originalSources";
 import type { ControlDef } from "./controls";
 import type { Params } from "./effects";
+
+export type ComponentFile = {
+  name: string;
+  code: string;
+  isEntry?: boolean;
+};
 
 export type ComponentSource = {
   slug: string;
@@ -13,6 +19,7 @@ export type ComponentSource = {
   description: string;
   fileName: string;
   code: string;
+  files: ComponentFile[];
   props: {
     key: string;
     type: string;
@@ -40,6 +47,7 @@ function detectDependencies(code: string): string[] {
     deps.add(spec.startsWith("@") ? parts.slice(0, 2).join("/") : parts[0]);
   };
   for (const m of code.matchAll(/from\s+"([^".][^"]*)"/g)) add(m[1]);
+  for (const m of code.matchAll(/from\s+'([^'.][^']*)'/g)) add(m[1]);
   // Heavy libraries are loaded with a dynamic import so they stay out of the
   // initial bundle; those are still real dependencies to install.
   for (const m of code.matchAll(/\bimport\(\s*["']([^"']+)["']\s*\)/g)) add(m[1]);
@@ -145,11 +153,79 @@ export async function getComponentSource(slug: string): Promise<ComponentSource 
   const file = sourceFileFor(slug);
   if (!entry || !file) return null;
 
-  let code: string;
-  try {
-    code = await readFile(path.join(ORIGINALS_DIR, `${file}.tsx`), "utf8");
-  } catch {
-    return null;
+  const files: ComponentFile[] = [];
+  const dirName = path.dirname(file);
+
+  if (dirName !== ".") {
+    // Multi-file component living inside a subdirectory
+    const componentDir = path.join(ORIGINALS_DIR, dirName);
+    try {
+      const entries = await readdir(componentDir, { withFileTypes: true, recursive: true });
+      for (const ent of entries) {
+        if (!ent.isFile()) continue;
+        if (ent.name.startsWith(".")) continue;
+        if (!/\.(tsx?|jsx?|css)$/i.test(ent.name)) continue;
+
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any
+        const parentDir = (ent as any).parentPath ?? (ent as any).path ?? componentDir;
+        const fullPath = path.join(parentDir, ent.name);
+        const relToOriginals = path.relative(ORIGINALS_DIR, fullPath).replace(/\\/g, "/");
+        const code = await readFile(fullPath, "utf8");
+
+        const normalizedFile = file.replace(/\\/g, "/");
+        const isEntry = relToOriginals === `${normalizedFile}.tsx` || relToOriginals === `${normalizedFile}.ts`;
+
+        files.push({
+          name: relToOriginals,
+          code,
+          isEntry,
+        });
+      }
+    } catch {
+      return null;
+    }
+
+    files.sort((a, b) => {
+      if (a.isEntry) return -1;
+      if (b.isEntry) return 1;
+      return a.name.localeCompare(b.name);
+    });
+  } else {
+    // Single-file component
+    let code: string;
+    let fileName = `${file}.tsx`;
+    try {
+      code = await readFile(path.join(ORIGINALS_DIR, fileName), "utf8");
+    } catch {
+      try {
+        fileName = `${file}.ts`;
+        code = await readFile(path.join(ORIGINALS_DIR, fileName), "utf8");
+      } catch {
+        return null;
+      }
+    }
+
+    files.push({
+      name: fileName,
+      code,
+      isEntry: true,
+    });
+  }
+
+  if (files.length === 0) return null;
+
+  const entryFile = files.find((f) => f.isEntry) ?? files[0];
+
+  const allDeps = new Set<string>();
+  const allAssets = new Set<string>();
+
+  for (const f of files) {
+    for (const d of detectDependencies(f.code)) {
+      allDeps.add(d);
+    }
+    for (const a of detectAssets(f.code, entry.controls)) {
+      allAssets.add(a);
+    }
   }
 
   return {
@@ -157,15 +233,16 @@ export async function getComponentSource(slug: string): Promise<ComponentSource 
     name: entry.name,
     category: entry.category,
     description: entry.blurb,
-    fileName: `${file}.tsx`,
-    code,
+    fileName: entryFile.name,
+    code: entryFile.code,
+    files,
     props: entry.controls.map((c) => ({
       key: c.key,
       type: c.type,
       default: c.default,
       description: c.description ?? c.label,
     })),
-    dependencies: detectDependencies(code),
-    assets: detectAssets(code, entry.controls),
+    dependencies: [...allDeps].sort(),
+    assets: [...allAssets].sort(),
   };
 }
