@@ -13,6 +13,18 @@ const DEFAULT_IMAGES = [
 
 const CHARACTERS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#@$%&*+=?!<>{}[]";
 
+const DEFAULT_TITLES = [
+  "Cyber Matrix",
+  "Urban Geometry",
+  "Digital Horizon",
+];
+
+const DEFAULT_DESCRIPTIONS = [
+  "Hardware-accelerated dissolve uncovering structural lines and raw contrast.",
+  "Dynamic character noise revealing layered architectural perspectives.",
+  "High-frequency canvas particle transitions bridging form and motion.",
+];
+
 /** Deterministic per-cell noise, so the scatter is stable across renders. */
 function hashFromPosition(row: number, col: number, seed: number) {
   const raw = Math.sin(row * seed + col * (seed * 2.45)) * 43758.5453;
@@ -21,6 +33,8 @@ function hashFromPosition(row: number, col: number, seed: number) {
 
 export interface DissolveImageRevealProps {
   images?: string[];
+  titles?: string[];
+  descriptions?: string[];
   dissolveColor?: string;
   textColor?: string;
   cellSize?: number;
@@ -36,6 +50,8 @@ export interface DissolveImageRevealProps {
 
 export function DissolveImageReveal({
   images = DEFAULT_IMAGES,
+  titles = DEFAULT_TITLES,
+  descriptions = DEFAULT_DESCRIPTIONS,
   dissolveColor = "#666BFF",
   textColor = "#ffffff",
   cellSize = 16,
@@ -53,6 +69,11 @@ export function DissolveImageReveal({
   const imgRefs = useRef<(HTMLDivElement | null)[]>([]);
   const targetRef = useRef(0);
   const [activeSlide, setActiveSlide] = useState(0);
+
+  const currentTitle = titles[activeSlide] ?? `Frame 0${activeSlide + 1}`;
+  const currentDesc = descriptions[activeSlide] ?? "Explore transition dynamics with vertical scroll or drag scrubbing.";
+  const formattedIndex = String(activeSlide + 1).padStart(2, "0");
+  const formattedTotal = String(images.length).padStart(2, "0");
 
   const totalTransitions = Math.max(1, images.length - 1);
   const rate = Math.max(0.2, speed / 100);
@@ -383,23 +404,30 @@ export function DissolveImageReveal({
         }}
       />
 
+      {/* Editorial Content Overlay */}
+      <div
+        className="absolute bottom-6 left-6 z-30 max-w-[calc(100%-140px)] sm:max-w-md pointer-events-none transition-all duration-300"
+      >
+        <div className="flex items-center gap-2 mb-1.5">
+          <span className="text-[11px] sm:text-xs font-semibold tracking-widest uppercase font-mono px-2 py-0.5 rounded bg-black/60 backdrop-blur border border-white/10 text-white/90">
+            {formattedIndex} / {formattedTotal}
+          </span>
+          <span
+            className="w-1.5 h-1.5 rounded-full"
+            style={{ backgroundColor: dissolveColor }}
+          />
+        </div>
+        <h3 className="text-lg sm:text-2xl md:text-3xl font-bold tracking-tight text-white drop-shadow-[0_2px_12px_rgba(0,0,0,0.85)]">
+          {currentTitle}
+        </h3>
+        <p className="text-xs sm:text-sm text-zinc-200 font-normal leading-relaxed mt-1 drop-shadow-[0_2px_8px_rgba(0,0,0,0.85)] line-clamp-2">
+          {currentDesc}
+        </p>
+      </div>
+
       {/* Navigation Indicators */}
       <div
-        style={{
-          position: "absolute",
-          bottom: "24px",
-          left: "50%",
-          transform: "translateX(-50%)",
-          zIndex: images.length + 20,
-          display: "flex",
-          alignItems: "center",
-          gap: "10px",
-          padding: "8px 16px",
-          borderRadius: "9999px",
-          backgroundColor: "rgba(15, 15, 18, 0.65)",
-          backdropFilter: "blur(12px)",
-          border: "1px solid rgba(255, 255, 255, 0.12)",
-        }}
+        className="absolute bottom-6 right-6 sm:left-1/2 sm:right-auto sm:-translate-x-1/2 z-30 flex items-center gap-2.5 px-4 py-2 rounded-full bg-black/65 backdrop-blur-md border border-white/10"
       >
         {images.map((_, i) => (
           <button

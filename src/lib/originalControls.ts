@@ -257,6 +257,7 @@ export const ORIGINALS: OriginalEntry[] = [
           "/grid-shutter/img1.jpg",
           "/grid-shutter/img2.jpg",
           "/grid-shutter/img3.jpg"
+
         ], description: "List of images for the gallery." },
       { key: "dissolveColor", label: "Dissolve Color", type: "color", default: "#666BFF", description: "Color of the matrix block backgrounds." },
       { key: "textColor", label: "Text Color", type: "color", default: "#ffffff", description: "Color of the matrix text characters." },
