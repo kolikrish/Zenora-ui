@@ -597,7 +597,7 @@ export const ORIGINALS: OriginalEntry[] = [
     ],
     controls: [
       { key: "pattern", label: "Pattern", type: "select", default: "horizontal-blinds", options: [{ label: "Horizontal Blinds", value: "horizontal-blinds" }, { label: "Random Grid", value: "random-grid" }, { label: "Vertical Blinds", value: "vertical-blinds" }, { label: "Column Grid", value: "column-grid" }], description: "Shape the mask opens in." },
-      { key: "images", label: "Page Images", type: "imageList", default: ["/mask-page-transition/page-1.webp", "/mask-page-transition/page-2.webp", "/mask-page-transition/page-3.webp", "/mask-page-transition/page-4.webp"], description: "One full-frame picture per page, paired with the nav links by position." },
+      { key: "images", label: "Page Images", type: "imageList", default: ["/mask-page-transition/one.jpg", "/mask-page-transition/Two.jpg", "/mask-page-transition/Three.jpg", "/mask-page-transition/four.jpg"], description: "One full-frame picture per page." },
 
       { key: "titles", label: "Headlines", type: "textList", default: ["Your Smile,\nOur Commitment\nto Excellence", "Modern Care,\nTimeless Beauty\nfor Everyone", "Gentle Touch,\nLasting Health\n& Confidence", "Crafted Smiles,\nPersonal Touch\nin Every Visit"], description: "Headline per page; a line break splits it." },
       { key: "ctaText", label: "CTA Button", type: "text", default: "( Book an Appointment )", description: "Call-to-action button under description." },

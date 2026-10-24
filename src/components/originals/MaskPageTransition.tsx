@@ -5,7 +5,12 @@ import gsap from "gsap";
 
 export type MaskPattern = "horizontal-blinds" | "random-grid" | "vertical-blinds" | "column-grid";
 
-const DEFAULT_IMAGES = Array.from({ length: 4 }, (_, i) => `/mask-page-transition/page-${i + 1}.webp`);
+const DEFAULT_IMAGES = [
+  "/mask-page-transition/one.jpg",
+  "/mask-page-transition/Two.jpg",
+  "/mask-page-transition/Three.jpg",
+  "/mask-page-transition/four.jpg",
+];
 const DEFAULT_TITLES = [
   "Your Smile,\nOur Commitment\nto Excellence",
   "Modern Care,\nTimeless Beauty\nfor Everyone",
