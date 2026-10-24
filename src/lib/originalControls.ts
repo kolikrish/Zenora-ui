@@ -237,7 +237,9 @@ export const ORIGINALS: OriginalEntry[] = [
       { key: "logo", label: "Logo Text", type: "text", default: "ZENORA", description: "Text for the brand logo in the header." },
       { key: "accentColor", label: "Accent Color", type: "color", default: "#57cea5", description: "Color for the brand period and the primary background slide layer." },
       { key: "menuBgColor", label: "Menu Background", type: "color", default: "#084331", description: "The final solid background color of the opened navigation menu." },
-      { key: "logoColor", label: "Logo Color", type: "color", default: "#ffffff", description: "Color of the logo text." }
+      { key: "logoColor", label: "Logo Color", type: "color", default: "#ffffff", description: "Color of the logo text." },
+      { key: "heroTitle", label: "Hero Title", type: "text", default: "Spatial Form & Vision", description: "Main heading shown on the background page." },
+      { key: "heroSubtitle", label: "Hero Subtitle", type: "text", default: "An immersive full-screen navigation system with multi-stage GSAP reveals. Open the menu to explore.", description: "Description text shown on the background page." }
     ]
   },
   {
