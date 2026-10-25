@@ -15,17 +15,17 @@ const featureList = [
     {
         icon: Terminal,
         title: "Zero-Config CLI",
-        desc: "Add self-contained components in seconds with npx zenora-ui-registry add. Automatically installs peer packages and static assets.",
+        desc: "Add self-contained components in seconds with npx zenora-ui-registry add which installs peer packages and static assets.",
     },
     {
         icon: Bot,
         title: "AI-Native MCP Server",
-        desc: "Full Model Context Protocol server built-in. Query, browse, and inject component code directly in Cursor, Claude Code, and Windsurf.",
+        desc: "Full MCP server built-in. Query, browse and inject component code directly in Cursor, Claude Code and codex.",
     },
     {
         icon: MousePointer2,
         title: "Kinetic Micro-Interactions",
-        desc: "Fluid hover trails, kinetic transitions, dynamic galleries, and cursor effects engineered with clean minimalist aesthetics.",
+        desc: "Fluid hover trails, kinetic transitions, dynamic galleries and cursor effects engineered with clean minimalist aesthetics.",
     },
     {
         icon: Zap,
@@ -35,7 +35,7 @@ const featureList = [
     {
         icon: Sparkles,
         title: "Kinetic Spring Physics",
-        desc: "Tactile, responsive animations powered by Framer Motion, GSAP timelines, and Three.js WebGL with frame-rate independent easing.",
+        desc: "Tactile, responsive animations powered by Framer Motion, GSAP timelines and Three.js WebGL with frame-rate independent easing.",
     },
     {
         icon: Code2,
@@ -84,7 +84,7 @@ export function Features() {
                 </div>
 
                 {/* Grid */}
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
                     {featureList.map((item, i) => (
                         <motion.div
                             key={i}
@@ -93,28 +93,28 @@ export function Features() {
                             viewport={{ once: true }}
                             transition={{ duration: 0.8, delay: i * 0.1, ease: [0.22, 1, 0.36, 1] }}
                         >
-                            <div className="group relative h-full flex flex-col p-8 rounded-3xl border border-white/5 bg-white/[0.01] hover:bg-white/[0.03] hover:border-primary/20 transition-all duration-500 overflow-hidden">
+                            <div className="group relative h-full min-h-[250px] flex flex-col py-8 px-6 rounded-2xl border border-white/5 bg-white/[0.01] hover:bg-white/[0.03] hover:border-primary/20 transition-all duration-500 overflow-hidden">
                                 {/* Hover Glow */}
                                 <div className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-transparent via-primary/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
                                 <div className="absolute -inset-x-20 -top-20 h-40 bg-primary/10 blur-[80px] opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none" />
 
-                                <div className="relative z-10">
-                                    <div className="w-12 h-12 rounded-2xl bg-white/[0.03] border border-white/10 flex items-center justify-center mb-8 group-hover:scale-110 group-hover:bg-primary/10 group-hover:border-primary/20 transition-all duration-500 shadow-2xl">
-                                        <item.icon className="w-6 h-6 text-white/50 group-hover:text-primary transition-colors duration-500" />
+                                <div className="relative z-10 flex-1">
+                                    <div className="w-10 h-10 rounded-xl bg-white/[0.03] border border-white/10 flex items-center justify-center mb-6 group-hover:scale-110 group-hover:bg-primary/10 group-hover:border-primary/20 transition-all duration-500 shadow-2xl">
+                                        <item.icon className="w-5 h-5 text-white/50 group-hover:text-primary transition-colors duration-500" />
                                     </div>
                                     
-                                    <h3 className="text-xl md:text-2xl font-light text-white tracking-tight mb-4 group-hover:text-primary transition-colors duration-500">
+                                    <h3 className="text-lg md:text-xl font-light text-white tracking-tight mb-3 group-hover:text-primary transition-colors duration-500">
                                         {item.title}
                                     </h3>
                                     
-                                    <p className="text-sm md:text-base text-[#ffffff60] leading-relaxed group-hover:text-white/70 transition-colors duration-500">
+                                    <p className="text-sm text-[#ffffff60] leading-relaxed group-hover:text-white/70 transition-colors duration-500">
                                         {item.desc}
                                     </p>
                                 </div>
                                 
                                 {/* Bottom Accent Line */}
-                                <div className="absolute bottom-6 right-8 opacity-0 group-hover:opacity-100 transition-all duration-500 translate-x-4 group-hover:translate-x-0">
-                                    <MousePointer2 className="w-4 h-4 text-primary rotate-45" />
+                                <div className="absolute bottom-6 right-6 opacity-0 group-hover:opacity-100 transition-all duration-500 translate-x-4 group-hover:translate-x-0">
+                                    <MousePointer2 className="w-3.5 h-3.5 text-primary rotate-45" />
                                 </div>
                             </div>
                         </motion.div>

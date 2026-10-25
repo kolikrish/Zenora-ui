@@ -17,7 +17,7 @@ export interface CircleGooeyProps {
 
 export const CircleGooey: React.FC<CircleGooeyProps> = ({
   text1 = 'Generic component libraries are rigid and bloated. Traditional UI kits require tedious setup.',
-  text2 = 'Zenora UI is crafted for speed — zero extra configuration, AI-native MCP integration, and kinetic components for modern interfaces.',
+  text2 = 'Zenora UI is crafted for speed — zero extra configuration, AI-native MCP integration and kinetic components for modern interfaces.',
   className = '',
 }) => {
   const containerRef = useRef<HTMLDivElement>(null);
