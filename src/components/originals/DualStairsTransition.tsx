@@ -18,7 +18,7 @@ const PAGES = {
     title: "Home",
     badge: "01 / ARCHITECTURE",
     desc: "Sculpted monolithic forms defined by natural light and structural minimalism.",
-    image: "/mask-page-transition/one.jpg",
+    image: "/mask-page-transition/five.jpg",
     align: "bottom-left",
   },
   about: {
@@ -32,7 +32,7 @@ const PAGES = {
     title: "Gallery",
     badge: "03 / PERSPECTIVES",
     desc: "Immersive captures exploring rhythm, raw texture, and elevated materiality.",
-    image: "/mask-page-transition/Three.jpg",
+    image: "/mask-page-transition/six.jpg",
     align: "bottom-right",
   },
   contact: {
