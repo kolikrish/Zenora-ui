@@ -125,6 +125,9 @@ export const metadata: Metadata = {
     default: "Zenora UI | Premium Open-Source Animated Component Library",
     template: "%s | Zenora UI",
   },
+  verification: {
+    google: "LdT3eTrL4wWrXlkMYxDv_ZVeu6vplh4Aze1sCDqkzbw"
+  },
   description:
     "Premium Open-Source Animated Component Library for React & Next.js. Build stunning, interactive UIs powered by GSAP, Framer Motion, and Tailwind CSS.",
   keywords: [
