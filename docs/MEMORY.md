@@ -26,7 +26,7 @@ Whenever a component is added, modified, or removed, **four files must remain st
 4. src/lib/originalSources.ts             -> Slug-to-filepath mapping for the CLI and MCP API
 ```
 
-> **The 404 Bug Memory**: If a slug exists in `slugs.ts` and `originalControls.ts` but is missing from `originalSources.ts`, the UI preview will work, but **clicking "Code", "Download .tsx", using the CLI (`add`), and querying MCP will fail with a 404 Not Found error**. All 28 components must be present in `originalSources.ts`.
+> **The 404 Bug Memory**: If a slug exists in `slugs.ts` and `originalControls.ts` but is missing from `originalSources.ts`, the UI preview will work, but **clicking "Code", "Download .tsx", using the CLI (`add`), and querying MCP will fail with a 404 Not Found error**. Every registered component must be present in `originalSources.ts`.
 
 ---
 

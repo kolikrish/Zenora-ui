@@ -30,6 +30,7 @@ export const ORIGINAL_SOURCE_FILES: Record<string, string> = {
   "savour-scroll": "Savour-scroll",
   "image-gallery": "Image-gallery",
   "magnetic-cards": "magneticCards",
+  "iphone-duo": "iphone-duo/IPhoneDuo",
 };
 
 export function sourceFileFor(slug: string): string | undefined {

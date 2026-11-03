@@ -682,6 +682,30 @@ export const ORIGINALS: OriginalEntry[] = [
       { key: "autoPlay", label: "Auto Play", type: "toggle", default: true, description: "Paints a path on its own until the pointer moves." },
     ],
   },
+  {
+    key: "iphone-duo",
+    name: "iPhone Duo",
+    category: "Gallery",
+    blurb: "An interactive 3D foldable phone that opens with a draggable hinge, live screen textures, and a cinematic depth-of-field effect.",
+    features: [
+      "Three.js model rendering with an interactive fold animation",
+      "Customizable phone model, screen images, lighting, blur, and parallax",
+      "Drag, click, and accessible controls for folding and unfolding",
+    ],
+    controls: [
+      { key: "modelSrc", label: "3D Model", type: "text", default: "/iphone-duo/iphone-duo.glb", description: "Path to the GLB phone model." },
+      { key: "screenSrc", label: "Screen Image", type: "image", default: "/iphone-duo/one.webp", description: "Image shown on the phone's inner screen." },
+      { key: "coverSrc", label: "Cover Image", type: "image", default: "/iphone-duo/two.webp", description: "Image shown on the phone's cover screen." },
+      { key: "rotation", label: "Rotation", type: "slider", default: -6, min: -30, max: 30, step: 1, unit: "°", description: "Horizontal rotation of the phone." },
+      { key: "exposure", label: "Exposure", type: "slider", default: 1.2, min: 0.5, max: 2, step: 0.1, description: "Scene lighting exposure." },
+      { key: "blur", label: "Screen Blur", type: "slider", default: 48, min: 0, max: 80, step: 2, description: "Depth-of-field blur across the screens." },
+      { key: "parallax", label: "Parallax", type: "slider", default: 1, min: 0, max: 1, step: 0.05, description: "Screen perspective response while folding." },
+      { key: "duration", label: "Fold Duration", type: "slider", default: 2, min: 0.25, max: 5, step: 0.25, unit: "s", description: "Time taken to fold or unfold." },
+      { key: "showControls", label: "Show Controls", type: "toggle", default: true, description: "Display the fold toggle button." },
+      { key: "showCaption", label: "Show Caption", type: "toggle", default: true, description: "Display the interaction caption." },
+      { key: "captionText", label: "Caption", type: "text", default: "Drag to unfold. Click to open or close.", description: "Text displayed beneath the phone." },
+    ],
+  },
 ];
 
 export function getOriginal(key: string): OriginalEntry | undefined {

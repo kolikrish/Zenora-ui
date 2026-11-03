@@ -8,7 +8,7 @@ This document details the architectural design, technical layers, data flow, and
 
 Zenora UI operates as a dual-purpose platform:
 
-1. **Interactive Showcase Web Application**: A Next.js 16 (App Router) web application providing a live sandbox, tweakable control knobs, real-time previews, and documentation for 28 animated components.
+1. **Interactive Showcase Web Application**: A Next.js 16 (App Router) web application providing a live sandbox, tweakable control knobs, real-time previews, and documentation for 29 animated components.
 2. **Shadcn-style Distribution Engine & Registry**: An open registry serving clean, self-contained React + TypeScript source code through a **CLI tool** (`npx zenora-ui-registry add <slug>`), a **REST API** (`/api/components`), and an **AI Model Context Protocol (MCP) server** (`/api/mcp`).
 
 ```mermaid
@@ -89,7 +89,7 @@ spark-ui/
 │   │   ├── detail/      # OriginalDetailView, ComponentActions, ComponentDelivery
 │   │   ├── docs/        # DocsIntro, McpSetup
 │   │   ├── landing/     # DonuteHero, CircleGooey, Horizon, Marquee, Footer, Header, Sidebar
-│   │   └── originals/   # The 28 animated component implementations
+│   │   └── originals/   # The 29 animated component implementations
 │   │       ├── index.tsx    # Client-side dynamic import registry
 │   │       └── slugs.ts     # Lightweight server-safe slug set
 │   └── lib/             # Data models & registry utilities

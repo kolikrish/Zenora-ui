@@ -4,7 +4,7 @@
 
 [zenora-ui.in](https://www.zenora-ui.in) · [Components](https://www.zenora-ui.in/components) · [Docs](https://www.zenora-ui.in/docs) · [MCP](https://www.zenora-ui.in/mcp)
 
-**28 production components**: Cinematic custom animated originals. Every one is a **single self-contained file** with zero runtime vendor dependency on Zenora UI itself. Once it is in your repository, it is your code — edit, style, and customize it freely.
+**29 production components**: Cinematic custom animated originals. Every component is self-contained with zero runtime vendor dependency on Zenora UI itself. Once it is in your repository, it is your code — edit, style, and customize it freely.
 
 ---
 
@@ -134,7 +134,7 @@ spark-ui/
 │   │   ├── catalog/     # Component explorer, cards, previews
 │   │   ├── detail/      # Sandbox controls, code tabs, install drawers
 │   │   ├── landing/     # Hero, marquee, about, features, pricing, footer
-│   │   └── originals/   # The 28 animated components
+│   │   └── originals/   # The 29 animated components
 │   └── lib/             # Data models, control schemas & registry engine
 ```
 
@@ -155,4 +155,3 @@ Most components here are recreations of the best out there. I don't claim to be 
 ## License
 
 This project is licensed under the [MIT License](LICENSE) - see the [LICENSE](LICENSE) file for details. Free to use in personal and commercial projects.
-

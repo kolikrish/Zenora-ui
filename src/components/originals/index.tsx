@@ -35,6 +35,7 @@ const ScrollTunnel = dynamic(() => import("./Scroll-tunnel"));
 const SavourScroll = dynamic(() => import("./Savour-scroll").then(m => m.SavourScroll));
 const ImgGallery = dynamic(() => import("./Image-gallery").then(m => m.ImgGallery));
 const MagneticCards = dynamic(() => import("./magneticCards"));
+const IPhoneDuo = dynamic(() => import("./iphone-duo/IPhoneDuo").then(m => m.IPhoneDuo));
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export const ORIGINAL_COMPONENTS: Record<string, React.ComponentType<any>> = {
@@ -66,6 +67,7 @@ export const ORIGINAL_COMPONENTS: Record<string, React.ComponentType<any>> = {
   "savour-scroll": SavourScroll,
   "image-gallery": ImgGallery,
   "magnetic-cards": MagneticCards,
+  "iphone-duo": IPhoneDuo,
 };
 
 /**
@@ -84,4 +86,5 @@ export const ORIGINAL_LOADERS: Record<string, () => Promise<unknown>> = {
   "text-scramble": () => import("./text-scramble"),
   "counter-loader-hero": () => import("./CounterLoaderHero"),
   "ink-reveal-cursor": () => import("./InkRevealCursor"),
+  "iphone-duo": () => import("./iphone-duo/IPhoneDuo"),
 };

@@ -30,4 +30,5 @@ export const ORIGINAL_SLUGS: ReadonlySet<string> = new Set([
   "mask-page-transition",
   "counter-loader-hero",
   "ink-reveal-cursor",
+  "iphone-duo",
 ]);

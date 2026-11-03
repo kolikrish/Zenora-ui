@@ -11,6 +11,7 @@ const data = buildOriginalEntries();
 // ORIGINALS array, and new entries get slotted in beside their relatives there
 // rather than appended, so it tracks grouping rather than recency.
 const NEW_COMPONENTS = [
+  "iphone-duo",
   "text-scramble",
   "text-animation",
   "maven-transition",
@@ -57,4 +58,3 @@ export default function ComponentsPage() {
     </div>
   );
 }
-
