@@ -7,7 +7,6 @@ export const ORIGINAL_SLUGS: ReadonlySet<string> = new Set([
   "savour-scroll",
   "scroll-tunnel",
   "svg-text-hover",
-  "aurora-cursor",
   "swap-transition",
   "page-transition",
   "maven-transition",

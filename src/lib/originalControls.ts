@@ -179,22 +179,6 @@ export const ORIGINALS: OriginalEntry[] = [
     ]
   },
   {
-    key: "aurora-cursor",
-    name: "Aurora Cursor",
-    category: "Cursors",
-    blurb: "A mesmerizing trailing cursor effect featuring rotating, blurred conic gradients that mimic ambient aurora lights.",
-    features: [
-      "Framer Motion physics smoothing for fluid, lagging cursor trails",
-      "Dynamic stacked conic gradients with screen and overlay blend modes",
-      "Rotating multi-layered aurora layers that dynamically scale into view"
-    ],
-    controls: [
-      { key: "size", label: "Cursor Size", type: "slider", default: 100, min: 20, max: 400, step: 10, description: "Base size of the aurora gradient ball." },
-      { key: "smoothing", label: "Smoothing", type: "slider", default: 0.12, min: 0.01, max: 1, step: 0.01, description: "How aggressively the cursor interpolates toward the mouse (lower is smoother/laggier)." },
-      { key: "enabled", label: "Enabled", type: "toggle", default: true, description: "Toggle the cursor effect on or off." }
-    ]
-  },
-  {
     key: "swap-transition",
     name: "Swap Transition",
     category: "Transitions",

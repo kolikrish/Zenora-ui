@@ -24,7 +24,6 @@ export const ORIGINAL_SOURCE_FILES: Record<string, string> = {
   "nav-animation": "Nav-animation",
   "page-transition": "Page-transition",
   "swap-transition": "swap-transition",
-  "aurora-cursor": "Aurora-cursor",
   "svg-text-hover": "SVG-text-hover",
   "scroll-tunnel": "Scroll-tunnel",
   "savour-scroll": "Savour-scroll",

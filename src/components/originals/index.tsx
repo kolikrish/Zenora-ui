@@ -29,7 +29,6 @@ const SwapTransition = dynamic(() => import("./swap-transition"));
 const MavenTransition = dynamic(() => import("./Maven-transition"));
 const TextAnimation = dynamic(() => import("./text-animation"));
 const TextScramble = dynamic(() => import("./text-scramble"));
-const AuroraCursor = dynamic(() => import("./Aurora-cursor").then(m => m.AuroraCursor));
 const SvgTextHover = dynamic(() => import("./SVG-text-hover").then(m => m.SvgTextHover));
 const ScrollTunnel = dynamic(() => import("./Scroll-tunnel"));
 const SavourScroll = dynamic(() => import("./Savour-scroll").then(m => m.SavourScroll));
@@ -61,7 +60,6 @@ export const ORIGINAL_COMPONENTS: Record<string, React.ComponentType<any>> = {
   "maven-transition": MavenTransition,
   "text-animation": TextAnimation,
   "text-scramble": TextScramble,
-  "aurora-cursor": AuroraCursor,
   "svg-text-hover": SvgTextHover,
   "scroll-tunnel": ScrollTunnel,
   "savour-scroll": SavourScroll,
