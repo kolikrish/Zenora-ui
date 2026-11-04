@@ -7,20 +7,17 @@ import { ORIGINAL_COMPONENTS, ORIGINAL_LOADERS } from "@/components/originals";
 /** Width full-page originals are laid out at before being scaled into a card. */
 const STAGE_WIDTH = 1280;
 
-const MOUNT_MARGIN = 400;
-const UNMOUNT_MARGIN = 800;
-
 const STILL_PREVIEWS: Record<string, string> = {};
 
-function scrollParent(el: HTMLElement): Element | null {
+function findScrollContainer(el: HTMLElement): Element | null {
+  const shell = el.closest("[data-shell-scroll]");
+  if (shell) return shell;
   for (let p = el.parentElement; p; p = p.parentElement) {
     const oy = getComputedStyle(p).overflowY;
-    if ((oy === "auto" || oy === "scroll") && p.scrollHeight > p.clientHeight) return p;
+    if (oy === "auto" || oy === "scroll") return p;
   }
   return null;
 }
-
-const PRELOAD_MARGIN = 1200;
 
 export default function MediaPreview({
   entry,
@@ -42,43 +39,40 @@ export default function MediaPreview({
     const el = wrapRef.current;
     if (!el) return;
 
-    const rect = el.getBoundingClientRect();
-    const vh = window.innerHeight || 0;
-    const vw = window.innerWidth || 0;
-    const m = MOUNT_MARGIN;
-    setVisible(rect.bottom > -m && rect.top < vh + m && rect.right > -m && rect.left < vw + m);
+    const root = findScrollContainer(el);
 
-    const root = scrollParent(el);
-    const mountIo = new IntersectionObserver(
-      (entries) => {
-        if (entries[0]?.isIntersecting) setVisible(true);
-      },
-      { root, rootMargin: `${MOUNT_MARGIN}px` }
-    );
-    const unmountIo = new IntersectionObserver(
-      (entries) => {
-        if (!entries[0]?.isIntersecting) setVisible(false);
-      },
-      { root, rootMargin: `${UNMOUNT_MARGIN}px` }
-    );
+    // Preload chunk shortly before arrival (600px ahead)
     const preloadIo = new IntersectionObserver(
       (entries) => {
         if (entries[0]?.isIntersecting) {
-          if (!STILL_PREVIEWS[entry.slug]) ORIGINAL_LOADERS[entry.slug]?.().catch(() => {});
+          if (!STILL_PREVIEWS[entry.slug]) {
+            ORIGINAL_LOADERS[entry.slug]?.().catch(() => {});
+          }
           preloadIo.disconnect();
         }
       },
-      { root, rootMargin: `${PRELOAD_MARGIN}px` }
+      { root, rootMargin: "600px 0px 600px 0px" }
     );
-    mountIo.observe(el);
-    unmountIo.observe(el);
+
+    // Strict viewport intersection observer: mounts when entering, unmounts when leaving
+    // Keeps active WebGL/Three.js contexts strictly limited to cards on screen.
+    const viewIo = new IntersectionObserver(
+      (entries) => {
+        const item = entries[0];
+        if (!item) return;
+        setVisible(item.isIntersecting);
+      },
+      { root, rootMargin: "80px 0px 80px 0px" }
+    );
+
     preloadIo.observe(el);
+    viewIo.observe(el);
+
     return () => {
-      mountIo.disconnect();
-      unmountIo.disconnect();
       preloadIo.disconnect();
+      viewIo.disconnect();
     };
-  }, [entry.slug, entry.category]);
+  }, [entry.slug]);
 
   useEffect(() => {
     const el = wrapRef.current;

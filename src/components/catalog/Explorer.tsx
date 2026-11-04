@@ -17,7 +17,7 @@ import type { ComponentEntry, SortKey } from "@/lib/types";
 
 const SORT_KEYS: SortKey[] = ["trending", "recent", "copied", "recommended"];
 
-// EasyUI reference navigation tabs
+// Directory navigation tabs
 const DIRECTORY_TABS = [
   "All",
   "Recent",
@@ -29,6 +29,90 @@ const DIRECTORY_TABS = [
   "Forms",
   "Auth",
 ] as const;
+
+type SectionDef = {
+  id: string;
+  title: string;
+  description: string;
+  match: (slug: string, category: string) => boolean;
+};
+
+const SECTION_DEFS: SectionDef[] = [
+  {
+    id: "galleries",
+    title: "Galleries & 3D",
+    description: "Immersive 3D environments, perspective viewports, and interactive image galleries.",
+    match: (slug, cat) =>
+      cat === "Galleries" ||
+      cat === "Gallery" ||
+      [
+        "grid-infinite",
+        "lumina-gallery",
+        "prism-vision-gallery",
+        "spiral-gallery",
+        "iphone-duo",
+        "scroll-tunnel",
+        "savour-scroll",
+        "image-gallery",
+        "hover-name-gallery",
+        "image-reveal",
+        "ascii-image-reveal",
+      ].includes(slug),
+  },
+  {
+    id: "transitions",
+    title: "Transitions",
+    description: "Cinematic full-page transitions, SVG mask reveals, and staggered animations.",
+    match: (slug, cat) =>
+      cat === "Transitions" ||
+      [
+        "mask-page-transition",
+        "dual-stairs-transition",
+        "blob-transition",
+        "maven-transition",
+        "page-transition",
+        "swap-transition",
+      ].includes(slug),
+  },
+  {
+    id: "hover",
+    title: "Hover & Cards",
+    description: "Physics-driven micro-interactions, magnetic elements, and tactile card states.",
+    match: (slug, cat) =>
+      cat === "Hover" ||
+      [
+        "list-hover-cards",
+        "magnetic-cards",
+        "falling-image-trail",
+        "ink-reveal-cursor",
+      ].includes(slug),
+  },
+  {
+    id: "typography",
+    title: "Typography & Text",
+    description: "Kinetic text animations, decoding scramble effects, and SVG hover interactions.",
+    match: (slug, cat) =>
+      cat === "Typography" ||
+      ["text-scramble", "text-animation", "svg-text-hover"].includes(slug),
+  },
+  {
+    id: "navigation",
+    title: "Navigation & Headers",
+    description: "Split-text navigation menus, numerical loaders, and hero entrance gateways.",
+    match: (slug, cat) =>
+      cat === "Navigation" ||
+      cat === "Hero" ||
+      cat === "Animations" ||
+      ["nav-animation", "counter-loader-hero", "access-gateway"].includes(slug),
+  },
+  {
+    id: "forms",
+    title: "Forms & Gateways",
+    description: "Glassmorphic authentication cards and interactive input gateways.",
+    match: (slug, cat) =>
+      cat === "Forms" || ["luma-login-card"].includes(slug),
+  },
+];
 
 export default function Explorer({
   data,
@@ -135,27 +219,57 @@ export default function Explorer({
     return [...pinned, ...sorted.filter((d) => !pinnedFirst.includes(d.slug))];
   }, [scoped, activeTab, search, sort, pinnedFirst]);
 
+  // Group filtered components into distinct sections like Skiper UI
+  const sections = useMemo(() => {
+    const result: Array<{
+      id: string;
+      title: string;
+      description: string;
+      components: ComponentEntry[];
+    }> = [];
+
+    const matchedSlugs = new Set<string>();
+
+    for (const def of SECTION_DEFS) {
+      const comps = filtered.filter((d) => def.match(d.slug, d.category));
+      if (comps.length > 0) {
+        // If on "All" tab, preserve priority of pinnedFirst items within each section
+        let sortedComps = comps;
+        if (activeTab === "All" && pinnedFirst.length > 0) {
+          const pinnedInSec = pinnedFirst
+            .map((slug) => comps.find((c) => c.slug === slug))
+            .filter((c): c is ComponentEntry => Boolean(c));
+          const rest = comps.filter((c) => !pinnedFirst.includes(c.slug));
+          sortedComps = [...pinnedInSec, ...rest];
+        }
+
+        result.push({
+          id: def.id,
+          title: def.title,
+          description: def.description,
+          components: sortedComps,
+        });
+
+        comps.forEach((c) => matchedSlugs.add(c.slug));
+      }
+    }
+
+    // Safety fallback for any newly added components not yet in SECTION_DEFS
+    const remaining = filtered.filter((d) => !matchedSlugs.has(d.slug));
+    if (remaining.length > 0) {
+      result.push({
+        id: "other",
+        title: "Other Components",
+        description: "Additional interactive UI components and experiments.",
+        components: remaining,
+      });
+    }
+
+    return result;
+  }, [filtered, activeTab, pinnedFirst]);
+
   return (
     <div className="flex flex-1 min-h-0 w-full overflow-hidden">
-      {/* 
-        ========================================================================
-        SIDEBAR COMMENTED OUT AS REQUESTED
-        ========================================================================
-        <Sidebar
-          data={scoped}
-          search={search}
-          onSearch={setSearch}
-          sort={sort}
-          onSort={setSort}
-          category={category}
-          onCategory={setCategory}
-          counts={counts}
-          total={scoped.length}
-          mobileOpen={mobileFiltersOpen}
-          onMobileClose={() => setMobileFiltersOpen(false)}
-        />
-      */}
-
       <main
         className="flex-1 min-w-0 min-h-0 overflow-y-auto no-scrollbar"
         data-shell-scroll
@@ -222,69 +336,96 @@ export default function Explorer({
 
                 {/* Preview Still/Live toggle */}
                 <div className="hidden sm:flex items-center gap-1 bg-[#121215] border border-white/10 rounded-full p-1 shrink-0">
-                    <button
-                      type="button"
-                      onClick={() => setPreviewType("live")}
-                      className={`p-1.5 rounded-full transition-colors ${
-                        previewType === "live" ? "bg-white/10 text-white" : "text-zinc-400"
-                      }`}
-                      title="Animated preview"
-                    >
-                      <Clapperboard size={14} />
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => setPreviewType("still")}
-                      className={`p-1.5 rounded-full transition-colors ${
-                        previewType === "still" ? "bg-white/10 text-white" : "text-zinc-400"
-                      }`}
-                      title="Still preview"
-                    >
-                      <Camera size={14} />
-                    </button>
-                  </div>
+                  <button
+                    type="button"
+                    onClick={() => setPreviewType("live")}
+                    className={`p-1.5 rounded-full transition-colors ${
+                      previewType === "live" ? "bg-white/10 text-white" : "text-zinc-400"
+                    }`}
+                    title="Animated preview"
+                  >
+                    <Clapperboard size={14} />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setPreviewType("still")}
+                    className={`p-1.5 rounded-full transition-colors ${
+                      previewType === "still" ? "bg-white/10 text-white" : "text-zinc-400"
+                    }`}
+                    title="Still preview"
+                  >
+                    <Camera size={14} />
+                  </button>
+                </div>
               </div>
             </div>
           </div>
 
-            <div className="flex items-center gap-6 overflow-x-auto no-scrollbar mb-14">
-              {DIRECTORY_TABS.map((tab) => {
-                const active = activeTab === tab;
-                return (
-                  <button
-                    key={tab}
-                    type="button"
-                    onClick={() => setActiveTab(tab)}
-                    className={`relative pb-3 text-sm font-medium transition-colors shrink-0 cursor-pointer ${
-                      active ? "text-white" : "text-zinc-400 hover:text-zinc-200"
-                    }`}
-                  >
-                    {tab}
-                    {active && (
-                      <motion.div
-                        layoutId="active-directory-tab"
-                        className="absolute bottom-0 left-0 right-0 h-0.5 bg-white"
-                        transition={{ type: "spring", stiffness: 500, damping: 35 }}
-                      />
-                    )}
-                  </button>
-                );
-              })}
-            </div>
+          {/* Directory Tabs */}
+          <div className="flex items-center gap-6 overflow-x-auto no-scrollbar mb-14">
+            {DIRECTORY_TABS.map((tab) => {
+              const active = activeTab === tab;
+              return (
+                <button
+                  key={tab}
+                  type="button"
+                  onClick={() => setActiveTab(tab)}
+                  className={`relative pb-3 text-sm font-medium transition-colors shrink-0 cursor-pointer ${
+                    active ? "text-white" : "text-zinc-400 hover:text-zinc-200"
+                  }`}
+                >
+                  {tab}
+                  {active && (
+                    <motion.div
+                      layoutId="active-directory-tab"
+                      className="absolute bottom-0 left-0 right-0 h-0.5 bg-white"
+                      transition={{ type: "spring", stiffness: 500, damping: 35 }}
+                    />
+                  )}
+                </button>
+              );
+            })}
+          </div>
 
-          {/* Components Grid View */}
-          {filtered.length === 0 ? (
+          {/* Components Sections View */}
+          {sections.length === 0 ? (
             <div className="text-sm text-zinc-400 py-24 text-center">
               No components match your search or selected filter.
             </div>
           ) : (
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-              {filtered.map((entry) => (
-                <ComponentCard
-                  key={entry.slug}
-                  entry={entry}
-                  still={previewType === "still"}
-                />
+            <div className="space-y-16">
+              {sections.map((section) => (
+                <section key={section.id} id={section.id} className="space-y-6">
+                  {/* Section Header */}
+                  <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 pb-4">
+                    <div>
+                      <div className="flex items-center gap-3">
+                        <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-white">
+                          {section.title}
+                        </h2>
+                        <span className="text-xs font-mono text-zinc-400 bg-white/[0.04] px-2.5 py-0.5 rounded-full border border-white/[0.08]">
+                          {section.components.length}
+                        </span>
+                      </div>
+                      {section.description && (
+                        <p className="text-xs sm:text-sm text-zinc-400 mt-1">
+                          {section.description}
+                        </p>
+                      )}
+                    </div>
+                  </div>
+
+                  {/* Section Grid */}
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                    {section.components.map((entry) => (
+                      <ComponentCard
+                        key={entry.slug}
+                        entry={entry}
+                        still={previewType === "still"}
+                      />
+                    ))}
+                  </div>
+                </section>
               ))}
             </div>
           )}

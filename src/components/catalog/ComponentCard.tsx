@@ -14,7 +14,9 @@ export default function ComponentCard({
 }) {
   const [isHovered, setIsHovered] = useState(false);
   const href = `/components/${entry.slug}`;
-  const isPlaying = !still && isHovered;
+  // When Still mode is explicitly enabled, only play on hover.
+  // In normal Live mode (default), play automatically when visible on the page.
+  const isPlaying = still ? isHovered : true;
 
   return (
     // A container with a link stretched over it, rather than one big <a>:
@@ -44,4 +46,3 @@ export default function ComponentCard({
     </div>
   );
 }
-
