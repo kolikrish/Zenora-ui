@@ -393,7 +393,7 @@ export default function Explorer({
               No components match your search or selected filter.
             </div>
           ) : (
-            <div className="space-y-16">
+            <div className="space-y-28">
               {sections.map((section) => (
                 <section key={section.id} id={section.id} className="space-y-6">
                   {/* Section Header */}
