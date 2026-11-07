@@ -7,7 +7,7 @@ import "./Footer.css";
 type FooterSweepLinkProps = {
   href: string;
   children: React.ReactNode;
-  className?: string;
+  className: string;
   external?: boolean;
   target?: React.HTMLAttributeAnchorTarget;
   rel?: string;
@@ -16,7 +16,7 @@ type FooterSweepLinkProps = {
 function FooterSweepLink({
   href,
   children,
-  className = "",
+  className,
   external = false,
   target,
   rel,
@@ -221,7 +221,7 @@ export function Footer() {
             </Link>
           </div>
 
-          {/* Feature Badge / Lock Info */}
+          {/* Feature badges */}
           <div className="flex flex-wrap items-center gap-2 text-xs md:text-sm text-white/50 font-light">
             <span>React 19 &amp; Next.js</span>
             <span>·</span>
