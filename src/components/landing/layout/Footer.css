@@ -1,0 +1,54 @@
+[data-sweep-link] {
+  position: relative;
+  isolation: isolate;
+  display: block;
+  overflow: hidden;
+  color: inherit;
+}
+
+[data-sweep-link] .sweep-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-color: var(--sweep-color, #666BFF);
+  opacity: 0;
+  transition: opacity 300ms ease-out;
+}
+
+[data-sweep-link]:hover .sweep-bg,
+[data-sweep-link]:focus-visible .sweep-bg,
+[data-sweep-link][data-swept] .sweep-bg {
+  opacity: 1;
+}
+
+[data-sweep-link] .sweep-text {
+  position: relative;
+  z-index: 1;
+  display: block;
+  transition: transform 300ms ease-out;
+}
+
+[data-sweep-link]:hover .sweep-text,
+[data-sweep-link]:focus-visible .sweep-text,
+[data-sweep-link][data-swept] .sweep-text {
+  transform: translateX(1.25rem);
+}
+
+[data-sweep-link]:hover,
+[data-sweep-link]:focus-visible,
+[data-sweep-link][data-swept] {
+  color: white;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-sweep-link] .sweep-bg,
+  [data-sweep-link] .sweep-text {
+    transition: none !important;
+  }
+  [data-sweep-link]:hover .sweep-text,
+  [data-sweep-link]:focus-visible .sweep-text,
+  [data-sweep-link][data-swept] .sweep-text {
+    transform: none !important;
+  }
+}

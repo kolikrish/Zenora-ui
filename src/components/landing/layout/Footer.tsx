@@ -1,16 +1,153 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { Lock } from "lucide-react";
+import "./Footer.css";
+
+type FooterSweepLinkProps = {
+  href: string;
+  children: React.ReactNode;
+  className?: string;
+  external?: boolean;
+  target?: React.HTMLAttributeAnchorTarget;
+  rel?: string;
+};
+
+function FooterSweepLink({
+  href,
+  children,
+  className = "",
+  external = false,
+  target,
+  rel,
+}: FooterSweepLinkProps) {
+  const content = (
+    <>
+      <span className="sweep-bg" aria-hidden="true" />
+      <span className="sweep-text">{children}</span>
+    </>
+  );
+  if (external) {
+    return (
+      <a
+        href={href}
+        target={target}
+        rel={rel}
+        className={className}
+        data-sweep-link
+      >
+        {content}
+      </a>
+    );
+  }
+
+  return (
+    <Link href={href} className={className} data-sweep-link>
+      {content}
+    </Link>
+  );
+}
+
+function lineIntersectsBox(
+  x1: number,
+  y1: number,
+  x2: number,
+  y2: number,
+  box: { left: number; right: number; top: number; bottom: number }
+): boolean {
+  const dx = x2 - x1;
+  const dy = y2 - y1;
+  const p = [-dx, dx, -dy, dy];
+  const q = [x1 - box.left, box.right - x1, y1 - box.top, box.bottom - y1];
+  let u1 = 0;
+  let u2 = 1;
+
+  for (let i = 0; i < 4; i++) {
+    if (p[i] === 0) {
+      if (q[i] < 0) return false;
+    } else {
+      const t = q[i] / p[i];
+      if (p[i] < 0) {
+        if (t > u2) return false;
+        if (t > u1) u1 = t;
+      } else {
+        if (t < u1) return false;
+        if (t < u2) u2 = t;
+      }
+    }
+  }
+  return true;
+}
 
 export function Footer() {
   const [email, setEmail] = useState("");
   const [subscribed, setSubscribed] = useState(false);
   const [loadVideo, setLoadVideo] = useState(false);
-  const bannerRef = React.useRef<HTMLDivElement>(null);
+  const bannerRef = useRef<HTMLDivElement>(null);
+  const footerRef = useRef<HTMLElement>(null);
 
-  React.useEffect(() => {
+  useEffect(() => {
+    const container = footerRef.current;
+    if (!container) return;
+
+    let lastPos: { x: number; y: number } | null = null;
+    const pendingTimeouts = new Map<HTMLElement, number>();
+
+    const clearSweptLinks = () => {
+      pendingTimeouts.forEach((timeout, link) => {
+        window.clearTimeout(timeout);
+        link.removeAttribute("data-swept");
+      });
+      pendingTimeouts.clear();
+    };
+
+    const handlePointerMove = (e: PointerEvent) => {
+      if (e.pointerType !== "mouse") return;
+      const curX = e.clientX;
+      const curY = e.clientY;
+
+      const previousPos = lastPos;
+      if (previousPos && (previousPos.x !== curX || previousPos.y !== curY)) {
+        const links = container.querySelectorAll<HTMLElement>('[data-sweep-link]');
+        links.forEach((link) => {
+          if (!link.matches(":hover") && !link.matches(":focus-visible")) {
+            const rect = link.getBoundingClientRect();
+            if (lineIntersectsBox(previousPos.x, previousPos.y, curX, curY, rect)) {
+              const previousTimeout = pendingTimeouts.get(link);
+              if (previousTimeout !== undefined) {
+                window.clearTimeout(previousTimeout);
+              }
+
+              link.setAttribute("data-swept", "");
+              const timeout = window.setTimeout(() => {
+                link.removeAttribute("data-swept");
+                pendingTimeouts.delete(link);
+              }, 300);
+              pendingTimeouts.set(link, timeout);
+            }
+          }
+        });
+      }
+
+      lastPos = { x: curX, y: curY };
+    };
+
+    const handlePointerLeave = () => {
+      lastPos = null;
+      clearSweptLinks();
+    };
+
+    container.addEventListener("pointermove", handlePointerMove, { passive: true });
+    container.addEventListener("pointerleave", handlePointerLeave);
+
+    return () => {
+      container.removeEventListener("pointermove", handlePointerMove);
+      container.removeEventListener("pointerleave", handlePointerLeave);
+      clearSweptLinks();
+    };
+  }, []);
+
+  useEffect(() => {
     if (!bannerRef.current) return;
     const observer = new IntersectionObserver(
       (entries) => {
@@ -34,7 +171,7 @@ export function Footer() {
   };
 
   return (
-    <footer className="w-full bg-[#050505] text-white relative overflow-hidden font-sans">
+    <footer ref={footerRef} className="w-full bg-[#050505] text-white relative overflow-hidden font-sans">
       {/* Top CTA Banner Section with Video Background */}
       <div ref={bannerRef} className="relative w-full pt-20 pb-24 md:pt-32 md:pb-36 px-6 md:px-12 overflow-hidden">
         {/* Background Video */}
@@ -114,28 +251,28 @@ export function Footer() {
               <h3 className="text-white text-base font-medium">Zenora UI</h3>
               <ul className="space-y-3 text-sm text-white/60 font-light">
                 <li>
-                  <Link
+                  <FooterSweepLink
                     href="/docs"
                     className="hover:text-white transition-colors"
                   >
                     Documentation
-                  </Link>
+                  </FooterSweepLink>
                 </li>
                 <li>
-                  <Link
+                  <FooterSweepLink
                     href="/#pricing"
                     className="hover:text-white transition-colors"
                   >
                     Pricing
-                  </Link>
+                  </FooterSweepLink>
                 </li>
                 <li>
-                  <Link
+                  <FooterSweepLink
                     href="/components"
                     className="hover:text-white transition-colors"
                   >
                     Components
-                  </Link>
+                  </FooterSweepLink>
                 </li>
               </ul>
             </div>
@@ -152,67 +289,67 @@ export function Footer() {
             <div className="grid grid-cols-2 gap-6 pt-2">
               <ul className="space-y-3 text-sm text-white/60 font-light">
                 <li>
-                  <Link href="/docs" className="hover:text-white transition-colors">
+                  <FooterSweepLink href="/docs" className="hover:text-white transition-colors">
                     All Effects
-                  </Link>
+                  </FooterSweepLink>
                 </li>
                 <li>
-                  <Link href="/docs" className="hover:text-white transition-colors">
+                  <FooterSweepLink href="/docs" className="hover:text-white transition-colors">
                     WebGL
-                  </Link>
+                  </FooterSweepLink>
                 </li>
                 <li>
-                  <Link href="/docs" className="hover:text-white transition-colors">
+                  <FooterSweepLink href="/docs" className="hover:text-white transition-colors">
                     Text
-                  </Link>
+                  </FooterSweepLink>
                 </li>
                 <li>
-                  <Link href="/docs" className="hover:text-white transition-colors">
+                  <FooterSweepLink href="/docs" className="hover:text-white transition-colors">
                     Backgrounds
-                  </Link>
+                  </FooterSweepLink>
                 </li>
                 <li>
-                  <Link href="/docs" className="hover:text-white transition-colors">
+                  <FooterSweepLink href="/docs" className="hover:text-white transition-colors">
                     Buttons
-                  </Link>
+                  </FooterSweepLink>
                 </li>
                 <li>
-                  <Link href="/docs" className="hover:text-white transition-colors">
+                  <FooterSweepLink href="/docs" className="hover:text-white transition-colors">
                     Carousels
-                  </Link>
+                  </FooterSweepLink>
                 </li>
               </ul>
 
               <ul className="space-y-3 text-sm text-white/60 font-light">
                 <li>
-                  <Link href="/docs" className="hover:text-white transition-colors">
+                  <FooterSweepLink href="/docs" className="hover:text-white transition-colors">
                     Scroll
-                  </Link>
+                  </FooterSweepLink>
                 </li>
                 <li>
-                  <Link href="/docs" className="hover:text-white transition-colors">
+                  <FooterSweepLink href="/docs" className="hover:text-white transition-colors">
                     Components
-                  </Link>
+                  </FooterSweepLink>
                 </li>
                 <li>
-                  <Link href="/docs" className="hover:text-white transition-colors">
+                  <FooterSweepLink href="/docs" className="hover:text-white transition-colors">
                     Navigation
-                  </Link>
+                  </FooterSweepLink>
                 </li>
                 <li>
-                  <Link href="/docs" className="hover:text-white transition-colors">
+                  <FooterSweepLink href="/docs" className="hover:text-white transition-colors">
                     Cursor
-                  </Link>
+                  </FooterSweepLink>
                 </li>
                 <li>
-                  <Link href="/docs" className="hover:text-white transition-colors">
+                  <FooterSweepLink href="/docs" className="hover:text-white transition-colors">
                     Transitions
-                  </Link>
+                  </FooterSweepLink>
                 </li>
                 <li>
-                  <Link href="/docs" className="hover:text-white transition-colors">
+                  <FooterSweepLink href="/docs" className="hover:text-white transition-colors">
                     Loaders
-                  </Link>
+                  </FooterSweepLink>
                 </li>
               </ul>
             </div>
@@ -228,29 +365,29 @@ export function Footer() {
 
             <ul className="space-y-3 text-sm text-white/60 font-light pt-2">
               <li>
-                <Link href="/docs" className="hover:text-white transition-colors">
+                <FooterSweepLink href="/docs" className="hover:text-white transition-colors">
                   Introduction
-                </Link>
+                </FooterSweepLink>
               </li>
               <li>
-                <Link href="/docs" className="hover:text-white transition-colors">
+                <FooterSweepLink href="/docs" className="hover:text-white transition-colors">
                   Installation
-                </Link>
+                </FooterSweepLink>
               </li>
               <li>
-                <Link href="/docs" className="hover:text-white transition-colors">
+                <FooterSweepLink href="/docs" className="hover:text-white transition-colors">
                   CLI
-                </Link>
+                </FooterSweepLink>
               </li>
               <li>
-                <Link href="/mcp" className="hover:text-white transition-colors">
+                <FooterSweepLink href="/mcp" className="hover:text-white transition-colors">
                   MCP
-                </Link>
+                </FooterSweepLink>
               </li>
               <li>
-                <Link href="/llms.txt" className="hover:text-white transition-colors">
+                <FooterSweepLink href="/llms.txt" className="hover:text-white transition-colors">
                   LLMs
-                </Link>
+                </FooterSweepLink>
               </li>
             </ul>
           </div>
@@ -265,24 +402,24 @@ export function Footer() {
 
             <ul className="space-y-3 text-sm text-white/60 font-light pt-2">
               <li>
-                <Link href="/legal" className="hover:text-white transition-colors">
+                <FooterSweepLink href="/legal" className="hover:text-white transition-colors">
                   Legal Center
-                </Link>
+                </FooterSweepLink>
               </li>
               <li>
-                <Link href="/terms" className="hover:text-white transition-colors">
+                <FooterSweepLink href="/terms" className="hover:text-white transition-colors">
                   Terms &amp; License
-                </Link>
+                </FooterSweepLink>
               </li>
               <li>
-                <Link href="/privacy" className="hover:text-white transition-colors">
+                <FooterSweepLink href="/privacy" className="hover:text-white transition-colors">
                   Privacy Policy
-                </Link>
+                </FooterSweepLink>
               </li>
               <li>
-                <Link href="/pro" className="hover:text-white transition-colors">
+                <FooterSweepLink href="/pro" className="hover:text-white transition-colors">
                   Pro Plan Terms
-                </Link>
+                </FooterSweepLink>
               </li>
             </ul>
           </div>
@@ -301,34 +438,37 @@ export function Footer() {
 
             <ul className="space-y-3 text-sm text-white/60 font-light pt-2">
               <li>
-                <a
+                <FooterSweepLink
                   href="https://x.com/Krishkoli163797"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="hover:text-white transition-colors"
+                  external
                 >
                   Twitter / X
-                </a>
+                </FooterSweepLink>
               </li>
               <li>
-                <a
+                <FooterSweepLink
                   href="https://www.instagram.com/krishh_koli?igsh=dGt6ZG1qbDJmZHUz"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="hover:text-white transition-colors"
+                  external
                 >
                   Instagram
-                </a>
+                </FooterSweepLink>
               </li>
               <li>
-                <a
+                <FooterSweepLink
                   href="https://heyykrishh.vercel.app/"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="hover:text-white transition-colors"
+                  external
                 >
                   Portfolio
-                </a>
+                </FooterSweepLink>
               </li>
             </ul>
           </div>
@@ -344,22 +484,24 @@ export function Footer() {
 
             <div className="space-y-2 text-sm text-white/60 font-light pt-2">
               <p>
-                <a
+                <FooterSweepLink
                   href="mailto:krishkli536@gmail.com"
                   className="hover:text-white transition-colors"
+                  external
                 >
                   krishkli536@gmail.com
-                </a>
+                </FooterSweepLink>
               </p>
               <p>
-                <a
+                <FooterSweepLink
                   href="https://www.linkedin.com/in/krish-koli-21291a285/"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="hover:text-white transition-colors"
+                  external
                 >
                   LinkedIn
-                </a>
+                </FooterSweepLink>
               </p>
             </div>
           </div>
