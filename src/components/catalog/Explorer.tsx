@@ -48,12 +48,9 @@ const SECTION_DEFS: SectionDef[] = [
       [
         "grid-infinite",
         "lumina-gallery",
-        "prism-vision-gallery",
         "spiral-gallery",
         "iphone-duo",
         "scroll-tunnel",
-        "savour-scroll",
-        "image-gallery",
         "hover-name-gallery",
         "image-reveal",
         "ascii-image-reveal",

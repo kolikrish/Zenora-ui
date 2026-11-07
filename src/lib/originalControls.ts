@@ -74,38 +74,6 @@ export const ORIGINALS: OriginalEntry[] = [
     ]
   },
   {
-    key: "image-gallery",
-    name: "Arc Gallery",
-    category: "Galleries",
-    blurb: "An interactive 3D arcing image carousel with fluid lerped scrolling and depth scaling.",
-    features: [
-      "Custom 3D math logic distributing images along a responsive arc with dynamic z-indexing",
-      "Touch and scroll wheel integration with hardware-accelerated fluid lerping",
-      "Dynamic center-focus titles mapped precisely to scroll tracking"
-    ],
-    controls: [
-      { key: "background", label: "Background", type: "color", default: "#ffffff", description: "Canvas background color." },
-      { key: "accentColor", label: "Accent Color", type: "color", default: "#111111", description: "Color for the active focus title text." }
-    ]
-  },
-  {
-    key: "savour-scroll",
-    name: "Savour Scroll",
-    category: "Galleries",
-    blurb: "A cinematic fluid scrolling gallery using dynamic sine waves, clip-path insets, and precise Lenis smooth scrolling.",
-    features: [
-      "Hardware-accelerated GSAP ScrollTrigger orchestration for buttery framerates",
-      "Dynamic sine-wave mathematical positioning (Base, Flow, Detail waves)",
-      "Integrated Lenis smooth scrolling for luxury inertia-based scroll feel"
-    ],
-    controls: [
-      { key: "totalImages", label: "Total Images", type: "slider", default: 12, min: 4, max: 24, step: 2, description: "Total images spawned into the scroll path." },
-      { key: "clipMax", label: "Clip Max %", type: "slider", default: 20, min: 0, max: 40, step: 1, description: "Maximum percentage of clipping applied to off-center images." },
-      { key: "clipPower", label: "Clip Power", type: "slider", default: 2, min: 0.5, max: 5, step: 0.5, description: "Exponent for the clipping falloff curve." },
-      { key: "imageBaseHeight", label: "Image Base Height", type: "slider", default: 450, min: 200, max: 800, step: 50, description: "Base height of images (automatically responsive scaling)." }
-    ]
-  },
-  {
     key: "scroll-tunnel",
     name: "Scroll Tunnel",
     category: "Galleries",
@@ -333,35 +301,6 @@ export const ORIGINALS: OriginalEntry[] = [
       { key: "trackColor", label: "Track Color", type: "color", default: "#2b2b2b", description: "Color of the loader track." },
       { key: "textScale", label: "Text Scale", type: "slider", default: 100, min: 50, max: 200, step: 5, description: "Scale factor for typography (%)." },
       { key: "speed", label: "Animation Speed", type: "slider", default: 100, min: 20, max: 300, step: 10, description: "Playback speed percentage for the GSAP timeline." }
-    ],
-  },
-  {
-    key: "prism-vision-gallery",
-    name: "Prism Vision Gallery",
-    category: "Gallery",
-    blurb: "An interactive image gallery featuring smooth physics-driven minimap navigation, custom lerp animation, and touch gesture support.",
-    features: [
-      "Smooth physics-driven minimap navigation",
-      "Custom lerp animation for perfectly fluid movement",
-      "Touch gesture support for mobile responsive layout"
-    ],
-    controls: [
-      { key: "images", label: "Images", type: "imageList", default: [
-          "/lumina-gallery/img1.jpg",
-          "/lumina-gallery/img2.jpg",
-          "/lumina-gallery/img3.jpg",
-          "/lumina-gallery/img4.jpg",
-          "/lumina-gallery/img5.jpg",
-          "/lumina-gallery/img6.jpg",
-          "/lumina-gallery/img7.jpg",
-          "/lumina-gallery/img8.jpg",
-          "/lumina-gallery/img9.jpg",
-          "/lumina-gallery/img10.jpg"
-        ], description: "List of images for the gallery." },
-      { key: "title", label: "Title", type: "text", default: "PRISM VISION", description: "Main title text." },
-      { key: "subtitle", label: "Subtitle", type: "text", default: "Interactive Minimap", description: "Secondary text." },
-      { key: "showInfo", label: "Show Info Overlay", type: "toggle", default: true, description: "Whether to show the title and subtitle." },
-      { key: "activeItemOpacity", label: "Minimap Active Opacity", type: "slider", default: 0.3, min: 0.1, max: 1.0, step: 0.1, description: "Opacity of active items in the minimap." },
     ],
   },
   {

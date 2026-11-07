@@ -14,7 +14,6 @@ export const ORIGINAL_SOURCE_FILES: Record<string, string> = {
   "ink-reveal-cursor": "InkRevealCursor",
   "list-hover-cards": "ListHoverCards",
   "lumina-gallery": "lumina-gallery/Lumina3DGallery",
-  "prism-vision-gallery": "prism-vision-gallery/prism-vision-gallery",
   "access-gateway": "AccessGateway",
   "ascii-image-reveal": "Ascii-image-reveal",
   "blob-transition": "BlobTransition",
@@ -26,8 +25,6 @@ export const ORIGINAL_SOURCE_FILES: Record<string, string> = {
   "swap-transition": "swap-transition",
   "svg-text-hover": "SVG-text-hover",
   "scroll-tunnel": "Scroll-tunnel",
-  "savour-scroll": "Savour-scroll",
-  "image-gallery": "Image-gallery",
   "magnetic-cards": "magneticCards",
   "iphone-duo": "iphone-duo/IPhoneDuo",
 };

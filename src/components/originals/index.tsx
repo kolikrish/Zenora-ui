@@ -16,7 +16,6 @@ const CounterLoaderHero = dynamic(() => import("./CounterLoaderHero"));
 const InkRevealCursor = dynamic(() => import("./InkRevealCursor"));
 const ListHoverCards = dynamic(() => import("./ListHoverCards"));
 const LuminaGallery = dynamic(() => import("./lumina-gallery"));
-const PrismVisionGallery = dynamic(() => import("./prism-vision-gallery"));
 const AccessGateway = dynamic(() => import("./AccessGateway"));
 const AsciiImageReveal = dynamic(() => import("./Ascii-image-reveal"));
 const BlobTransition = dynamic(() => import("./BlobTransition"));
@@ -31,8 +30,6 @@ const TextAnimation = dynamic(() => import("./text-animation"));
 const TextScramble = dynamic(() => import("./text-scramble"));
 const SvgTextHover = dynamic(() => import("./SVG-text-hover").then(m => m.SvgTextHover));
 const ScrollTunnel = dynamic(() => import("./Scroll-tunnel"));
-const SavourScroll = dynamic(() => import("./Savour-scroll").then(m => m.SavourScroll));
-const ImgGallery = dynamic(() => import("./Image-gallery").then(m => m.ImgGallery));
 const MagneticCards = dynamic(() => import("./magneticCards"));
 const IPhoneDuo = dynamic(() => import("./iphone-duo/IPhoneDuo").then(m => m.IPhoneDuo));
 
@@ -47,7 +44,6 @@ export const ORIGINAL_COMPONENTS: Record<string, React.ComponentType<any>> = {
   "ink-reveal-cursor": InkRevealCursor,
   "list-hover-cards": ListHoverCards,
   "lumina-gallery": LuminaGallery,
-  "prism-vision-gallery": PrismVisionGallery,
   "access-gateway": AccessGateway,
   "ascii-image-reveal": AsciiImageReveal,
   "blob-transition": BlobTransition,
@@ -62,8 +58,6 @@ export const ORIGINAL_COMPONENTS: Record<string, React.ComponentType<any>> = {
   "text-scramble": TextScramble,
   "svg-text-hover": SvgTextHover,
   "scroll-tunnel": ScrollTunnel,
-  "savour-scroll": SavourScroll,
-  "image-gallery": ImgGallery,
   "magnetic-cards": MagneticCards,
   "iphone-duo": IPhoneDuo,
 };

@@ -3,8 +3,6 @@
 // Keep in sync with ORIGINAL_COMPONENTS there.
 export const ORIGINAL_SLUGS: ReadonlySet<string> = new Set([
   "grid-infinite",
-  "image-gallery",
-  "savour-scroll",
   "scroll-tunnel",
   "svg-text-hover",
   "swap-transition",
@@ -19,7 +17,6 @@ export const ORIGINAL_SLUGS: ReadonlySet<string> = new Set([
   "blob-transition",
   "ascii-image-reveal",
   "access-gateway",
-  "prism-vision-gallery",
   "lumina-gallery",
   "list-hover-cards",
   "magnetic-cards",

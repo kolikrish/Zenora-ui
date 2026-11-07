@@ -4,7 +4,7 @@
 
 [zenora-ui.in](https://www.zenora-ui.in) · [Components](https://www.zenora-ui.in/components) · [Docs](https://www.zenora-ui.in/docs) · [MCP](https://www.zenora-ui.in/mcp)
 
-**29 production components**: Cinematic custom animated originals. Every component is self-contained with zero runtime vendor dependency on Zenora UI itself. Once it is in your repository, it is your code — edit, style, and customize it freely.
+**26 production components**: Cinematic custom animated originals. Every component is self-contained with zero runtime vendor dependency on Zenora UI itself. Once it is in your repository, it is your code — edit, style, and customize it freely.
 
 ---
 
@@ -83,7 +83,7 @@ curl https://www.zenora-ui.in/api/components/luma-login-card?format=file
 
 | Category | Count | Highlights |
 | :--- | :---:| :--- |
-| **Galleries & 3D** | 9 | Spiral gallery, Lumina 3D gallery, Prism vision gallery, Scroll tunnel |
+| **Galleries & 3D** | 6 | Spiral gallery, Lumina 3D gallery, Scroll tunnel |
 | **Transitions** | 5 | Mask page transition, Blob transition, Dual stairs transition, Swap transition |
 | **Hover & Cards** | 4 | List hover cards, Magnetic cards, Image reveal |
 | **Typography & Reveal** | 2 | SVG text hover, Ascii image reveal |

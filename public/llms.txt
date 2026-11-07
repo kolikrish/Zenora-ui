@@ -3,7 +3,7 @@
 > Animated React 19 + TypeScript components and AI-native tooling you copy directly into your project — not an npm dependency you install. 100% open-source under the MIT License with zero vendor lock-in and zero extra configuration.
 
 ## Overview
-Zenora UI is a curated design engineering registry of 28 production-ready UI components. Each component is a single, self-contained file with direct source code ownership.
+Zenora UI is a curated design engineering registry of 25 production-ready UI components. Each component is a single, self-contained file with direct source code ownership.
 
 - Website: https://www.zenora-ui.in
 - Component Directory: https://www.zenora-ui.in/components
@@ -58,11 +58,8 @@ Available MCP Tools:
 ### Galleries & 3D WebGL
 - [grid-infinite](https://www.zenora-ui.in/components/grid-infinite): Endless 2D drag plane with inertia, zigzag rows, and interactive drag-to-zoom.
 - [spiral-gallery](https://www.zenora-ui.in/components/spiral-gallery): Cylindrical 3D WebGL helix gallery with speed-curl physics and golden-angle tap blur.
-- [image-gallery](https://www.zenora-ui.in/components/image-gallery): 3D arcing image carousel with fluid lerped scrolling and center-focus tracking.
 - [scroll-tunnel](https://www.zenora-ui.in/components/scroll-tunnel): Infinite 3D perspective tunnel with depth culling and smooth wheel descent.
-- [savour-scroll](https://www.zenora-ui.in/components/savour-scroll): Cinematic sine-wave scrolling gallery with dynamic clip-path insets and Lenis momentum.
 - [lumina-gallery](https://www.zenora-ui.in/components/lumina-gallery): Immersive 3D photo exhibition with depth layering.
-- [prism-vision-gallery](https://www.zenora-ui.in/components/prism-vision-gallery): Refractive multi-angle prism perspective gallery.
 
 ### Interactive Physics & Cursors
 - [falling-image-trail](https://www.zenora-ui.in/components/falling-image-trail): Interactive physics trail that flings, bounces, and drops floating transparent objects.
