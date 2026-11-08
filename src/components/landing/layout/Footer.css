@@ -6,6 +6,10 @@
   color: inherit;
 }
 
+.footer-link-list > li > [data-sweep-link] {
+  padding-block: 0.375rem;
+}
+
 [data-sweep-link] .sweep-bg {
   position: absolute;
   inset: 0;

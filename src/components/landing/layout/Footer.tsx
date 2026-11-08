@@ -249,7 +249,7 @@ export function Footer() {
 
             <div className="space-y-4 pt-2">
               <h3 className="text-white text-base font-medium">Zenora UI</h3>
-              <ul className="space-y-3 text-sm text-white/60 font-light">
+              <ul className="footer-link-list space-y-0 text-sm text-white/60 font-light">
                 <li>
                   <FooterSweepLink
                     href="/docs"
@@ -287,7 +287,7 @@ export function Footer() {
             </div>
 
             <div className="grid grid-cols-2 gap-6 pt-2">
-              <ul className="space-y-3 text-sm text-white/60 font-light">
+              <ul className="footer-link-list space-y-0 text-sm text-white/60 font-light">
                 <li>
                   <FooterSweepLink href="/docs" className="hover:text-white transition-colors">
                     All Effects
@@ -320,7 +320,7 @@ export function Footer() {
                 </li>
               </ul>
 
-              <ul className="space-y-3 text-sm text-white/60 font-light">
+              <ul className="footer-link-list space-y-0 text-sm text-white/60 font-light">
                 <li>
                   <FooterSweepLink href="/docs" className="hover:text-white transition-colors">
                     Scroll
@@ -363,7 +363,7 @@ export function Footer() {
               </span>
             </div>
 
-            <ul className="space-y-3 text-sm text-white/60 font-light pt-2">
+            <ul className="footer-link-list space-y-0 text-sm text-white/60 font-light pt-2">
               <li>
                 <FooterSweepLink href="/docs" className="hover:text-white transition-colors">
                   Introduction
@@ -400,7 +400,7 @@ export function Footer() {
               </span>
             </div>
 
-            <ul className="space-y-3 text-sm text-white/60 font-light pt-2">
+            <ul className="footer-link-list space-y-0 text-sm text-white/60 font-light pt-2">
               <li>
                 <FooterSweepLink href="/legal" className="hover:text-white transition-colors">
                   Legal Center
@@ -436,7 +436,7 @@ export function Footer() {
               </span>
             </div>
 
-            <ul className="space-y-3 text-sm text-white/60 font-light pt-2">
+            <ul className="footer-link-list space-y-0 text-sm text-white/60 font-light pt-2">
               <li>
                 <FooterSweepLink
                   href="https://x.com/Krishkoli163797"
