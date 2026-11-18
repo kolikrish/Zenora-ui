@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { FooterPaperPlanes } from './FooterPaperPlanes';
 
 export const Footer2: React.FC = () => {
   const [copied, setCopied] = useState(false);
@@ -25,6 +26,8 @@ export const Footer2: React.FC = () => {
 
       {/* Subtle Dark Dot Grid Background */}
       <div className="pointer-events-none absolute inset-0 dot-grid-dark opacity-60" aria-hidden="true" />
+
+      <FooterPaperPlanes />
 
       {/* Back to Top floating button in Top Right */}
       <div className="absolute right-6 top-6 z-20">
