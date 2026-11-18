@@ -5,6 +5,7 @@ import DonuteHero from "./DonuteHero";
 import { LogoMarquee } from "./logo-marquee";
 import { About } from "./about";
 import { SmoothScroll } from "@/components/smooth-scroll";
+import { Footer2 } from "./layout/Footer2";
 
 const Features = dynamic(() => import("./features").then((m) => m.Features));
 const CircleGooey = dynamic(() => import("./CircleGooey"));
@@ -27,7 +28,9 @@ export default function Landing() {
         <Rolling />
         <Pricing />
         <FAQ />
-        <Footer />
+        {/* <Footer /> */}
+
+        <Footer2 />
       </main>
     </SmoothScroll>
   );
