@@ -5,9 +5,21 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @font-face {
+    font-family: 'Inter Tight Local';
+    src: url('/fonts/InterTight.ttf') format('truetype');
+    font-style: normal;
+    font-weight: 100 900;
+    font-display: swap;
+}
+
+.home-page-font {
+    font-family: 'Poppins', sans-serif;
+}
+
+@font-face {
     font-family: 'Poppins';
     src: url('/fonts/Poppins-Light.ttf') format('truetype');
-    font-weight: 300 400 500;
+    font-weight: 300;
     font-style: normal;
     font-display: swap;
 }
@@ -15,7 +27,7 @@
 @font-face {
     font-family: 'Gilroy';
     src: url('/fonts/Gilroy-Light.ttf') format('truetype');
-    font-weight: 300 400 500 600 700;
+    font-weight: 300;
     font-style: normal;
     font-display: swap;
 }
@@ -119,7 +131,7 @@
 
     --font-sans: 'Poppins', ui-sans-serif, system-ui, sans-serif;
     --font-heading: 'Gilroy', ui-sans-serif, system-ui, sans-serif;
-    --font-display: var(--font-inter-tight), 'Inter Tight', system-ui, sans-serif;
+    --font-display: 'Gilroy', ui-sans-serif, system-ui, sans-serif;
     --font-mono: var(--font-mono), ui-monospace, monospace;
 
     --animate-beam: beam 10s ease-in-out infinite;

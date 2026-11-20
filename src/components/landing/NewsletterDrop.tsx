@@ -331,7 +331,7 @@ export const NewsletterDrop: React.FC = () => {
                 <div className="flex items-end justify-between text-white">
                   <span className="text-[2.2vw] font-medium leading-none">Aa</span>
                   <div className="text-right">
-                    <p className="text-[0.8vw] font-medium">Geist Sans</p>
+                    <p className="text-[0.8vw] font-medium">Inter Tight</p>
                     <p className="font-mono text-[0.7vw] text-white/50">medium · 64 / 72</p>
                   </div>
                 </div>
@@ -339,8 +339,8 @@ export const NewsletterDrop: React.FC = () => {
                   <span className="size-[1vw] rounded-full border border-white/20 bg-black" />
                   <span className="size-[1vw] rounded-full border border-white/20 bg-[#555260]" />
                   <span className="size-[1vw] rounded-full border border-white/20 bg-[#efefed]" />
-                  <span className="size-[1vw] rounded-full border border-white/20 bg-[#a574f4]" />
-                  <span className="ml-auto font-mono text-[0.7vw] text-white/50">#A574F4</span>
+                  <span className="size-[1vw] rounded-full border border-white/20 bg-primary" />
+                  <span className="ml-auto font-mono text-[0.7vw] text-white/50">#666BFF</span>
                 </div>
               </div>
             </div>
@@ -358,7 +358,7 @@ export const NewsletterDrop: React.FC = () => {
                 <circle cx="80" cy="120" r="3" className="fill-black stroke-white/50" />
                 <circle cx="120" cy="20" r="3" className="fill-black stroke-white/50" />
                 <rect x="5" y="115" width="10" height="10" className="fill-black stroke-white/70" />
-                <rect x="185" y="15" width="10" height="10" className="fill-[#a574f4] stroke-white" />
+                <rect x="185" y="15" width="10" height="10" className="fill-[#666BFF] stroke-white" />
               </svg>
             </div>
 
@@ -495,7 +495,7 @@ export const NewsletterDrop: React.FC = () => {
                 <div className="flex items-end justify-between text-white">
                   <span className="text-xl font-medium leading-none">Aa</span>
                   <div className="text-right">
-                    <p className="text-xs font-medium">Geist Sans</p>
+                    <p className="text-xs font-medium">Inter Tight</p>
                     <p className="font-mono text-[10px] text-white/50">medium · 64/72</p>
                   </div>
                 </div>
@@ -503,8 +503,8 @@ export const NewsletterDrop: React.FC = () => {
                   <span className="size-2.5 rounded-full border border-white/20 bg-black" />
                   <span className="size-2.5 rounded-full border border-white/20 bg-[#555260]" />
                   <span className="size-2.5 rounded-full border border-white/20 bg-[#efefed]" />
-                  <span className="size-2.5 rounded-full border border-white/20 bg-[#a574f4]" />
-                  <span className="ml-auto font-mono text-[10px] text-white/50">#A574F4</span>
+                  <span className="size-2.5 rounded-full border border-white/20 bg-primary" />
+                  <span className="ml-auto font-mono text-[10px] text-white/50">#666BFF</span>
                 </div>
               </div>
             </div>

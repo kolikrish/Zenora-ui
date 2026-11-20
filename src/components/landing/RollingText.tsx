@@ -148,7 +148,7 @@ export const Rolling: React.FC<RollingProps> = ({
                             return (
                                 <li
                                     key={`${text}-${i}`}
-                                    className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 flex items-center justify-center text-center whitespace-nowrap text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-bold tracking-tight select-none pointer-events-auto"
+                                    className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 flex items-center justify-center text-center whitespace-nowrap text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-medium tracking-tight select-none pointer-events-auto"
                                     style={{
                                         transform: `rotateX(${itemAngle}deg) translateZ(${radius}px)`,
                                         transformStyle: "preserve-3d",

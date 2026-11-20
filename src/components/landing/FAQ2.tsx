@@ -86,12 +86,12 @@ export const FAQ2: React.FC = () => {
           className="min-w-0 self-start md:sticky md:top-28"
         >
           {/* FAQ Badge */}
-          <span className="inline-flex rounded-full border border-primary/30 bg-primary/10 px-4 py-1.5 font-mono text-xs uppercase tracking-wider text-primary font-semibold shadow-sm">
+          {/* <span className="inline-flex rounded-full border border-primary/30 bg-primary/10 px-4 py-1.5 font-mono text-xs uppercase tracking-wider text-primary font-semibold shadow-sm">
             FAQ
-          </span>
+          </span> */}
 
           {/* Heading */}
-          <h2 className="mt-6 uppercase text-5xl md:text-7xl font-bold tracking-tight text-chalk leading-[0.98]">
+          <h2 className="mt-6 uppercase text-5xl md:text-7xl font-light tracking-tight text-chalk leading-[0.98]">
             Good
             <br />
             questions
@@ -106,7 +106,7 @@ export const FAQ2: React.FC = () => {
           <div className="mt-8">
             <a
               href="mailto:krishkli536@gmail.com?subject=Question%20about%20Zenora%20UI"
-              className="group relative inline-flex items-center gap-3 overflow-hidden rounded-full py-2.5 pl-6 pr-2 border border-border bg-panel text-chalk font-medium text-sm transition-all duration-300 hover:border-primary/50 cursor-pointer shadow-sm"
+              className="group relative inline-flex items-center gap-3 overflow-hidden rounded-full py-2.5 pl-6 pr-2 border border-border bg-panel font-light text-sm transition-all duration-300 hover:border-primary/50 cursor-pointer shadow-sm"
             >
               {/* Expanding Orange Ripple on hover */}
               <span
@@ -175,14 +175,14 @@ export const FAQ2: React.FC = () => {
                 className={`faq-item relative overflow-hidden transition-all duration-300 ease-in-out cursor-pointer ${
                   isOpen
                     ? 'rounded-3xl bg-panel text-chalk shadow-md ring-1 ring-primary/40'
-                    : 'rounded-2xl border border-transparent hover:border-border-soft text-chalk'
+                    : 'rounded-2xl border border-transparent text-chalk'
                 }`}
                 onClick={() => toggleItem(index)}
               >
                 {/* Giant Faint Number Watermark in Background when Open */}
                 <span
                   aria-hidden="true"
-                  className={`pointer-events-none absolute right-4 top-2 text-7xl md:text-8xl font-bold font-mono text-primary/10 transition-all duration-300 ease-in-out select-none ${
+                  className={`pointer-events-none absolute right-4 top-2 text-7xl md:text-8xl font-light font-mono text-primary/10 transition-all duration-300 ease-in-out select-none ${
                     isOpen ? 'rotate-[-8deg] scale-100 opacity-100' : 'rotate-[-14deg] scale-90 opacity-0'
                   }`}
                 >
@@ -196,7 +196,7 @@ export const FAQ2: React.FC = () => {
                 >
                   {/* Circular Number Badge */}
                   <span
-                    className={`flex size-10 md:size-11 items-center justify-center rounded-full font-mono text-sm md:text-base font-semibold transition-colors duration-300 ease-in-out shrink-0 ${
+                    className={`flex size-10 md:size-11 items-center justify-center rounded-full font-mono text-sm md:text-base font-light transition-colors duration-300 ease-in-out shrink-0 ${
                       isOpen ? 'bg-primary text-white' : 'bg-slate text-pearl'
                     }`}
                   >
@@ -207,8 +207,8 @@ export const FAQ2: React.FC = () => {
                   <div className="min-w-0 pt-2 md:pt-2.5">
                     {/* Question Title */}
                     <span
-                      className={`block pr-16 md:pr-24 font-bold transition-colors duration-300 ${
-                        isOpen ? 'text-chalk text-lg md:text-xl' : 'text-pearl text-base md:text-lg font-semibold'
+                      className={`block pr-16 md:pr-24 font-light transition-colors duration-300 ${
+                        isOpen ? 'text-chalk text-lg md:text-xl' : 'text-pearl text-base md:text-lg font-light'
                       }`}
                     >
                       {item.question}
@@ -223,7 +223,7 @@ export const FAQ2: React.FC = () => {
                       <div className="min-h-0 overflow-hidden">
                         {/* Rounded Speech Bubble for Answer */}
                         <p
-                          className={`mt-4 max-w-[48ch] rounded-2xl border border-border-soft bg-charcoal px-5 py-4 text-sm md:text-base text-pearl font-normal leading-relaxed transition-all duration-300 ease-in-out shadow-sm ${
+                          className={`mt-4 max-w-[48ch] rounded-2xl border border-border-soft bg-charcoal px-5 py-4 text-sm md:text-base text-pearl font-light leading-relaxed transition-all duration-300 ease-in-out shadow-sm ${
                             isOpen ? 'translate-y-0 opacity-100' : 'translate-y-3 opacity-0'
                           }`}
                         >

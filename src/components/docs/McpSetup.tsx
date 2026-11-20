@@ -73,7 +73,7 @@ export default function McpSetup({ componentCount }: { componentCount: number })
   return (
     <>
       <div className="max-w-3xl mx-auto w-full px-6 py-10">
-        <h1 className="text-3xl font-display font-medium tracking-tight text-chalk mb-2">
+        <h1 className="text-3xl font-display font-semibold tracking-tight text-chalk mb-2">
           Zenora UI MCP Server
         </h1>
         <p className="text-sm text-pearl leading-relaxed mb-8 max-w-2xl">

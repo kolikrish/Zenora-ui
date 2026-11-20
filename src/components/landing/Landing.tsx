@@ -8,19 +8,23 @@ import { SmoothScroll } from "@/components/smooth-scroll";
 import { Footer2 } from "./layout/Footer2";
 import { NewsletterDrop } from "./NewsletterDrop";
 import { FAQ2 } from "./FAQ2";
+import { HeroSection } from "./hero/HeroSection";
+import { Navbar } from "./hero/Navbar";
+import New3D from "./new3d";
 
 const Features = dynamic(() => import("./features").then((m) => m.Features));
 const CircleGooey = dynamic(() => import("./CircleGooey"));
 const Horizon = dynamic(() => import("./Horizon"));
 const Rolling = dynamic(() => import("./RollingText"));
 const Pricing = dynamic(() => import("./pricing").then((m) => m.Pricing));
-// const FAQ = dynamic(() => import("./faq").then((m) => m.FAQ));
-// const Footer = dynamic(() => import("./layout/Footer").then((m) => m.Footer));
+const FAQ = dynamic(() => import("./faq").then((m) => m.FAQ));
+const Footer = dynamic(() => import("./layout/Footer").then((m) => m.Footer));
 
 export default function Landing() {
   return (
     <SmoothScroll>
       <main className="relative w-full flex flex-col">
+
         <DonuteHero />
         <LogoMarquee />
         <About />
@@ -30,13 +34,19 @@ export default function Landing() {
         <Rolling />
         <Pricing />
 
-        <FAQ2 />
+        {/* <Navbar /> */}
 
-        {/* <FAQ /> */}
-        {/* <Footer /> */}
-        <NewsletterDrop />
+        {/* <HeroSection /> */}
+        {/* <New3D /> */}
 
-        <Footer2 />
+
+        {/* <FAQ2 /> */}
+
+        <FAQ />
+        <Footer />
+        {/* <NewsletterDrop /> */}
+
+        {/* <Footer2 /> */}
       </main>
     </SmoothScroll>
   );

@@ -28,7 +28,7 @@ export const metadata: Metadata = {
 
 export default function Home() {
   return (
-    <div className="relative h-screen">
+    <div className="home-page-font relative h-screen">
       <Header overlay />
       <Landing />
     </div>

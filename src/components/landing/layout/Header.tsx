@@ -46,7 +46,7 @@ export default function Header({ overlay = false, section }: { overlay?: boolean
                 {/* Logo Section */}
                 <Link href="/" className="relative z-10 flex items-center gap-2">
                     <Logo size={30} />
-                    <span className="font-display font-medium text-[19px] tracking-tight text-chalk hidden sm:block">Zenora UI</span>
+                    <span className="font-display font-bold text-[19px] tracking-tight hidden sm:block">Zenora UI</span>
                 </Link>
 
                 {/* Desktop Nav Links */}

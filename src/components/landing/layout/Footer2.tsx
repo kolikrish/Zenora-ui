@@ -25,7 +25,14 @@ export const Footer2: React.FC = () => {
       </svg>
 
       {/* Subtle Dark Dot Grid Background */}
-      <div className="pointer-events-none absolute inset-0 dot-grid-dark opacity-60" aria-hidden="true" />
+      <div
+        className="pointer-events-none absolute inset-0 opacity-60"
+        aria-hidden="true"
+        style={{
+          backgroundImage: 'radial-gradient(circle, rgba(0, 0, 0, 0.12) 0.5px, transparent 0.95px)',
+          backgroundSize: '6.4px 6.4px',
+        }}
+      />
 
       <FooterPaperPlanes />
 
@@ -63,7 +70,7 @@ export const Footer2: React.FC = () => {
         <div className="grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-8 items-start">
           {/* Left Column: Heading, Subtitle & Action Buttons */}
           <div className="md:col-span-5 pr-0 md:pr-6">
-            <h2 className="text-3xl md:text-5xl font-bold tracking-tight text-white leading-[1.1]">
+            <h2 className="text-3xl md:text-5xl font-light tracking-tight text-white leading-[1.1]">
               Build the interaction<br />
               <span className="text-[#09090b]">your interface needs.</span>
             </h2>
