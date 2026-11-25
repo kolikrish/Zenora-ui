@@ -28,7 +28,7 @@ export const Navbar: React.FC = () => {
 
             {/* Right Menu Pill Container */}
             <div className="-mt-3 flex items-center gap-1 rounded-t-none rounded-b-3xl p-2 pt-5 transition-colors duration-500 bg-white shadow-lg">
-              <span className="flex items-center gap-2 rounded-full px-4 py-2 text-sm font-medium opacity-0">Templates</span>
+              <span className="flex items-center gap-2 rounded-full px-4 py-2 text-sm font-medium opacity-0"></span>
               <span className="flex items-center gap-2 rounded-full px-4 py-2 text-sm font-medium opacity-0">Creator Program</span>
               <span className="flex items-center gap-2 rounded-full px-4 py-2 text-sm font-medium opacity-0">Wishlist</span>
               <span className="flex items-center gap-2 rounded-full px-4 py-2 text-sm font-medium opacity-0">Orders</span>

@@ -5,12 +5,12 @@ import DonuteHero from "./DonuteHero";
 import { LogoMarquee } from "./logo-marquee";
 import { About } from "./about";
 import { SmoothScroll } from "@/components/smooth-scroll";
-import { Footer2 } from "./layout/Footer2";
 import { NewsletterDrop } from "./NewsletterDrop";
-import { FAQ2 } from "./FAQ2";
-import { HeroSection } from "./hero/HeroSection";
-import { Navbar } from "./hero/Navbar";
-import New3D from "./new3d";
+
+// import { Footer2 } from "./layout/Footer2";
+// import { FAQ2 } from "./FAQ2";
+// import { HeroSection } from "./hero-old/HeroSection";
+// import { Navbar } from "./hero-old/Navbar";
 
 const Features = dynamic(() => import("./features").then((m) => m.Features));
 const CircleGooey = dynamic(() => import("./CircleGooey"));
@@ -33,20 +33,12 @@ export default function Landing() {
         <Horizon />
         <Rolling />
         <Pricing />
-
-        {/* <Navbar /> */}
-
-        {/* <HeroSection /> */}
-        {/* <New3D /> */}
-
-
-        {/* <FAQ2 /> */}
-
         <FAQ />
-        <Footer />
-        {/* <NewsletterDrop /> */}
 
+        <NewsletterDrop />
         {/* <Footer2 /> */}
+        <Footer />
+
       </main>
     </SmoothScroll>
   );

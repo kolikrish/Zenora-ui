@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
-import Header from "@/components/landing/layout/Header";
 import Landing from "@/components/landing/Landing";
+import { Navbar } from "@/components/landing/hero-old/Navbar";
+import Header from "@/components/landing/layout/Header";
 
 export const metadata: Metadata = {
   title: {

@@ -267,7 +267,7 @@ export const NewsletterDrop: React.FC = () => {
               className="will-change-transform absolute left-[5%] top-[13%] z-20 w-[40vw]"
             >
               <h2 className="capitalize text-white font-medium text-[3.8vw] leading-[1.08] tracking-tight">
-                Fresh <span className="text-[#ff5230]">drops</span> in your inbox
+                Fresh <span className="text-[#666BFF]">drops</span> in your inbox
               </h2>
             </div>
 
@@ -306,7 +306,7 @@ export const NewsletterDrop: React.FC = () => {
                       aria-label="Subscribe"
                       className="group/btn relative flex size-[2.8vw] shrink-0 items-center justify-center overflow-hidden rounded-full bg-white text-black transition-transform duration-300 hover:text-white active:scale-90 cursor-pointer"
                     >
-                      <span className="absolute inset-0 size-full scale-0 rounded-full bg-[#ff5230] transition-transform duration-500 ease-[cubic-bezier(0.65,0,0.35,1)] group-hover/btn:scale-100" />
+                      <span className="absolute inset-0 size-full scale-0 rounded-full bg-[#666BFF] transition-transform duration-500 ease-[cubic-bezier(0.65,0,0.35,1)] group-hover/btn:scale-100" />
                       <svg viewBox="0 0 24 24" className="relative size-[1.1vw]" aria-hidden="true">
                         <path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
                       </svg>
