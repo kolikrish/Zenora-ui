@@ -75,7 +75,9 @@ export default function Horizon() {
           trigger: trigger,
         //   markers: true,
           pin: true,
-          scrub: 1,
+          // Lenis already eases wheel input; keep the pinned cards in lockstep
+          // with that scroll instead of adding a second scrub delay.
+          scrub: true,
           start: 'top 10%',
           end: () => `+=${Math.abs(getScrollAmount()) + 550}`,
           invalidateOnRefresh: true,

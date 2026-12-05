@@ -32,7 +32,7 @@ export const NewsletterDrop: React.FC = () => {
           trigger: sectionRef.current,
           start: 'top 85%',
           end: 'bottom top',
-          scrub: 1.2,
+          scrub: true,
         },
       });
 
@@ -106,7 +106,7 @@ export const NewsletterDrop: React.FC = () => {
         }}
       />
 
-      <div className="relative pt-64 max-md:pt-44 max-sm:pt-32">
+      <div className="relative pt-20 max-md:pt-44 max-sm:pt-32">
         {/* ========================================================= */}
         {/* DESKTOP LAYOUT (max-md:hidden) */}
         {/* ========================================================= */}
@@ -234,7 +234,7 @@ export const NewsletterDrop: React.FC = () => {
                 }}
               >
                 <img
-                  src="/newsletter/gradient-figure.jpeg"
+                  src="/newsletter/one.jpg"
                   alt="Gradient figure"
                   className="w-full h-full object-cover select-none pointer-events-none"
                 />
@@ -254,7 +254,7 @@ export const NewsletterDrop: React.FC = () => {
                 }}
               >
                 <img
-                  src="/newsletter/star-mark.png"
+                  src="/newsletter/two.jpg"
                   alt="Star mark"
                   className="w-full h-full object-cover select-none pointer-events-none"
                 />
@@ -433,7 +433,7 @@ export const NewsletterDrop: React.FC = () => {
                 WebkitMask: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1 1' preserveAspectRatio='none'%3E%3Cpath d='M0,0.05 L0,0.05 C0,0.0224 0.0224,0 0.05,0 L0.68,0 C0.7242,0 0.76,0.0358 0.76,0.08 L0.76,0.12 C0.76,0.1642 0.7958,0.2 0.84,0.2 L0.95,0.2 C0.9776,0.2 1,0.2224 1,0.25 L1,0.95 C1,0.9776 0.9776,1 0.95,1 L0.22,1 C0.1758,1 0.14,0.9642 0.14,0.92 L0.14,0.88 C0.14,0.8413 0.1087,0.81 0.07,0.81 L0.05,0.81 C0.0224,0.81 0,0.7876 0,0.76 Z'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat`,
               }}
             >
-              <img src="/newsletter/star-mark.png" alt="Star mark" className="w-full h-full object-cover" />
+              <img src="/newsletter/two.jpg" alt="Star mark" className="w-full h-full object-cover" />
             </div>
 
             {/* Mobile Newsletter Form */}
@@ -486,7 +486,7 @@ export const NewsletterDrop: React.FC = () => {
                 WebkitMask: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1 1' preserveAspectRatio='none'%3E%3Cpath d='M0,0.8 L0,0.8 C0,0.7558 0.0358,0.72 0.08,0.72 L0.08,0.72 C0.1242,0.72 0.16,0.6842 0.16,0.64 L0.16,0.46 C0.16,0.4158 0.1242,0.38 0.08,0.38 L0.08,0.38 C0.0358,0.38 0,0.3442 0,0.3 L0,0.05 C0,0.0224 0.0224,0 0.05,0 L0.95,0 C0.9776,0 1,0.0224 1,0.05 L1,0.95 C1,0.9776 0.9776,1 0.95,1 L0.05,1 C0.0224,1 0,0.9776 0,0.95 Z'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat`,
               }}
             >
-              <img src="/newsletter/gradient-figure.jpeg" alt="Gradient figure" className="w-full h-full object-cover" />
+              <img src="/newsletter/one.jpg" alt="Gradient figure" className="w-full h-full object-cover" />
             </div>
 
             {/* Mobile Type Specimen */}

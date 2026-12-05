@@ -369,6 +369,12 @@ export const DonutParticles: React.FC<DonutParticlesProps> = ({ config, onPerfSt
     const visibilityObserver = new IntersectionObserver(
       (entries) => {
         isVisible = entries[0]?.isIntersecting ?? true;
+        if (isVisible) {
+          scheduleFrame();
+        } else if (animationFrameId.current !== null) {
+          cancelAnimationFrame(animationFrameId.current);
+          animationFrameId.current = null;
+        }
       },
       { threshold: 0.05 }
     );
@@ -431,11 +437,30 @@ export const DonutParticles: React.FC<DonutParticlesProps> = ({ config, onPerfSt
 
     // 6. Physics Frame Animation Loop (Exact Original Hyperiux Loop Math)
     let lastTime = performance.now();
+    let animate: FrameRequestCallback;
 
-    const animate = () => {
+    const scheduleFrame = () => {
+      if (animationFrameId.current !== null || !isVisible || document.hidden) return;
       animationFrameId.current = requestAnimationFrame(animate);
+    };
 
+    const handleVisibilityChange = () => {
+      if (document.hidden) {
+        if (animationFrameId.current !== null) {
+          cancelAnimationFrame(animationFrameId.current);
+          animationFrameId.current = null;
+        }
+      } else {
+        lastTime = performance.now();
+        scheduleFrame();
+      }
+    };
+    document.addEventListener('visibilitychange', handleVisibilityChange);
+
+    animate = () => {
+      animationFrameId.current = null;
       if (!isVisible || document.hidden) return;
+      scheduleFrame();
 
       const now = performance.now();
       const delta = Math.min((now - lastTime) / 1000, 0.1);
@@ -603,12 +628,13 @@ export const DonutParticles: React.FC<DonutParticlesProps> = ({ config, onPerfSt
       rendererRef.current?.render(scene, camera);
     };
 
-    animate();
+    scheduleFrame();
 
     // Cleanup
     return () => {
       if (animationFrameId.current) cancelAnimationFrame(animationFrameId.current);
       visibilityObserver.disconnect();
+      document.removeEventListener('visibilitychange', handleVisibilityChange);
       window.removeEventListener('scroll', updateContainerRect);
       window.removeEventListener('mousemove', handleMouseMove);
       window.removeEventListener('mouseleave', handleMouseLeave);

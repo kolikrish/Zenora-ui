@@ -17,7 +17,7 @@ const CHAPTER_DATA: ChapterItem[] = [
     num: '01',
     eyebrow: 'The idea',
     title: 'It starts with a what if.',
-    text: 'A business youâ€™ve been thinking about. A portfolio youâ€™re ready to share. A project that deserves its own home. You can picture it. Now it needs a website.',
+    text: 'A business you’ve been thinking about. A portfolio you’re ready to share. A project that deserves its own home. You can picture it. Now it needs a website.',
   },
   {
     num: '02',
@@ -29,12 +29,12 @@ const CHAPTER_DATA: ChapterItem[] = [
     num: '03',
     eyebrow: 'Preview',
     title: 'Take it for a scroll.',
-    text: 'Step inside the live demo. Move through the pages, try the interactions and imagine your own content in place. Check whatâ€™s included before you make it yours.',
+    text: 'Step inside the live demo. Move through the pages, try the interactions and imagine your own content in place. Check what’s included before you make it yours.',
   },
   {
     num: '04',
-    eyebrow: 'Itâ€™s yours',
-    title: 'Found the one? Itâ€™s yours.',
+    eyebrow: 'It’s yours',
+    title: 'Found the one? It’s yours.',
     text: 'Buy your template once and find the files waiting in Orders. Your Next.js project, Webflow version and setup guide are together, ready for the next part of the story.',
   },
   {
@@ -319,7 +319,7 @@ export const HeroSection: React.FC = () => {
     >
       <div
         ref={stickyRef}
-        className="sticky top-0 h-screen overflow-hidden bg-[#09090b]"
+        className="sticky top-0 h-screen overflow-hidden bg-[#000000]"
       >
         {/* Morphing Purple Capsule between "idea" and Chapter Bullet */}
         <div
@@ -341,7 +341,7 @@ export const HeroSection: React.FC = () => {
         >
           {/* Eyebrow */}
           <p className="hero-eyebrow font-mono text-xs uppercase tracking-widest text-white/50">
-            NiceCrate Â· Website templates for what comes next
+            NiceCrate · Website templates for what comes next
           </p>
 
           {/* Main Headline */}
@@ -556,12 +556,12 @@ export const HeroSection: React.FC = () => {
           <p className="font-mono text-xs uppercase tracking-widest text-white/45">
             {activeIndex < CHAPTER_DATA.length - 1 ? (
               <>
-                Up next <span className="text-white/25">â†’</span>{' '}
+                Up next <span className="text-white/25">→</span>{' '}
                 <span className="text-white font-semibold">{CHAPTER_DATA[activeIndex + 1].eyebrow}</span>
               </>
             ) : (
               <>
-                The end <span className="text-white/25">â†’</span>{' '}
+                The end <span className="text-white/25">→</span>{' '}
                 <span className="text-white font-semibold">Ready to begin</span>
               </>
             )}

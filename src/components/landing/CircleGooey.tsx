@@ -54,7 +54,7 @@ export const CircleGooey: React.FC<CircleGooeyProps> = ({
           trigger: containerRef.current,
           start: 'top top',
           end: '+=3000',
-          scrub: 1,
+          scrub: true,
           pin: true,
           anticipatePin: 1,
         },

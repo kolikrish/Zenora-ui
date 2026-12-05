@@ -76,7 +76,7 @@ export const Rolling: React.FC<RollingProps> = ({
                 scrollTrigger: {
                     trigger: trigger,
                     pin: true,
-                    scrub: 0.6,
+                    scrub: true,
                     start: "top top",
                     end: () => `+=${scrollDistance}`,
                     anticipatePin: 1,
