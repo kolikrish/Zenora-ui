@@ -1,5 +1,8 @@
+'use client';
+
 import React, { useState } from 'react';
 import { FooterPaperPlanes } from './FooterPaperPlanes';
+import ArrowFillButton from '@/components/effects/arrow-fill-button';
 
 export const Footer2: React.FC = () => {
   const [copied, setCopied] = useState(false);
@@ -23,16 +26,6 @@ export const Footer2: React.FC = () => {
           <feColorMatrix values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 30 -14" />
         </filter>
       </svg>
-
-      {/* Subtle Dark Dot Grid Background */}
-      <div
-        className="pointer-events-none absolute inset-0 opacity-60"
-        aria-hidden="true"
-        style={{
-          backgroundImage: 'radial-gradient(circle, rgba(0, 0, 0, 0.12) 0.5px, transparent 0.95px)',
-          backgroundSize: '6.4px 6.4px',
-        }}
-      />
 
       <FooterPaperPlanes />
 
@@ -81,42 +74,18 @@ export const Footer2: React.FC = () => {
 
             {/* Action Buttons */}
             <div className="mt-8 flex flex-wrap items-center gap-3">
-              {/* Browse components button */}
-              <a
+              <ArrowFillButton
                 href="/components"
-                className="group relative inline-flex items-center gap-3 overflow-hidden rounded-full py-2 pl-6 pr-2 bg-[#efefed] text-black font-medium text-sm transition-all duration-300 active:scale-95 hover:text-white"
-              >
-                <span
-                  aria-hidden="true"
-                  className="absolute aspect-square w-[250%] -translate-x-1/2 -translate-y-1/2 scale-0 rounded-full transition-transform duration-500 ease-[cubic-bezier(0.65,0,0.35,1)] group-hover:scale-100 bg-[#4b50e5]"
-                  style={{ left: '50%', top: '50%' }}
-                />
-                <span className="relative">
-                  <span className="relative block overflow-hidden h-[1.3em]">
-                    <span className="block transition-transform duration-300 ease-[cubic-bezier(0.6,0,0.2,1)] group-hover:-translate-y-full">
-                      Browse components
-                    </span>
-                    <span
-                      aria-hidden="true"
-                      className="absolute inset-0 block translate-y-full transition-transform duration-300 ease-[cubic-bezier(0.6,0,0.2,1)] group-hover:translate-y-0"
-                    >
-                      Browse components
-                    </span>
-                  </span>
-                </span>
-                <span className="relative flex size-9 items-center justify-center overflow-hidden rounded-full bg-black text-[#efefed] transition-colors duration-300 group-hover:bg-white group-hover:text-[#666BFF]">
-                  <span className="absolute inset-0 flex items-center justify-center transition-transform duration-500 ease-[cubic-bezier(0.65,0,0.35,1)] group-hover:translate-x-full">
-                    <svg viewBox="0 0 24 24" aria-hidden="true" className="size-4">
-                      <path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
-                    </svg>
-                  </span>
-                  <span aria-hidden="true" className="absolute inset-0 flex -translate-x-full items-center justify-center transition-transform duration-500 ease-[cubic-bezier(0.65,0,0.35,1)] group-hover:translate-x-0">
-                    <svg viewBox="0 0 24 24" aria-hidden="true" className="size-4">
-                      <path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
-                    </svg>
-                  </span>
-                </span>
-              </a>
+                btnText="Explore Components"
+                bgColor="#efefed"
+                textColor="#09090b"
+                fillBgColor="#ffffff"
+                fillTextColor="#666BFF"
+                hoverFillBgColor="#ffffff"
+                hoverFillTextColor="#666BFF"
+                arrowColor="#666BFF"
+                hoverArrowColor="#666BFF"
+              />
 
               {/* Pro plan button */}
               <a
@@ -363,7 +332,7 @@ export const Footer2: React.FC = () => {
             <a className="transition-colors hover:text-white" href="/terms">Terms</a>
             <a className="transition-colors hover:text-white" href="/privacy">Privacy</a>
             <a className="transition-colors hover:text-white" href="/legal">Legal center</a>
-            <a className="transition-colors hover:text-white" href="/mcp">MCP</a>
+            <a className="transition-colors hover:text-white" href="/llms.txt">LLM</a>
           </div>
         </div>
       </div>

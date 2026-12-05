@@ -30,7 +30,6 @@ export default function Landing() {
         <FAQ />
 
         <NewsletterDrop />
-        {/* <Footer /> */}
 
         <Footer2 />
 

@@ -341,7 +341,7 @@ export const HeroSection: React.FC = () => {
         >
           {/* Eyebrow */}
           <p className="hero-eyebrow font-mono text-xs uppercase tracking-widest text-white/50">
-            NiceCrate · Website templates for what comes next
+            Zenora UI · Beautiful interfaces, made simple
           </p>
 
           {/* Main Headline */}
