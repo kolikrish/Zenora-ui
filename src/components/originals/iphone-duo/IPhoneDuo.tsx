@@ -100,8 +100,13 @@ const PHONE_STYLES = `
   pointer-events: none;
 }
 
-.duo-root .phone-study {
+.duo-root.phone-study {
   width: min(100%, 840px);
+  min-height: 100%;
+  margin-inline: auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
 }
 
 .duo-root .phone-controls {

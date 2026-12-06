@@ -1,0 +1,106 @@
+/* Hero Section */
+.hero {
+  position: relative;
+  --bg: #ffffff;
+  --edge: clamp(20px, 5vw, 72px);
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --muted: #666666;
+  --line-strong: rgba(20, 20, 20, 0.2);
+  --glass-strong: rgba(255, 255, 255, 0.78);
+  --text: #171717;
+  --hero-panel-width: min(430px, 44vw);
+  min-height: 100svh;
+  padding: clamp(94px, 12vh, 128px) var(--edge) clamp(28px, 4.5vh, 70px);
+  overflow: hidden;
+  background: var(--bg);
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.heroCanvasWrap {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: auto;
+  -webkit-mask-image: linear-gradient(to top, #000 42%, rgba(0, 0, 0, 0.65) 68%, rgba(0, 0, 0, 0.15) 80%, transparent 100%);
+  mask-image: linear-gradient(to top, #000 42%, rgba(0, 0, 0, 0.65) 68%, rgba(0, 0, 0, 0.15) 80%, transparent 100%);
+}
+
+.heroCanvas {
+  width: 100% !important;
+  height: 100% !important;
+  display: block;
+}
+
+.heroInner {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(280px, var(--hero-panel-width));
+  gap: clamp(24px, 3.5vw, 56px);
+  align-items: start;
+}
+
+.heroCopy {
+  max-width: 680px;
+}
+
+.monoLabel {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.heroEyebrow {
+  display: inline-block;
+  padding: 8px 16px;
+  border: 1px solid var(--line-strong);
+  background: var(--glass-strong);
+  margin-bottom: clamp(15px, 2.8vh, 26px);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.heroTitle {
+  font-size: clamp(48px, min(7.6vw, 10.8vh), 114px);
+  font-weight: 500;
+  line-height: 0.96;
+  letter-spacing: -0.045em;
+  margin-bottom: clamp(16px, 2.5vh, 28px);
+  color: var(--text);
+}
+
+.heroTitle .line {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.22em;
+  margin-bottom: -0.22em;
+}
+
+.heroTitle .lineInner {
+  display: inline-block;
+  will-change: transform;
+}
+
+.heroSub {
+  max-width: 46ch;
+  color: var(--muted);
+  font-size: clamp(15px, 1.35vw, 19px);
+  line-height: 1.5;
+  margin-bottom: clamp(20px, 3.4vh, 36px);
+}
+
+@media (max-width: 960px) {
+  .heroInner {
+    grid-template-columns: 1fr;
+  }
+}

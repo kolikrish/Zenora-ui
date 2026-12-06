@@ -1,29 +1,26 @@
 import { IPhoneDuo } from './IPhoneDuo'
 
 const APP_STYLES = `
-* {
+.iphone-duo-page,
+.iphone-duo-page * {
   box-sizing: border-box;
 }
 
-body {
-  margin: 0;
-  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  background: #171816;
-  color: #d9dbd4;
-}
-
-button,
-a {
+.iphone-duo-page button,
+.iphone-duo-page a {
   -webkit-tap-highlight-color: transparent;
 }
 
-.page {
+.iphone-duo-page {
+  width: 100%;
   min-height: 100dvh;
-  display: grid;
-  place-items: center;
-  padding: 64px 24px 100px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
   background: #171816;
   color: #d9dbd4;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -69,7 +66,7 @@ export default function main() {
   return (
     <>
       <style>{APP_STYLES}</style>
-      <main className="page dark">
+      <main className="iphone-duo-page dark">
         <a
           className="follow-link"
           href="https://www.zenora-ui.in/"

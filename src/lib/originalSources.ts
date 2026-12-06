@@ -27,6 +27,7 @@ export const ORIGINAL_SOURCE_FILES: Record<string, string> = {
   "scroll-tunnel": "Scroll-tunnel",
   "magnetic-cards": "magneticCards",
   "iphone-duo": "iphone-duo/IPhoneDuo",
+  "dotwave": "dotwave/HeroSection",
 };
 
 export function sourceFileFor(slug: string): string | undefined {

@@ -32,6 +32,7 @@ const SvgTextHover = dynamic(() => import("./SVG-text-hover").then(m => m.SvgTex
 const ScrollTunnel = dynamic(() => import("./Scroll-tunnel"));
 const MagneticCards = dynamic(() => import("./magneticCards"));
 const IPhoneDuo = dynamic(() => import("./iphone-duo/IPhoneDuo").then(m => m.IPhoneDuo));
+const DotwaveHero = dynamic(() => import("./dotwave/HeroSection").then(m => m.HeroSection));
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export const ORIGINAL_COMPONENTS: Record<string, React.ComponentType<any>> = {
@@ -60,6 +61,7 @@ export const ORIGINAL_COMPONENTS: Record<string, React.ComponentType<any>> = {
   "scroll-tunnel": ScrollTunnel,
   "magnetic-cards": MagneticCards,
   "iphone-duo": IPhoneDuo,
+  dotwave: DotwaveHero,
 };
 
 /**
@@ -79,4 +81,5 @@ export const ORIGINAL_LOADERS: Record<string, () => Promise<unknown>> = {
   "counter-loader-hero": () => import("./CounterLoaderHero"),
   "ink-reveal-cursor": () => import("./InkRevealCursor"),
   "iphone-duo": () => import("./iphone-duo/IPhoneDuo"),
+  dotwave: () => import("./dotwave/HeroSection"),
 };

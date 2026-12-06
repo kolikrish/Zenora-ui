@@ -27,4 +27,5 @@ export const ORIGINAL_SLUGS: ReadonlySet<string> = new Set([
   "counter-loader-hero",
   "ink-reveal-cursor",
   "iphone-duo",
+  "dotwave",
 ]);

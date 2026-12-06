@@ -629,6 +629,20 @@ export const ORIGINALS: OriginalEntry[] = [
       { key: "captionText", label: "Caption", type: "text", default: "Drag to unfold. Click to open or close.", description: "Text displayed beneath the phone." },
     ],
   },
+  {
+    key: "dotwave",
+    name: "Dotwave Hero",
+    category: "Hero",
+    blurb: "A kinetic hero canvas with a field of instanced 3D dots, a flowing color wave, and pointer-reactive ripples.",
+    features: [
+      "Instanced Three.js geometry keeps the animated dot field efficient",
+      "A looping multi-color wave moves across the grid",
+      "Pointer motion creates a smooth local ripple, with reduced-motion support",
+    ],
+    controls: [
+      { key: "autoPlay", label: "Auto Play", type: "toggle", default: true, description: "Animate the color wave and pointer response." },
+    ],
+  },
 ];
 
 export function getOriginal(key: string): OriginalEntry | undefined {
