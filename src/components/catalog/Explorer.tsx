@@ -137,7 +137,7 @@ export default function Explorer({
   const [sort] = useState<SortKey>(
     initialSort && SORT_KEYS.includes(initialSort) ? initialSort : "trending"
   );
-  const [previewType, setPreviewType] = useState<"live" | "still">("live");
+  const [previewType, setPreviewType] = useState<"live" | "still">("still");
 
   const filtered = useMemo(() => {
     let list = scoped;

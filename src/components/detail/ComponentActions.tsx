@@ -4,8 +4,6 @@ import { useEffect, useRef, useState } from "react";
 import {
   ChevronDown,
   ExternalLink,
-  FileCode2,
-  FileText,
   Share2,
   Sparkles,
   Terminal,
@@ -78,20 +76,6 @@ export default function ComponentActions({
     setOpen(false);
   }
 
-  async function copySource() {
-    setDone("Fetching…");
-    try {
-      const res = await fetch(`/api/components/${entry.slug}`);
-      if (!res.ok) throw new Error(String(res.status));
-      const meta = await res.json();
-      await flash("Source copied", meta.code);
-    } catch {
-      setDone("Copy failed");
-      setTimeout(() => setDone(null), 1600);
-      setOpen(false);
-    }
-  }
-
   async function share() {
     const url = window.location.href;
     // The share sheet is the better experience where it exists; everywhere
@@ -109,8 +93,6 @@ export default function ComponentActions({
 
   const ITEMS = [
     { label: "Copy prompt", icon: Sparkles, run: () => flash("Prompt copied", buildPrompt()) },
-    { label: "Copy configured code", icon: FileText, run: () => flash("Code copied", snippet) },
-    { label: "Copy component source", icon: FileCode2, run: copySource },
     { label: "Copy install command", icon: Terminal, run: () => flash("Command copied", installCommand) },
   ];
 

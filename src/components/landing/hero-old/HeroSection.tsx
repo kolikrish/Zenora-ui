@@ -360,7 +360,7 @@ export const HeroSection: React.FC = () => {
 
           {/* Subtitle */}
           <p className="hero-sub mx-auto mt-6 max-w-xl px-5 text-balance text-white/65 text-base md:text-lg leading-relaxed font-sans">
-            You bring the idea. We give you a place to start. Explore website templates built in Next.js and Webflow, then turn one into something that feels like you.
+            You bring the idea. We give you a place to start. Explore website templates built in Next.js, Gsap and Motion, then turn one into something that feels like you.
           </p>
 
           {/* Scroll Down Button */}

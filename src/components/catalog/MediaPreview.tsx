@@ -9,6 +9,48 @@ const STAGE_WIDTH = 1280;
 
 const STILL_PREVIEWS: Record<string, string> = {};
 
+type ObserverPool = {
+  observer: IntersectionObserver;
+  handlers: Map<Element, (entry: IntersectionObserverEntry) => void>;
+};
+
+const observerPools = new WeakMap<object, Map<string, ObserverPool>>();
+
+/** Reuse observers for previews that share the same scroll container. */
+function observeElement(
+  target: Element,
+  root: Element | null,
+  rootMargin: string,
+  handler: (entry: IntersectionObserverEntry) => void,
+) {
+  const rootKey = root ?? document;
+  let byMargin = observerPools.get(rootKey);
+  if (!byMargin) {
+    byMargin = new Map();
+    observerPools.set(rootKey, byMargin);
+  }
+
+  let pool = byMargin.get(rootMargin);
+  if (!pool) {
+    const handlers = new Map<Element, (entry: IntersectionObserverEntry) => void>();
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) handlers.get(entry.target)?.(entry);
+      },
+      { root, rootMargin },
+    );
+    pool = { observer, handlers };
+    byMargin.set(rootMargin, pool);
+  }
+
+  pool.handlers.set(target, handler);
+  pool.observer.observe(target);
+  return () => {
+    pool?.observer.unobserve(target);
+    pool?.handlers.delete(target);
+  };
+}
+
 function findScrollContainer(el: HTMLElement): Element | null {
   const shell = el.closest("[data-shell-scroll]");
   if (shell) return shell;
@@ -41,36 +83,23 @@ export default function MediaPreview({
 
     const root = findScrollContainer(el);
 
-    // Preload chunk shortly before arrival (600px ahead)
-    const preloadIo = new IntersectionObserver(
-      (entries) => {
-        if (entries[0]?.isIntersecting) {
-          if (!STILL_PREVIEWS[entry.slug]) {
-            ORIGINAL_LOADERS[entry.slug]?.().catch(() => {});
-          }
-          preloadIo.disconnect();
-        }
-      },
-      { root, rootMargin: "600px 0px 600px 0px" }
-    );
+    // Start loading only shortly before a card enters the viewport.
+    let stopPreload: () => void = () => {};
+    stopPreload = observeElement(el, root, "180px 0px 180px 0px", (item) => {
+      if (!item.isIntersecting) return;
+      if (!STILL_PREVIEWS[entry.slug]) ORIGINAL_LOADERS[entry.slug]?.().catch(() => {});
+      stopPreload();
+    });
 
-    // Strict viewport intersection observer: mounts when entering, unmounts when leaving
-    // Keeps active WebGL/Three.js contexts strictly limited to cards on screen.
-    const viewIo = new IntersectionObserver(
-      (entries) => {
-        const item = entries[0];
-        if (!item) return;
-        setVisible(item.isIntersecting);
-      },
-      { root, rootMargin: "80px 0px 80px 0px" }
-    );
-
-    preloadIo.observe(el);
-    viewIo.observe(el);
+    // Mount previews only while they are on screen, keeping heavy canvases and
+    // animation loops out of the page while the user scrolls elsewhere.
+    const stopView = observeElement(el, root, "0px", (item) => {
+      setVisible(item.isIntersecting);
+    });
 
     return () => {
-      preloadIo.disconnect();
-      viewIo.disconnect();
+      stopPreload();
+      stopView();
     };
   }, [entry.slug]);
 
