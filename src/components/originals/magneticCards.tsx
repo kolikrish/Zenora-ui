@@ -180,7 +180,7 @@ export function MagneticCards({
       {/* Centered Anchor for Cards */}
       <div
         ref={containerRef}
-        className="magnetic-cards-container relative flex items-center justify-center"
+        className="magnetic-cards-container absolute left-1/2 top-1/2"
         style={{
           width: 0,
           height: 0,
@@ -194,6 +194,8 @@ export function MagneticCards({
             }}
             className="magnetic-card-item absolute rounded-2xl overflow-hidden will-change-transform select-none"
             style={{
+              left: 0,
+              top: 0,
               width: cardSize,
               height: cardSize,
               boxShadow: "0 25px 50px -12px rgba(0, 0, 0, 0.75)",
