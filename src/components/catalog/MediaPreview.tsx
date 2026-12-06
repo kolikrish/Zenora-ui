@@ -110,7 +110,7 @@ export default function MediaPreview({
   return (
     <div
       ref={wrapRef}
-      className={`relative bg-black overflow-hidden ${className ?? ""}`}
+      className={`relative bg-[#171717] overflow-hidden ${className ?? ""}`}
     >
       {scale && (
         <div

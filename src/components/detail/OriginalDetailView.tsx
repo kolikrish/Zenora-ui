@@ -229,8 +229,8 @@ export default function OriginalDetailView({
         {/* ── Preview fills the viewport below a solid toolbar row. The
             controls used to float over the component, which covered whatever
             each component drew along its top edge. ── */}
-        <div className="relative w-full h-[calc(100dvh-5rem)] md:h-screen bg-void overflow-hidden flex flex-col">
-          <div className="relative z-10 shrink-0 flex items-center justify-between gap-2 px-3 sm:px-4 py-2.5 sm:py-3 border-b border-white/10 bg-void">
+        <div className="relative w-full h-[calc(100dvh-5rem)] md:h-screen bg-[#171717] overflow-hidden flex flex-col">
+          <div className="relative z-10 shrink-0 flex items-center justify-between gap-2 px-3 sm:px-4 py-2.5 sm:py-3 border-b border-white/10 bg-[#171717]">
             {/* Left: back to the grid + component name */}
             <div className="flex items-center gap-2 min-w-0 flex-1">
               <button

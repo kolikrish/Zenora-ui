@@ -133,7 +133,7 @@ export default function LumaLoginCard({
 
   return (
     <div
-      className="relative flex min-h-full w-full items-center justify-center overflow-hidden bg-black p-6"
+      className="relative flex min-h-full w-full items-center justify-center overflow-hidden bg-[#171717] p-6"
       style={{ fontFamily }}
     >
       {/* ── Background: the same clip as the left panel, dimmed back ── */}

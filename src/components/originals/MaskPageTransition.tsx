@@ -242,7 +242,7 @@ export default function MaskPageTransition({
   onCtaClick,
   duration = 1.8,
   brightness = 80,
-  background = "#000000",
+  background = "#171717",
   textColor = "#ffffff",
   showProgress = true,
   fontFamily = "var(--font-host-grotesk), var(--font-inter), sans-serif",

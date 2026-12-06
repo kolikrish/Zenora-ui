@@ -296,7 +296,7 @@ export const ORIGINALS: OriginalEntry[] = [
       { key: "headline", label: "Headline", type: "text", default: "The system is visible", description: "Main headline text revealed after entering." },
       { key: "buttonLabel", label: "Button Label", type: "text", default: "Click to Enter", description: "Text inside the ring button." },
       { key: "grantedLabel", label: "Granted Label", type: "text", default: "Access Granted", description: "Text shown when access is granted." },
-      { key: "background", label: "Background", type: "color", default: "#000000", description: "Primary background color." },
+      { key: "background", label: "Background", type: "color", default: "#171717", description: "Primary background color." },
       { key: "foreground", label: "Foreground", type: "color", default: "#ffffff", description: "Primary foreground/text color." },
       { key: "trackColor", label: "Track Color", type: "color", default: "#2b2b2b", description: "Color of the loader track." },
       { key: "textScale", label: "Text Scale", type: "slider", default: 100, min: 50, max: 200, step: 5, description: "Scale factor for typography (%)." },
@@ -531,7 +531,7 @@ export const ORIGINALS: OriginalEntry[] = [
 
       { key: "duration", label: "Transition Time", type: "slider", default: 1.8, min: 0.6, max: 5, step: 0.1, unit: "s", description: "How long the mask takes to open fully." },
       { key: "brightness", label: "Image Brightness", type: "slider", default: 80, min: 30, max: 100, step: 5, unit: "%", description: "Dims the pictures so the text stays readable." },
-      { key: "background", label: "Background", type: "color", default: "#000000", description: "Colour behind the first reveal." },
+      { key: "background", label: "Background", type: "color", default: "#171717", description: "Colour behind the first reveal." },
       { key: "textColor", label: "Text Color", type: "color", default: "#ffffff", description: "Colour of the text, links and progress." },
       { key: "showProgress", label: "Progress Bar", type: "toggle", default: true, description: "Show the segmented bar along the bottom." },
       { key: "fontFamily", label: "Font", type: "font", default: "var(--font-host-grotesk), sans-serif", description: "Typeface for the headlines." },

@@ -27,7 +27,7 @@ export function AccessGateReveal({
   headline = "The system is visible",
   buttonLabel = "Click to Enter",
   grantedLabel = "Access Granted",
-  background = "#000000",
+  background = "#171717",
   foreground = "#ffffff",
   trackColor = "#2b2b2b",
   fontFamily = "system-ui, sans-serif",
