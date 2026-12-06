@@ -28,4 +28,6 @@ export const ORIGINAL_SLUGS: ReadonlySet<string> = new Set([
   "ink-reveal-cursor",
   "iphone-duo",
   "dotwave",
+  "kinetic-ribbon",
+  "donut-particles",
 ]);

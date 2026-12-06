@@ -643,6 +643,35 @@ export const ORIGINALS: OriginalEntry[] = [
       { key: "autoPlay", label: "Auto Play", type: "toggle", default: true, description: "Animate the color wave and pointer response." },
     ],
   },
+  {
+    key: "kinetic-ribbon",
+    name: "Kinetic Ribbon Hero",
+    category: "Hero",
+    blurb: "A dark interactive hero with metallic ribbons that respond to pointer movement and shatter after a sustained press.",
+    features: [
+      "Three.js ribbon simulation with pointer-reactive movement",
+      "Long-press interaction triggers a particle shatter effect",
+      "Editable eyebrow, headline, accent, and supporting copy",
+    ],
+    controls: [
+      { key: "eyebrow", label: "Eyebrow", type: "text", default: "Inspired from Hyperiux", description: "Small label above the headline." },
+      { key: "title", label: "Title", type: "text", default: "Shape the", description: "First line of the headline." },
+      { key: "accent", label: "Accent", type: "text", default: "unseen.", description: "Highlighted second line of the headline." },
+      { key: "description", label: "Description", type: "text", default: "Move through the field to stir the ribbons. Press and hold for a moment to unlock the shatter.", description: "Supporting text below the headline." },
+    ],
+  },
+  {
+    key: "donut-particles",
+    name: "Donut Particles",
+    category: "Hero",
+    blurb: "An interactive three-dimensional donut formed from a glowing particle field, with pointer-driven particle physics and a purple shimmer.",
+    features: [
+      "Eighteen thousand particles form a responsive 3D torus",
+      "Pointer movement disturbs nearby particles with configurable physics modes",
+      "Pauses its animation in still catalog previews to reduce GPU work",
+    ],
+    controls: [],
+  },
 ];
 
 export function getOriginal(key: string): OriginalEntry | undefined {

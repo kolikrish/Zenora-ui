@@ -33,6 +33,8 @@ const ScrollTunnel = dynamic(() => import("./Scroll-tunnel"));
 const MagneticCards = dynamic(() => import("./magneticCards"));
 const IPhoneDuo = dynamic(() => import("./iphone-duo/IPhoneDuo").then(m => m.IPhoneDuo));
 const DotwaveHero = dynamic(() => import("./dotwave/HeroSection").then(m => m.HeroSection));
+const KineticRibbonHero = dynamic(() => import("./kineticRibbon/KineticRibbonHero").then(m => m.KineticRibbonHero));
+const DonutParticlesHero = dynamic(() => import("./donut-particles/DonutParticlesHero").then(m => m.DonutParticlesHero));
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export const ORIGINAL_COMPONENTS: Record<string, React.ComponentType<any>> = {
@@ -62,6 +64,8 @@ export const ORIGINAL_COMPONENTS: Record<string, React.ComponentType<any>> = {
   "magnetic-cards": MagneticCards,
   "iphone-duo": IPhoneDuo,
   dotwave: DotwaveHero,
+  "kinetic-ribbon": KineticRibbonHero,
+  "donut-particles": DonutParticlesHero,
 };
 
 /**
@@ -82,4 +86,6 @@ export const ORIGINAL_LOADERS: Record<string, () => Promise<unknown>> = {
   "ink-reveal-cursor": () => import("./InkRevealCursor"),
   "iphone-duo": () => import("./iphone-duo/IPhoneDuo"),
   dotwave: () => import("./dotwave/HeroSection"),
+  "kinetic-ribbon": () => import("./kineticRibbon/KineticRibbonHero"),
+  "donut-particles": () => import("./donut-particles/DonutParticlesHero"),
 };

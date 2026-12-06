@@ -28,6 +28,8 @@ export const ORIGINAL_SOURCE_FILES: Record<string, string> = {
   "magnetic-cards": "magneticCards",
   "iphone-duo": "iphone-duo/IPhoneDuo",
   "dotwave": "dotwave/HeroSection",
+  "kinetic-ribbon": "kineticRibbon/KineticRibbonHero",
+  "donut-particles": "donut-particles/DonutParticlesHero",
 };
 
 export function sourceFileFor(slug: string): string | undefined {
