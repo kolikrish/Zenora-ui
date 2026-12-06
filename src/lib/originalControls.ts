@@ -259,7 +259,7 @@ export const ORIGINALS: OriginalEntry[] = [
   {
     key: "ascii-image-reveal",
     name: "ASCII Image Reveal",
-    category: "Gallery",
+    category: "Transitions",
     blurb: "A cyberpunk-inspired image reveal effect that samples image brightness into an ASCII grid, scrambling characters dynamically before settling on the final image.",
     features: [
       "Canvas-powered image sampling that maps pixel brightness to a custom character set",
@@ -284,7 +284,7 @@ export const ORIGINALS: OriginalEntry[] = [
   },
   {
     key: "access-gateway",
-    name: "Access Gateway",
+    name: "Gatway",
     category: "Hero",
     blurb: "A dramatic cinematic reveal with a futuristic loading ring, custom text staggering, and fluid GSAP clip-path transitions.",
     features: [
@@ -543,7 +543,7 @@ export const ORIGINALS: OriginalEntry[] = [
   {
     key: "counter-loader-hero",
     name: "Counter Loader Hero",
-    category: "Animations",
+    category: "Galleries",
     blurb: "A site intro that becomes the hero: while a counter climbs to 100, cards pop in around a turning ring that circles a centre monogram. At 100 the ring draws in to a single stack, then every card bursts out into a slowly rotating 3D cloud of pictures you can lean and drag.",
     features: [
       "A zero-padded counter climbs to 100 on an ease-in-out curve while the name and role decode letter by letter",

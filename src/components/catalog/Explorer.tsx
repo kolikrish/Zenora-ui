@@ -18,18 +18,8 @@ import type { ComponentEntry, SortKey } from "@/lib/types";
 
 const SORT_KEYS: SortKey[] = ["trending", "recent", "copied", "recommended"];
 
-// Directory navigation tabs
-const DIRECTORY_TABS = [
-  "All",
-  "Recent",
-  "Motion",
-  "Buttons",
-  "Navigation",
-  "Feedback",
-  "Overlays",
-  "Forms",
-  "Auth",
-] as const;
+// Category labels shown in the directory are derived from real catalog entries.
+const DIRECTORY_BASE_TABS = ["All", "Recent"] as const;
 
 type SectionDef = {
   id: string;
@@ -40,75 +30,40 @@ type SectionDef = {
 
 const SECTION_DEFS: SectionDef[] = [
   {
+    id: "navigation",
+    title: "Heroes & Navigations",
+    description: "Split-text navigation menus, numerical loaders, and hero entrance gateways.",
+    match: (_slug, cat) => ["Navigation", "Hero", "Animations"].includes(cat),
+  },
+  {
     id: "galleries",
     title: "Galleries & 3D",
-    description: "Immersive 3D environments, perspective viewports, and interactive image galleries.",
-    match: (slug, cat) =>
-      cat === "Galleries" ||
-      cat === "Gallery" ||
-      [
-        "grid-infinite",
-        "lumina-gallery",
-        "spiral-gallery",
-        "iphone-duo",
-        "scroll-tunnel",
-        "hover-name-gallery",
-        "image-reveal",
-        "ascii-image-reveal",
-      ].includes(slug),
+    description: "Immersive 3D environments and interactive image galleries.",
+    match: (_slug, cat) => cat === "Galleries" || cat === "Gallery",
   },
   {
     id: "transitions",
     title: "Transitions",
     description: "Cinematic full-page transitions, SVG mask reveals, and staggered animations.",
-    match: (slug, cat) =>
-      cat === "Transitions" ||
-      [
-        "mask-page-transition",
-        "dual-stairs-transition",
-        "blob-transition",
-        "maven-transition",
-        "page-transition",
-        "swap-transition",
-      ].includes(slug),
+    match: (_slug, cat) => cat === "Transitions",
   },
   {
     id: "hover",
     title: "Hover & Cards",
     description: "Physics-driven micro-interactions, magnetic elements, and tactile card states.",
-    match: (slug, cat) =>
-      cat === "Hover" ||
-      [
-        "list-hover-cards",
-        "magnetic-cards",
-        "falling-image-trail",
-        "ink-reveal-cursor",
-      ].includes(slug),
+    match: (_slug, cat) => cat === "Hover",
   },
   {
     id: "typography",
     title: "Typography & Text",
     description: "Kinetic text animations, decoding scramble effects, and SVG hover interactions.",
-    match: (slug, cat) =>
-      cat === "Typography" ||
-      ["text-scramble", "text-animation", "svg-text-hover"].includes(slug),
-  },
-  {
-    id: "navigation",
-    title: "Navigation & Headers",
-    description: "Split-text navigation menus, numerical loaders, and hero entrance gateways.",
-    match: (slug, cat) =>
-      cat === "Navigation" ||
-      cat === "Hero" ||
-      cat === "Animations" ||
-      ["nav-animation", "counter-loader-hero", "access-gateway"].includes(slug),
+    match: (_slug, cat) => cat === "Typography",
   },
   {
     id: "forms",
-    title: "Forms & Gateways",
-    description: "Glassmorphic authentication cards and interactive input gateways.",
-    match: (slug, cat) =>
-      cat === "Forms" || ["luma-login-card"].includes(slug),
+    title: "Forms",
+    description: "Form and input components currently available in the catalog.",
+    match: (_slug, cat) => cat === "Forms",
   },
 ];
 
@@ -139,6 +94,13 @@ export default function Explorer({
   );
   const [previewType, setPreviewType] = useState<"live" | "still">("still");
 
+  const directoryTabs = useMemo(() => {
+    const categories = [...new Set(scoped.map((entry) => entry.category))].sort((a, b) =>
+      a.localeCompare(b)
+    );
+    return [...DIRECTORY_BASE_TABS, ...categories];
+  }, [scoped]);
+
   const filtered = useMemo(() => {
     let list = scoped;
 
@@ -146,47 +108,6 @@ export default function Explorer({
       if (activeTab === "Recent") {
         list = list.filter(
           (d) => pinnedFirst.includes(d.slug) || d.addedRank <= 1010
-        );
-      } else if (activeTab === "Motion") {
-        list = list.filter((d) =>
-          ["Transitions", "Animations", "Cursors", "Hover"].includes(d.category)
-        );
-      } else if (activeTab === "Buttons") {
-        list = list.filter(
-          (d) =>
-            d.category === "Hover" ||
-            d.slug.includes("button") ||
-            d.slug.includes("card") ||
-            d.slug.includes("magnetic")
-        );
-      } else if (activeTab === "Navigation") {
-        list = list.filter(
-          (d) => d.category === "Navigation" || d.category === "Hero"
-        );
-      } else if (activeTab === "Feedback") {
-        list = list.filter(
-          (d) =>
-            d.slug.includes("reveal") ||
-            d.slug.includes("scroll") ||
-            d.category === "Typography"
-        );
-      } else if (activeTab === "Overlays") {
-        list = list.filter(
-          (d) =>
-            d.category === "Transitions" ||
-            d.slug.includes("transition") ||
-            d.slug.includes("loader") ||
-            d.slug.includes("mask")
-        );
-      } else if (activeTab === "Forms") {
-        list = list.filter((d) => d.category === "Forms" || d.slug.includes("login"));
-      } else if (activeTab === "Auth") {
-        list = list.filter(
-          (d) =>
-            d.slug.includes("login") ||
-            d.slug.includes("auth") ||
-            d.slug.includes("gateway") ||
-            d.category === "Forms"
         );
       } else {
         list = list.filter(
@@ -402,7 +323,7 @@ export default function Explorer({
 
           {/* Directory Tabs */}
           <div className="flex items-center gap-6 overflow-x-auto no-scrollbar mb-14">
-            {DIRECTORY_TABS.map((tab) => {
+            {directoryTabs.map((tab) => {
               const active = activeTab === tab;
               return (
                 <button

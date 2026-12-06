@@ -16,7 +16,7 @@ const CounterLoaderHero = dynamic(() => import("./CounterLoaderHero"));
 const InkRevealCursor = dynamic(() => import("./InkRevealCursor"));
 const ListHoverCards = dynamic(() => import("./ListHoverCards"));
 const LuminaGallery = dynamic(() => import("./lumina-gallery"));
-const AccessGateway = dynamic(() => import("./AccessGateway"));
+const AccessGateway = dynamic(() => import("./Gateway"));
 const AsciiImageReveal = dynamic(() => import("./Ascii-image-reveal"));
 const BlobTransition = dynamic(() => import("./BlobTransition"));
 const DualStairsTransition = dynamic(() => import("./DualStairsTransition"));
