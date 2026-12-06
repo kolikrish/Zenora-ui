@@ -11,6 +11,7 @@ import {
   Sparkles,
 } from "lucide-react";
 import { motion, AnimatePresence } from "motion/react";
+import { useRef } from "react";
 import ComponentCard from "./ComponentCard";
 import { Footer } from "@/components/landing/layout/Footer";
 import type { ComponentEntry, SortKey } from "@/lib/types";
@@ -128,6 +129,8 @@ export default function Explorer({
 
   const initialSort = searchParams.get("sort") as SortKey | null;
   const [search, setSearch] = useState("");
+  const [searchExpanded, setSearchExpanded] = useState(false);
+  const searchInputRef = useRef<HTMLInputElement>(null);
   const [activeTab, setActiveTab] = useState<string>("All");
   const [isInspirationOpen, setIsInspirationOpen] = useState(false);
 
@@ -271,7 +274,7 @@ export default function Explorer({
         className="flex-1 min-w-0 min-h-0 overflow-y-auto no-scrollbar"
         data-shell-scroll
       >
-        <div className="max-w-8xl mx-auto px-4 sm:px-6 lg:px-30 pt-6 pb-16">
+        <div className="mx-auto w-full max-w-[90rem] px-4 sm:px-6 lg:px-12 pt-6 pb-16">
           {/* Breadcrumb Section */}
           <div className="flex items-center gap-2 text-xs font-mono text-zinc-400 mb-8">
             <Link href="/" className="hover:text-zinc-200 transition-colors">
@@ -308,28 +311,67 @@ export default function Explorer({
               </button>
 
               <div className="flex items-center gap-2 w-full sm:w-auto">
-                <div className="relative w-full sm:w-64">
-                  <Search
-                    size={14}
-                    className="absolute left-3.5 top-1/2 -translate-y-1/2 text-zinc-400 pointer-events-none"
-                  />
-                  <input
-                    type="text"
-                    value={search}
-                    onChange={(e) => setSearch(e.target.value)}
-                    placeholder="Search..."
-                    className="w-full bg-[#121215] border border-white/10 hover:border-white/20 rounded-full pl-9 pr-8 py-2 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-white/30 transition-colors"
-                  />
-                  {search && (
+                <motion.div
+                  className="relative h-10 shrink-0 overflow-hidden rounded-full border border-white/10 bg-[#121215] text-zinc-400 transition-colors hover:border-white/20 focus-within:border-white/30 focus-within:text-white"
+                  initial={false}
+                  animate={{ width: searchExpanded || search ? 256 : 40 }}
+                  transition={{ type: "spring", stiffness: 420, damping: 34 }}
+                >
+                  {!searchExpanded && !search ? (
                     <button
                       type="button"
-                      onClick={() => setSearch("")}
-                      className="absolute right-3 top-1/2 -translate-y-1/2 text-zinc-400 hover:text-white cursor-pointer"
+                      aria-label="Search components"
+                      onClick={() => {
+                        setSearchExpanded(true);
+                        requestAnimationFrame(() => searchInputRef.current?.focus());
+                      }}
+                      className="absolute inset-0 grid place-items-center rounded-full cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/50"
                     >
-                      <X size={13} />
+                      <Search size={16} aria-hidden="true" />
                     </button>
+                  ) : (
+                    <>
+                      <Search
+                        size={15}
+                        className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2"
+                        aria-hidden="true"
+                      />
+                      <input
+                        ref={searchInputRef}
+                        type="search"
+                        value={search}
+                        onChange={(e) => setSearch(e.target.value)}
+                        onKeyDown={(e) => {
+                          if (e.key === "Escape") {
+                            setSearch("");
+                            setSearchExpanded(false);
+                            e.currentTarget.blur();
+                          }
+                        }}
+                        onBlur={() => {
+                          if (!search) setSearchExpanded(false);
+                        }}
+                        placeholder="Search components..."
+                        aria-label="Search components"
+                        className="h-full w-full bg-transparent pl-10 pr-9 text-sm text-white placeholder-zinc-500 outline-none"
+                      />
+                      {search && (
+                        <button
+                          type="button"
+                          aria-label="Clear search"
+                          onMouseDown={(e) => e.preventDefault()}
+                          onClick={() => {
+                            setSearch("");
+                            searchInputRef.current?.focus();
+                          }}
+                          className="absolute right-2 top-1/2 grid size-7 -translate-y-1/2 place-items-center rounded-full text-zinc-400 transition-colors hover:bg-white/10 hover:text-white"
+                        >
+                          <X size={13} aria-hidden="true" />
+                        </button>
+                      )}
+                    </>
                   )}
-                </div>
+                </motion.div>
 
                 {/* Preview Still/Live toggle */}
                 <div className="hidden sm:flex items-center gap-1 bg-[#121215] border border-white/10 rounded-full p-1 shrink-0">
@@ -390,7 +432,7 @@ export default function Explorer({
               No components match your search or selected filter.
             </div>
           ) : (
-            <div className="space-y-28">
+            <div className="space-y-16 sm:space-y-20">
               {sections.map((section) => (
                 <section key={section.id} id={section.id} className="space-y-6">
                   {/* Section Header */}
@@ -413,12 +455,19 @@ export default function Explorer({
                   </div>
 
                   {/* Section Grid */}
-                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-                    {section.components.map((entry) => (
+                  <div className="columns-1 gap-5 sm:columns-2 lg:columns-3 lg:gap-6">
+                    {section.components.map((entry, index) => (
                       <ComponentCard
                         key={entry.slug}
                         entry={entry}
                         still={previewType === "still"}
+                        previewShape={
+                          ["tall", "compact", "regular", "compact", "tall", "regular"][index % 6] as
+                            | "compact"
+                            | "regular"
+                            | "tall"
+                        }
+                        className="mb-5 break-inside-avoid sm:mb-6"
                       />
                     ))}
                   </div>
