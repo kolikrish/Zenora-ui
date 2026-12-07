@@ -32,4 +32,5 @@ export const ORIGINAL_SLUGS: ReadonlySet<string> = new Set([
   "donut-particles",
   "ripple-displacement-slider",
   "still-work",
+  "scroll-animation",
 ]);

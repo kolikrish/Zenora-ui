@@ -124,11 +124,12 @@ export default function MediaPreview({
 
   const stillSrc = STILL_PREVIEWS[entry.slug];
   const Comp = stillSrc ? undefined : ORIGINAL_COMPONENTS[entry.slug];
+  const previewOverrides = entry.slug === "scroll-animation" ? { pin: false } : {};
 
   const node = Comp && visible && (
     <Suspense fallback={null}>
       <div className={`${interactive ? "" : "pointer-events-none "}h-full w-full`}>
-        <Comp {...entry.defaults} autoPlay={!still} />
+        <Comp {...entry.defaults} autoPlay={!still} {...previewOverrides} />
       </div>
     </Suspense>
   );

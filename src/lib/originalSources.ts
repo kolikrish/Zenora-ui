@@ -32,6 +32,7 @@ export const ORIGINAL_SOURCE_FILES: Record<string, string> = {
   "donut-particles": "donut-particles/DonutParticlesHero",
   "ripple-displacement-slider": "ripple/RippleDisplacementSlider",
   "still-work": "still-work/SteelworksHero",
+  "scroll-animation": "scroll-animation/MaximaTherapyAnimation",
 };
 
 export function sourceFileFor(slug: string): string | undefined {

@@ -700,6 +700,21 @@ export const ORIGINALS: OriginalEntry[] = [
     ],
     controls: [],
   },
+  {
+    key: "scroll-animation",
+    name: "Scroll Animation",
+    category: "Scroll",
+    blurb: "A scroll-driven sequence of cards that flip and sweep away before a closing statement appears.",
+    features: [
+      "Pinned GSAP ScrollTrigger sequence for full-page use",
+      "3D card flips and staggered dismissals scrub with scroll",
+      "Catalog preview uses its own scroll range without pinning the page",
+    ],
+    controls: [
+      { key: "headline", label: "Headline", type: "text", default: "Make space for a more grounded you", description: "Opening headline above the card sequence." },
+      { key: "closingText", label: "Closing Text", type: "text", default: "Therapy offers room to pause, understand what matters, and move forward in a way that feels like your own.", description: "Statement shown in the closing section." },
+    ],
+  },
 ];
 
 export function getOriginal(key: string): OriginalEntry | undefined {

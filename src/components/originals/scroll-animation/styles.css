@@ -1,0 +1,167 @@
+@import url("https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=DM+Sans:wght@400;500;600&display=swap");
+
+.maxima-animation {
+  --base-100: #f7f5ef;
+  --base-200: #dce9df;
+  --base-300: #c9d9cf;
+  --base-400: #cc5538;
+  --base-500: #a8c5b2;
+  --base-600: #527c8d;
+  --base-700: #e6bd67;
+  --base-800: #20302a;
+  position: relative;
+  width: 100%;
+  color: var(--base-800);
+  font-family: "DM Sans", sans-serif;
+  isolation: isolate;
+}
+
+.maxima-animation,
+.maxima-animation * {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.maxima-animation h1,
+.maxima-animation h3 {
+  text-transform: uppercase;
+  font-family: "Barlow Condensed", sans-serif;
+  font-weight: 900;
+  line-height: 0.85;
+}
+
+.maxima-animation h1 { font-size: clamp(3rem, 5vw, 7rem); }
+.maxima-animation h3 { font-size: clamp(2rem, 3vw, 5rem); }
+
+.maxima-animation > section {
+  position: relative;
+  width: 100%;
+  height: 100svh;
+  min-height: 560px;
+  overflow: hidden;
+}
+
+.maxima-animation .hero {
+  background-color: var(--base-200);
+  color: var(--base-800);
+}
+
+.maxima-animation .hero-content {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  will-change: transform;
+}
+
+.maxima-animation .hero-content h1 {
+  width: 60%;
+  text-align: center;
+}
+
+.maxima-animation .sticky-cards {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  transform-style: preserve-3d;
+  perspective: 1000px;
+}
+
+.maxima-animation .card {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 25%;
+  min-width: 300px;
+  padding: 4rem 2rem;
+  aspect-ratio: 4 / 5;
+  background-color: var(--base-400);
+  color: var(--base-100);
+  border-radius: 1rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  text-align: center;
+  will-change: transform;
+}
+
+.maxima-animation .card p {
+  font-size: 1.125rem;
+  font-weight: 450;
+  line-height: 1.1;
+}
+
+.maxima-animation .card-front .icon {
+  width: 5rem;
+  height: 5rem;
+  font-size: 2rem;
+  border: 0.125rem solid var(--base-100);
+  border-radius: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.maxima-animation .card-front {
+  transform: translate(-50%, 50%) rotateY(0deg);
+  backface-visibility: hidden;
+}
+
+.maxima-animation .card-front > span {
+  text-transform: uppercase;
+  font-size: 0.9rem;
+  font-weight: 500;
+  padding: 0.5rem;
+  border-radius: 0.25rem;
+  background-color: var(--base-100);
+  color: var(--base-800);
+}
+
+.maxima-animation .card-back .icon {
+  width: 6.5rem;
+  height: 6.5rem;
+  font-size: 3rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 50%;
+  background-color: var(--base-100);
+  color: var(--base-400);
+}
+
+.maxima-animation .card-back-1 { background-color: var(--base-400); color: var(--base-100); }
+.maxima-animation .card-back-2 { background-color: var(--base-500); color: var(--base-800); }
+.maxima-animation .card-back-3 { background-color: var(--base-600); color: var(--base-100); }
+.maxima-animation .card-back-4 { background-color: var(--base-700); color: var(--base-800); }
+
+.maxima-animation .card-back {
+  transform: translate(-50%, 50%) rotateY(180deg);
+  backface-visibility: hidden;
+}
+
+.maxima-animation .about {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: var(--base-300);
+  color: var(--base-800);
+}
+
+.maxima-animation .about h3 {
+  width: 60%;
+  text-align: center;
+}
+
+@media (max-width: 1000px) {
+  .maxima-animation .hero-content h1,
+  .maxima-animation .about h3 { width: 85%; }
+}
+
+@media (max-width: 700px) {
+  .maxima-animation > section { min-height: 0; }
+  .maxima-animation .card { width: 78vw; min-width: 0; padding: 2.5rem 1.5rem; }
+}
