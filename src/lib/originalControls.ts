@@ -745,6 +745,21 @@ export const ORIGINALS: OriginalEntry[] = [
       { key: "textColor", label: "Text Color", type: "color", default: "#222225", description: "Menu text color." },
     ],
   },
+  {
+    key: "smudge-revealer",
+    name: "Smudge Revealer",
+    category: "Animations",
+    blurb: "A pointer-driven smudge effect that reveals a second layer through a soft, animated mask.",
+    features: [
+      "Reveal layered content by moving the pointer",
+      "Soft gooey mask animated with GSAP",
+      "Adjustable smoothing and reveal size response",
+    ],
+    controls: [
+      { key: "smoothing", label: "Smoothing", type: "slider", default: 0.1, min: 0.02, max: 0.4, step: 0.01, description: "How quickly the reveal follows the pointer." },
+      { key: "sizeFromSpeed", label: "Reveal Size", type: "slider", default: 0.2, min: 0.05, max: 0.6, step: 0.01, description: "How strongly pointer speed affects reveal size." },
+    ],
+  },
 ];
 
 export function getOriginal(key: string): OriginalEntry | undefined {

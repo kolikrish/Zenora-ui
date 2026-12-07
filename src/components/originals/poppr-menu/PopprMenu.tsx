@@ -190,13 +190,21 @@ export function PopprMenu({
         {renderTrigger ? renderTrigger(isOpen) : <><span className="poppr-menu__trigger-label poppr-menu__trigger-label--menu">Menu</span><span className="poppr-menu__trigger-label poppr-menu__trigger-label--close">Close</span></>}
       </button>
     </header>
+    {children ?? (
+      <main className="poppr-menu__hero">
+        <p className="poppr-menu__hero-eyebrow">Independent creative studio</p>
+        <h1>Make room for good things.</h1>
+        <p className="poppr-menu__hero-description">
+          We build thoughtful digital experiences for people with something to say.
+        </p>
+      </main>
+    )}
     <nav className="poppr-menu__panel" aria-label="Main navigation" aria-hidden={!isOpen}>
       <svg className="poppr-menu__shape" viewBox="0 0 1131 861" preserveAspectRatio="none" aria-hidden="true"><path ref={pathRef} fill="var(--poppr-menu-bg)" /></svg>
       <a className="poppr-menu__brand poppr-menu__brand--panel" href={`#poppr-${menuId}`} aria-label={logoAlt}>{panelBrand}</a>
       <div className="poppr-menu__info">{contact ?? defaultContact}</div>
       <div className="poppr-menu__links">{links.map((link) => <a className="poppr-menu__link" href={link.href} key={`${link.href}-${link.label}`}>{link.label}</a>)}</div>
     </nav>
-    {children}
   </div>;
 }
 

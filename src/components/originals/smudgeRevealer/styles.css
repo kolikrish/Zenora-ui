@@ -1,0 +1,56 @@
+.smudge-revealer {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    min-height: 32rem;
+    overflow: hidden;
+    isolation: isolate;
+}
+
+.smudge-revealer__background,
+.smudge-revealer__foreground {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    padding: 2rem;
+    text-align: center;
+    user-select: none;
+}
+
+.smudge-revealer__foreground {
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    background-color: #2a2b2a;
+    color: #edf2ed;
+}
+
+.smudge-revealer__background {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #c3fd88;
+    color: #323332;
+}
+
+.smudge-revealer__svg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+.smudge-revealer h1,
+.smudge-revealer h3 {
+    text-transform: uppercase;
+    font-family: 'HansonBold', Impact, sans-serif;
+    line-height: 0.9;
+}
+
+.smudge-revealer h1 { font-size: clamp(5rem, 22.5vw, 30rem); }
+.smudge-revealer h3 { font-size: clamp(3rem, 5vw, 6rem); }
+

@@ -40,6 +40,7 @@ const SteelworksHero = dynamic(() => import("./still-work/SteelworksHero").then(
 const MaximaTherapyAnimation = dynamic(() => import("./scroll-animation/MaximaTherapyAnimation"));
 const SmokeFluid = dynamic(() => import("./smoke-fluid/Stone"), { ssr: false });
 const PopprMenu = dynamic(() => import("./poppr-menu/PopprMenu").then(m => m.PopprMenu));
+const SmudgeRevealer = dynamic(() => import("./smudgeRevealer/SmudgeRevealer").then(m => m.SmudgeRevealer));
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export const ORIGINAL_COMPONENTS: Record<string, React.ComponentType<any>> = {
@@ -76,6 +77,7 @@ export const ORIGINAL_COMPONENTS: Record<string, React.ComponentType<any>> = {
   "scroll-animation": MaximaTherapyAnimation,
   "smoke-fluid": SmokeFluid,
   "poppr-menu": PopprMenu,
+  "smudge-revealer": SmudgeRevealer,
 };
 
 /**
@@ -103,4 +105,5 @@ export const ORIGINAL_LOADERS: Record<string, () => Promise<unknown>> = {
   "scroll-animation": () => import("./scroll-animation/MaximaTherapyAnimation"),
   "smoke-fluid": () => import("./smoke-fluid/Stone"),
   "poppr-menu": () => import("./poppr-menu/PopprMenu"),
+  "smudge-revealer": () => import("./smudgeRevealer/SmudgeRevealer"),
 };
