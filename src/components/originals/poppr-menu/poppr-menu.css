@@ -1,0 +1,114 @@
+@font-face {
+  font-family: "Poppr Boldonse";
+  src: url("/poppr-menu/Boldonse.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Poppr Google Sans Flex";
+  src: url("/poppr-menu/GoogleSansFlex.ttf") format("truetype");
+  font-weight: 100 1000;
+  font-style: normal;
+  font-display: swap;
+}
+
+.poppr-menu {
+  --poppr-menu-bg: #f0eeee;
+  --poppr-menu-accent: #a374ff;
+  --poppr-menu-text: #222225;
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+  color: var(--poppr-menu-text);
+  font-family: "Poppr Google Sans Flex", "Google Sans Flex", sans-serif;
+  background: #07100f;
+}
+
+.poppr-menu *,
+.poppr-menu *::before,
+.poppr-menu *::after { box-sizing: border-box; }
+
+.poppr-menu__nav {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 0;
+  z-index: 30;
+  pointer-events: none;
+}
+
+.poppr-menu__brand {
+  position: absolute;
+  top: 2rem;
+  left: 2rem;
+  display: block;
+  width: 18rem;
+  pointer-events: auto;
+}
+
+.poppr-menu__brand img { display: block; width: 100%; height: auto; }
+
+.poppr-menu__trigger {
+  position: absolute;
+  top: 2rem;
+  right: 2rem;
+  z-index: 35;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: #f0eeee;
+  font: inherit;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.25rem;
+  text-transform: uppercase;
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+.poppr-menu.is-open .poppr-menu__trigger { color: var(--poppr-menu-text); }
+
+.poppr-menu__trigger-label { display: block; }
+.poppr-menu__trigger-label--close { position: absolute; inset: 0; opacity: 0; }
+
+.poppr-menu__panel {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  isolation: isolate;
+  display: flex;
+  gap: 2rem;
+  padding: 2.5rem;
+  color: var(--poppr-menu-text);
+  pointer-events: none;
+  visibility: hidden;
+}
+
+.poppr-menu__panel.is-open { pointer-events: auto; visibility: visible; }
+.poppr-menu__shape { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
+.poppr-menu__brand--panel { z-index: 2; opacity: 0; padding: 0.5rem; }
+
+.poppr-menu__info,
+.poppr-menu__links { position: relative; z-index: 1; flex: 1; display: flex; flex-direction: column; justify-content: flex-end; }
+.poppr-menu__info p { margin: 0 0 1rem; color: var(--poppr-menu-accent); font-size: 0.7rem; font-weight: 600; letter-spacing: 0.25rem; text-transform: uppercase; }
+.poppr-menu__info h3 { margin: 0; font-size: clamp(1.5rem, 3vw, 3rem); font-weight: 450; line-height: 1.35; letter-spacing: -0.02em; }
+.poppr-menu__info h6 { margin: 0; font-size: clamp(1rem, 1.25vw, 1.5rem); font-weight: 450; line-height: 1.35; letter-spacing: -0.02em; }
+.poppr-menu__info a { color: inherit; text-decoration: none; }
+.poppr-menu__link { display: block; width: max-content; color: inherit; font-family: "Poppr Boldonse", sans-serif; font-size: clamp(2.5rem, 5vw, 5rem); line-height: 1.35; text-decoration: none; overflow: hidden; }
+.poppr-menu__link .char,
+.poppr-menu__info > *,
+.poppr-menu__brand--panel { will-change: transform, opacity; }
+
+@media (max-width: 1000px) {
+  .poppr-menu__panel { flex-direction: column-reverse; padding-top: 8rem; }
+  .poppr-menu__links { flex: 1.5; }
+  .poppr-menu__brand { top: 2rem; width: 10rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .poppr-menu__link .char,
+  .poppr-menu__info > * { will-change: auto; }
+}
