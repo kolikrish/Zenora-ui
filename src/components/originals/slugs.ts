@@ -30,4 +30,6 @@ export const ORIGINAL_SLUGS: ReadonlySet<string> = new Set([
   "dotwave",
   "kinetic-ribbon",
   "donut-particles",
+  "anio-ascii",
+  "ripple-displacement-slider",
 ]);

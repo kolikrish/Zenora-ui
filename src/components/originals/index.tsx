@@ -35,6 +35,8 @@ const IPhoneDuo = dynamic(() => import("./iphone-duo/IPhoneDuo").then(m => m.IPh
 const DotwaveHero = dynamic(() => import("./dotwave/HeroSection").then(m => m.HeroSection));
 const KineticRibbonHero = dynamic(() => import("./kineticRibbon/KineticRibbonHero").then(m => m.KineticRibbonHero));
 const DonutParticlesHero = dynamic(() => import("./donut-particles/DonutParticlesHero").then(m => m.DonutParticlesHero));
+const AnioAscii = dynamic(() => import("./anio-ascii"));
+const RippleDisplacementSlider = dynamic(() => import("./ripple/RippleDisplacementSlider").then(m => m.RippleDisplacementSlider));
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export const ORIGINAL_COMPONENTS: Record<string, React.ComponentType<any>> = {
@@ -66,6 +68,8 @@ export const ORIGINAL_COMPONENTS: Record<string, React.ComponentType<any>> = {
   dotwave: DotwaveHero,
   "kinetic-ribbon": KineticRibbonHero,
   "donut-particles": DonutParticlesHero,
+  "anio-ascii": AnioAscii,
+  "ripple-displacement-slider": RippleDisplacementSlider,
 };
 
 /**
@@ -88,4 +92,6 @@ export const ORIGINAL_LOADERS: Record<string, () => Promise<unknown>> = {
   dotwave: () => import("./dotwave/HeroSection"),
   "kinetic-ribbon": () => import("./kineticRibbon/KineticRibbonHero"),
   "donut-particles": () => import("./donut-particles/DonutParticlesHero"),
+  "anio-ascii": () => import("./anio-ascii"),
+  "ripple-displacement-slider": () => import("./ripple/RippleDisplacementSlider"),
 };

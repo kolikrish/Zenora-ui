@@ -30,6 +30,8 @@ export const ORIGINAL_SOURCE_FILES: Record<string, string> = {
   "dotwave": "dotwave/HeroSection",
   "kinetic-ribbon": "kineticRibbon/KineticRibbonHero",
   "donut-particles": "donut-particles/DonutParticlesHero",
+  "anio-ascii": "anio-ascii/AsciiLogoAnimation",
+  "ripple-displacement-slider": "ripple/RippleDisplacementSlider",
 };
 
 export function sourceFileFor(slug: string): string | undefined {
