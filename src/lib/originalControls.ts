@@ -707,6 +707,18 @@ export const ORIGINALS: OriginalEntry[] = [
       { key: "ariaLabel", label: "Accessible Label", type: "text", default: "Featured slides", description: "Accessible name for the slider." },
     ],
   },
+  {
+    key: "still-work",
+    name: "Still Work",
+    category: "Hero",
+    blurb: "A cinematic industrial design hero that reveals a five-image composition through a staged GSAP entrance.",
+    features: [
+      "Five independently animated, art-directed image panels",
+      "Split-text reveals for navigation, headline, and supporting links",
+      "Responsive layout with a custom eased intro sequence",
+    ],
+    controls: [],
+  },
 ];
 
 export function getOriginal(key: string): OriginalEntry | undefined {

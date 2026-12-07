@@ -37,6 +37,7 @@ const KineticRibbonHero = dynamic(() => import("./kineticRibbon/KineticRibbonHer
 const DonutParticlesHero = dynamic(() => import("./donut-particles/DonutParticlesHero").then(m => m.DonutParticlesHero));
 const AnioAscii = dynamic(() => import("./anio-ascii"));
 const RippleDisplacementSlider = dynamic(() => import("./ripple/RippleDisplacementSlider").then(m => m.RippleDisplacementSlider));
+const SteelworksHero = dynamic(() => import("./still-work/SteelworksHero").then(m => m.SteelworksHero));
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export const ORIGINAL_COMPONENTS: Record<string, React.ComponentType<any>> = {
@@ -70,6 +71,7 @@ export const ORIGINAL_COMPONENTS: Record<string, React.ComponentType<any>> = {
   "donut-particles": DonutParticlesHero,
   "anio-ascii": AnioAscii,
   "ripple-displacement-slider": RippleDisplacementSlider,
+  "still-work": SteelworksHero,
 };
 
 /**
@@ -94,4 +96,5 @@ export const ORIGINAL_LOADERS: Record<string, () => Promise<unknown>> = {
   "donut-particles": () => import("./donut-particles/DonutParticlesHero"),
   "anio-ascii": () => import("./anio-ascii"),
   "ripple-displacement-slider": () => import("./ripple/RippleDisplacementSlider"),
+  "still-work": () => import("./still-work/SteelworksHero"),
 };
