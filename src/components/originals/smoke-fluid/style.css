@@ -1,0 +1,70 @@
+@import url("https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap");
+
+.experience {
+  --foreground: #eef2ec;
+  position: relative;
+  min-height: 100svh;
+  overflow: hidden;
+  isolation: isolate;
+  background: radial-gradient(ellipse at 66% 46%, #162823 0%, #0b1513 37%, #07100f 72%);
+  color: var(--foreground);
+  font-family: "Manrope", Arial, sans-serif;
+}
+
+.experience,
+.experience * { box-sizing: border-box; }
+
+.experience::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  content: "";
+  pointer-events: none;
+  opacity: .18;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.15'/%3E%3C/svg%3E");
+}
+
+.experience__scene { position: absolute; z-index: -1; inset: 0; opacity: .93; }
+.experience .stone-canvas { display: block; width: 100%; height: 100%; }
+.experience .stone-canvas-fallback { width: 100%; height: 100%; background: radial-gradient(ellipse at 66% 46%, #315447, transparent 60%); }
+
+.experience .hero-copy {
+  width: min(90%, 1200px);
+  min-height: 100svh;
+  margin: 0 auto;
+  padding: clamp(130px, 18vh, 200px) 0 70px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.experience .hero-copy h1 {
+  margin: 0;
+  max-width: 660px;
+  font-size: clamp(62px, 6vw, 154px);
+  line-height: .79;
+  letter-spacing: -.085em;
+  font-weight: 500;
+  text-transform: uppercase;
+}
+
+.experience .hero-copy h1 em {
+  color: #b8e6cb;
+  font-family: Georgia, serif;
+  font-weight: 400;
+  text-transform: lowercase;
+  letter-spacing: -.1em;
+}
+
+.experience .hero-copy__bottom { display: flex; align-items: end; justify-content: space-between; max-width: 720px; margin-top: clamp(32px, 5vh, 60px); }
+.experience .intro { max-width: 300px; margin: 0; color: #bbc6be; font-size: 14px; line-height: 1.7; }
+.experience.original-page .hero-copy h1 { font-size: clamp(72px, 12vw, 168px); }
+
+@media (max-width: 650px) {
+  .experience .hero-copy { width: 88%; padding-top: 110px; padding-bottom: 100px; }
+  .experience .hero-copy h1 { font-size: clamp(67px, 17vw, 110px); }
+  .experience .hero-copy__bottom { align-items: start; flex-direction: column; gap: 20px; }
+  .experience .intro { max-width: 260px; font-size: 13px; }
+  .experience__scene { inset: 0 -35% 0 0; opacity: .66; }
+}

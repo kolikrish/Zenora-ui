@@ -33,6 +33,7 @@ export const ORIGINAL_SOURCE_FILES: Record<string, string> = {
   "ripple-displacement-slider": "ripple/RippleDisplacementSlider",
   "still-work": "still-work/SteelworksHero",
   "scroll-animation": "scroll-animation/MaximaTherapyAnimation",
+  "smoke-fluid": "smoke-fluid/Stone",
 };
 
 export function sourceFileFor(slug: string): string | undefined {

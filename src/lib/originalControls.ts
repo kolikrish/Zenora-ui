@@ -715,6 +715,20 @@ export const ORIGINALS: OriginalEntry[] = [
       { key: "closingText", label: "Closing Text", type: "text", default: "Therapy offers room to pause, understand what matters, and move forward in a way that feels like your own.", description: "Statement shown in the closing section." },
     ],
   },
+  {
+    key: "smoke-fluid",
+    name: "Smoke Fluid",
+    category: "3D & WebGL",
+    blurb: "An interactive glass-like stone floating in a dark atmospheric scene with a living fluid distortion shader.",
+    features: [
+      "Three.js scene rendered with React Three Fiber",
+      "Glass-fluid distortion, bloom, and studio environment lighting",
+      "Responsive 3D model preview backed by a bundled GLB asset",
+    ],
+    controls: [
+      { key: "variant", label: "Presentation", type: "select", default: "feature", options: [{ label: "Feature", value: "feature" }, { label: "Original", value: "original" }], description: "Choose the full feature layout or the archive presentation." },
+    ],
+  },
 ];
 
 export function getOriginal(key: string): OriginalEntry | undefined {
