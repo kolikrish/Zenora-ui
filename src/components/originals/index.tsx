@@ -35,7 +35,6 @@ const IPhoneDuo = dynamic(() => import("./iphone-duo/IPhoneDuo").then(m => m.IPh
 const DotwaveHero = dynamic(() => import("./dotwave/HeroSection").then(m => m.HeroSection));
 const KineticRibbonHero = dynamic(() => import("./kineticRibbon/KineticRibbonHero").then(m => m.KineticRibbonHero));
 const DonutParticlesHero = dynamic(() => import("./donut-particles/DonutParticlesHero").then(m => m.DonutParticlesHero));
-const AnioAscii = dynamic(() => import("./anio-ascii"));
 const RippleDisplacementSlider = dynamic(() => import("./ripple/RippleDisplacementSlider").then(m => m.RippleDisplacementSlider));
 const SteelworksHero = dynamic(() => import("./still-work/SteelworksHero").then(m => m.SteelworksHero));
 
@@ -69,7 +68,6 @@ export const ORIGINAL_COMPONENTS: Record<string, React.ComponentType<any>> = {
   dotwave: DotwaveHero,
   "kinetic-ribbon": KineticRibbonHero,
   "donut-particles": DonutParticlesHero,
-  "anio-ascii": AnioAscii,
   "ripple-displacement-slider": RippleDisplacementSlider,
   "still-work": SteelworksHero,
 };
@@ -94,7 +92,6 @@ export const ORIGINAL_LOADERS: Record<string, () => Promise<unknown>> = {
   dotwave: () => import("./dotwave/HeroSection"),
   "kinetic-ribbon": () => import("./kineticRibbon/KineticRibbonHero"),
   "donut-particles": () => import("./donut-particles/DonutParticlesHero"),
-  "anio-ascii": () => import("./anio-ascii"),
   "ripple-displacement-slider": () => import("./ripple/RippleDisplacementSlider"),
   "still-work": () => import("./still-work/SteelworksHero"),
 };

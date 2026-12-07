@@ -124,11 +124,10 @@ export default function MediaPreview({
 
   const stillSrc = STILL_PREVIEWS[entry.slug];
   const Comp = stillSrc ? undefined : ORIGINAL_COMPONENTS[entry.slug];
-  const fillsPreview = entry.slug === "anio-ascii";
 
   const node = Comp && visible && (
     <Suspense fallback={null}>
-      <div className={`${interactive ? "" : "pointer-events-none "}${fillsPreview ? "relative " : ""}h-full w-full`}>
+      <div className={`${interactive ? "" : "pointer-events-none "}h-full w-full`}>
         <Comp {...entry.defaults} autoPlay={!still} />
       </div>
     </Suspense>
@@ -153,14 +152,7 @@ export default function MediaPreview({
             willChange: "transform",
           }}
         >
-          {fillsPreview ? (
-            <div
-              className="relative overflow-hidden"
-              style={{ width: STAGE_WIDTH, height: cardSize ? cardSize.h / scale : 800 }}
-            >
-              {node}
-            </div>
-          ) : node}
+          {node}
         </div>
       )}
     </div>
