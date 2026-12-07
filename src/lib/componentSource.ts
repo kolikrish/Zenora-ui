@@ -55,12 +55,12 @@ function detectDependencies(code: string): string[] {
   return [...deps].sort();
 }
 
-const ASSET_RE = /^\/[a-z0-9][a-z0-9._/-]*\.(?:jpg|jpeg|png|svg|webp|mp4|webm|glb)$/i;
+const ASSET_RE = /^\/[a-z0-9][a-z0-9._/-]*\.(?:jpg|jpeg|png|svg|webp|mp4|webm|glb|ttf|otf|woff2?)$/i;
 
 /** Static asset paths the component references, so users can copy them across. */
 function detectAssets(code: string, controls: ControlDef[]): string[] {
   const assets = new Set<string>();
-  for (const m of code.matchAll(/["'`](\/[a-z0-9][a-z0-9._/-]*\.(?:jpg|jpeg|png|svg|webp|mp4|webm|glb))["'`]/gi)) {
+  for (const m of code.matchAll(/["'`](\/[a-z0-9][a-z0-9._/-]*\.(?:jpg|jpeg|png|svg|webp|mp4|webm|glb|ttf|otf|woff2?))["'`]/gi)) {
     assets.add(m[1]);
   }
 

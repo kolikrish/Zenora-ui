@@ -8,13 +8,9 @@ import type { ComponentEntry } from "@/lib/types";
 export default function ComponentCard({
   entry,
   still = false,
-  previewShape = "regular",
-  className = "",
 }: {
   entry: ComponentEntry;
   still?: boolean;
-  previewShape?: "compact" | "regular" | "tall";
-  className?: string;
 }) {
   const [isHovered, setIsHovered] = useState(false);
   const href = `/components/${entry.slug}`;
@@ -29,17 +25,11 @@ export default function ComponentCard({
     <div
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
-      className={`group relative flex flex-col rounded-2xl overflow-hidden bg-[#171717] border border-black transition-[border-color,box-shadow] duration-200 hover:shadow-[0_2px_14px_-8px_rgba(0,0,0,0.24)] ${className}`}
+      className="group relative flex flex-col rounded-2xl overflow-hidden bg-[#171717] border border-black transition-[border-color,box-shadow] duration-200 hover:shadow-[0_2px_14px_-8px_rgba(0,0,0,0.24)]"
     >
       <Link href={href} aria-label={entry.name} className="absolute inset-0 z-10" />
       <div
-        className={`relative bg-[#0c0c0e] overflow-hidden flex items-center justify-center ${
-          previewShape === "tall"
-            ? "aspect-[5/4]"
-            : previewShape === "compact"
-              ? "aspect-[4/3]"
-              : "aspect-[3/2]"
-        }`}
+        className="relative aspect-[3/2] bg-[#0c0c0e] overflow-hidden flex items-center justify-center"
       >
         <MediaPreview
           entry={entry}

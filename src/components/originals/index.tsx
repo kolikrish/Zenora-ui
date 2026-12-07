@@ -39,6 +39,7 @@ const RippleDisplacementSlider = dynamic(() => import("./ripple/RippleDisplaceme
 const SteelworksHero = dynamic(() => import("./still-work/SteelworksHero").then(m => m.SteelworksHero));
 const MaximaTherapyAnimation = dynamic(() => import("./scroll-animation/MaximaTherapyAnimation"));
 const SmokeFluid = dynamic(() => import("./smoke-fluid/Stone"), { ssr: false });
+const PopprMenu = dynamic(() => import("./poppr-menu/PopprMenu").then(m => m.PopprMenu));
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export const ORIGINAL_COMPONENTS: Record<string, React.ComponentType<any>> = {
@@ -74,6 +75,7 @@ export const ORIGINAL_COMPONENTS: Record<string, React.ComponentType<any>> = {
   "still-work": SteelworksHero,
   "scroll-animation": MaximaTherapyAnimation,
   "smoke-fluid": SmokeFluid,
+  "poppr-menu": PopprMenu,
 };
 
 /**
@@ -100,4 +102,5 @@ export const ORIGINAL_LOADERS: Record<string, () => Promise<unknown>> = {
   "still-work": () => import("./still-work/SteelworksHero"),
   "scroll-animation": () => import("./scroll-animation/MaximaTherapyAnimation"),
   "smoke-fluid": () => import("./smoke-fluid/Stone"),
+  "poppr-menu": () => import("./poppr-menu/PopprMenu"),
 };

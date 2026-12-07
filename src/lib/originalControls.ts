@@ -729,6 +729,22 @@ export const ORIGINALS: OriginalEntry[] = [
       { key: "variant", label: "Presentation", type: "select", default: "feature", options: [{ label: "Feature", value: "feature" }, { label: "Original", value: "original" }], description: "Choose the full feature layout or the archive presentation." },
     ],
   },
+  {
+    key: "poppr-menu",
+    name: "Poppr Menu",
+    category: "Navigation",
+    blurb: "A full-screen navigation menu revealed by a flowing SVG curtain and staggered letter animations.",
+    features: [
+      "Animated SVG curtain with a fluid open and close transition",
+      "Staggered split-letter navigation links and contact details",
+      "Customizable menu colors and trigger content",
+    ],
+    controls: [
+      { key: "backgroundColor", label: "Menu Background", type: "color", default: "#f0eeee", description: "Color of the menu curtain." },
+      { key: "accentColor", label: "Accent Color", type: "color", default: "#a374ff", description: "Accent color for menu details." },
+      { key: "textColor", label: "Text Color", type: "color", default: "#222225", description: "Menu text color." },
+    ],
+  },
 ];
 
 export function getOriginal(key: string): OriginalEntry | undefined {

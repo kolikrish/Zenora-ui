@@ -376,19 +376,12 @@ export default function Explorer({
                   </div>
 
                   {/* Section Grid */}
-                  <div className="columns-1 gap-5 sm:columns-2 lg:columns-3 lg:gap-6">
-                    {section.components.map((entry, index) => (
+                  <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6">
+                    {section.components.map((entry) => (
                       <ComponentCard
                         key={entry.slug}
                         entry={entry}
                         still={previewType === "still"}
-                        previewShape={
-                          ["tall", "compact", "regular", "compact", "tall", "regular"][index % 6] as
-                            | "compact"
-                            | "regular"
-                            | "tall"
-                        }
-                        className="mb-5 break-inside-avoid sm:mb-6"
                       />
                     ))}
                   </div>

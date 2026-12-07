@@ -34,6 +34,7 @@ export const ORIGINAL_SOURCE_FILES: Record<string, string> = {
   "still-work": "still-work/SteelworksHero",
   "scroll-animation": "scroll-animation/MaximaTherapyAnimation",
   "smoke-fluid": "smoke-fluid/Stone",
+  "poppr-menu": "poppr-menu/PopprMenu",
 };
 
 export function sourceFileFor(slug: string): string | undefined {
