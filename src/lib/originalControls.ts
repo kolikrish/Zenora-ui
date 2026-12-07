@@ -672,6 +672,41 @@ export const ORIGINALS: OriginalEntry[] = [
     ],
     controls: [],
   },
+  {
+    key: "anio-ascii",
+    name: "Anio ASCII Logo",
+    category: "Effects",
+    blurb: "A responsive ASCII logo that scatters its characters away from the pointer and constantly remixes its glyphs.",
+    features: [
+      "Samples a logo image into a responsive character grid",
+      "Pointer movement pushes characters away with spring motion",
+      "Logo source, palette, glyphs, and scale are customizable",
+    ],
+    controls: [
+      { key: "src", label: "Logo Image", type: "image", default: "/anio-ascii-logo/anioLogo.png", description: "Image converted into the ASCII character field." },
+      { key: "alt", label: "Accessible Label", type: "text", default: "Anio logo", description: "Accessible name for the animation." },
+      { key: "gridColor", label: "Grid Color", type: "color", default: "#171717", description: "Background cell color." },
+      { key: "characterColor", label: "Character Color", type: "color", default: "#dadada", description: "ASCII character color." },
+      { key: "characters", label: "Characters", type: "text", default: ".:+#%@0369", description: "Glyphs used to represent the logo." },
+      { key: "logoWidth", label: "Logo Width", type: "text", default: "100%", description: "Width of the source logo within its container, such as 75% or 640px." },
+    ],
+  },
+  {
+    key: "ripple-displacement-slider",
+    name: "Ripple Displacement Slider",
+    category: "Sliders",
+    blurb: "A full-frame image slider that blends each slide through a radial ripple displacement shader.",
+    features: [
+      "GPU-powered WebGL displacement and crossfade transitions",
+      "Keyboard accessible next-slide interaction",
+      "Custom slides, transition duration, and starting slide",
+    ],
+    controls: [
+      { key: "initialIndex", label: "Starting Slide", type: "slider", default: 0, min: 0, max: 2, step: 1, description: "Slide shown when the component first mounts." },
+      { key: "duration", label: "Transition Duration", type: "slider", default: 3, min: 1, max: 6, step: 0.5, unit: "s", description: "Duration of the desktop ripple transition." },
+      { key: "ariaLabel", label: "Accessible Label", type: "text", default: "Featured slides", description: "Accessible name for the slider." },
+    ],
+  },
 ];
 
 export function getOriginal(key: string): OriginalEntry | undefined {
