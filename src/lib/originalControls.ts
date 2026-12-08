@@ -675,7 +675,7 @@ export const ORIGINALS: OriginalEntry[] = [
   {
     key: "ripple-displacement-slider",
     name: "Ripple Displacement Slider",
-    category: "Sliders",
+    category: "Hover",
     blurb: "A full-frame image slider that blends each slide through a radial ripple displacement shader.",
     features: [
       "GPU-powered WebGL displacement and crossfade transitions",
@@ -728,6 +728,18 @@ export const ORIGINALS: OriginalEntry[] = [
     controls: [
       { key: "variant", label: "Presentation", type: "select", default: "feature", options: [{ label: "Feature", value: "feature" }, { label: "Original", value: "original" }], description: "Choose the full feature layout or the archive presentation." },
     ],
+  },
+  {
+    key: "webgl-fluid",
+    name: "WebGL Fluid Gallery",
+    category: "Galleries",
+    blurb: "A five-image gallery with pointer-driven fluid ripples, depth distortion, and chromatic shifts rendered in WebGL.",
+    features: [
+      "Three.js shader distortion responds to pointer movement over each image",
+      "Clicking an image triggers a fluid ripple burst",
+      "Responsive gallery layout with a mobile-friendly stacked view",
+    ],
+    controls: [],
   },
   {
     key: "poppr-menu",

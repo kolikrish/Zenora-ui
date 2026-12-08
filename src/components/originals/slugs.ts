@@ -34,6 +34,7 @@ export const ORIGINAL_SLUGS: ReadonlySet<string> = new Set([
   "still-work",
   "scroll-animation",
   "smoke-fluid",
+  "webgl-fluid",
   "poppr-menu",
   "smudge-revealer",
 ]);

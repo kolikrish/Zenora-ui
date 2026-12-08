@@ -39,7 +39,7 @@ const SECTION_DEFS: SectionDef[] = [
     id: "galleries",
     title: "Galleries & 3D",
     description: "Immersive 3D environments and interactive image galleries.",
-    match: (_slug, cat) => cat === "Galleries" || cat === "Gallery",
+    match: (_slug, cat) => ["Galleries", "Gallery", "3D & WebGL"].includes(cat),
   },
   {
     id: "transitions",
