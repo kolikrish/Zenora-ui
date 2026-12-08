@@ -111,7 +111,7 @@ export default function OriginalDetailView({
   const original = getOriginal(entry.slug);
   const Comp = ORIGINAL_COMPONENTS[entry.slug];
   const isScrollAnimation = entry.slug === "scroll-animation";
-  const hasInternalScroll = isScrollAnimation || entry.slug === "scroll-image-gallery";
+  const hasInternalScroll = isScrollAnimation || entry.slug === "scroll-image-gallery" || entry.slug === "projects-scroll";
   const schema = original?.controls ?? [];
 
   const [params, setParams] = useState<Params>(() => getOriginalDefaults(entry.slug));

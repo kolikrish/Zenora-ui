@@ -756,6 +756,21 @@ export const ORIGINALS: OriginalEntry[] = [
     ],
   },
   {
+    key: "projects-scroll",
+    name: "Projects Scroll",
+    category: "Gallery",
+    blurb: "A responsive project grid whose rows expand horizontally as you scroll through the section.",
+    features: [
+      "Rows widen progressively through the scroll area",
+      "Project cards adapt to desktop and mobile layouts",
+      "Supports custom project names, dates, and images",
+    ],
+    controls: [
+      { key: "rows", label: "Rows", type: "slider", default: 10, min: 1, max: 10, step: 1, description: "Number of rows in the project grid." },
+      { key: "projectsPerRow", label: "Projects per Row", type: "slider", default: 9, min: 1, max: 12, step: 1, description: "Number of project cards in each row." },
+    ],
+  },
+  {
     key: "poppr-menu",
     name: "Poppr Menu",
     category: "Navigation",

@@ -43,6 +43,7 @@ const PopprMenu = dynamic(() => import("./poppr-menu/PopprMenu").then(m => m.Pop
 const SmudgeRevealer = dynamic(() => import("./smudgeRevealer/SmudgeRevealer").then(m => m.SmudgeRevealer));
 const WebGLGallery = dynamic(() => import("./webgl-fluid/WebGLGallery"));
 const ScrollImageGallery = dynamic(() => import("./ScrollImageGallery"));
+const Projects = dynamic(() => import("./Projects"));
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export const ORIGINAL_COMPONENTS: Record<string, React.ComponentType<any>> = {
@@ -82,6 +83,7 @@ export const ORIGINAL_COMPONENTS: Record<string, React.ComponentType<any>> = {
   "smudge-revealer": SmudgeRevealer,
   "webgl-fluid": WebGLGallery,
   "scroll-image-gallery": ScrollImageGallery,
+  "projects-scroll": Projects,
 };
 
 /**
@@ -112,4 +114,5 @@ export const ORIGINAL_LOADERS: Record<string, () => Promise<unknown>> = {
   "smudge-revealer": () => import("./smudgeRevealer/SmudgeRevealer"),
   "webgl-fluid": () => import("./webgl-fluid/WebGLGallery"),
   "scroll-image-gallery": () => import("./ScrollImageGallery"),
+  "projects-scroll": () => import("./Projects"),
 };

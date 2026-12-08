@@ -129,6 +129,8 @@ export default function MediaPreview({
       ? { pin: false }
       : entry.slug === "scroll-image-gallery"
         ? { preview: true }
+        : entry.slug === "projects-scroll"
+          ? { preview: true, rows: 2, projectsPerRow: 4 }
         : {};
 
   const node = Comp && visible && (

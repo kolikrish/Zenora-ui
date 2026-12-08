@@ -38,6 +38,7 @@ export const ORIGINAL_SOURCE_FILES: Record<string, string> = {
   "smudge-revealer": "smudgeRevealer/SmudgeRevealer",
   "webgl-fluid": "webgl-fluid/WebGLGallery",
   "scroll-image-gallery": "ScrollImageGallery",
+  "projects-scroll": "Projects",
 };
 
 export function sourceFileFor(slug: string): string | undefined {
