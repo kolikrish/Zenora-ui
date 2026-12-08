@@ -40,6 +40,7 @@ export const ORIGINAL_SOURCE_FILES: Record<string, string> = {
   "scroll-image-gallery": "ScrollImageGallery",
   "projects-scroll": "Projects",
   "sticky-cards": "sticky-cards/StickyCards",
+  spotlight: "spotlight/GuidedSpotlight",
 };
 
 export function sourceFileFor(slug: string): string | undefined {

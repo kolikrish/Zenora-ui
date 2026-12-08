@@ -133,6 +133,8 @@ export default function MediaPreview({
           ? { preview: true, rows: 2, projectsPerRow: 4 }
           : entry.slug === "sticky-cards"
             ? { preview: true }
+            : entry.slug === "spotlight"
+              ? { preview: true }
         : {};
 
   const node = Comp && visible && (

@@ -787,6 +787,21 @@ export const ORIGINALS: OriginalEntry[] = [
     ],
   },
   {
+    key: "spotlight",
+    name: "Guided Spotlight",
+    category: "Hover",
+    blurb: "A pointer-guided spotlight reveals content through a dark veil while a Lottie trail follows the cursor.",
+    features: [
+      "Soft radial mask follows pointer movement with easing",
+      "Lottie fire trail follows the spotlight center",
+      "Adjustable reveal radius and pointer smoothing",
+    ],
+    controls: [
+      { key: "radius", label: "Spotlight Radius", type: "slider", default: 220, min: 100, max: 420, step: 10, description: "Size of the clear area around the pointer." },
+      { key: "easing", label: "Trail Easing", type: "slider", default: 0.1, min: 0.02, max: 0.25, step: 0.01, description: "How quickly the spotlight and fire trail follow the pointer." },
+    ],
+  },
+  {
     key: "poppr-menu",
     name: "Poppr Menu",
     category: "Navigation",

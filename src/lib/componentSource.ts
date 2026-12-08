@@ -164,7 +164,7 @@ export async function getComponentSource(slug: string): Promise<ComponentSource 
       for (const ent of entries) {
         if (!ent.isFile()) continue;
         if (ent.name.startsWith(".")) continue;
-        if (!/\.(tsx?|jsx?|css)$/i.test(ent.name)) continue;
+        if (!/\.(tsx?|jsx?|css|json)$/i.test(ent.name)) continue;
 
         // eslint-disable-next-line @typescript-eslint/no-explicit-any
         const parentDir = (ent as any).parentPath ?? (ent as any).path ?? componentDir;
