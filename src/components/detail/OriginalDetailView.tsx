@@ -111,6 +111,7 @@ export default function OriginalDetailView({
   const original = getOriginal(entry.slug);
   const Comp = ORIGINAL_COMPONENTS[entry.slug];
   const isScrollAnimation = entry.slug === "scroll-animation";
+  const hasInternalScroll = isScrollAnimation || entry.slug === "scroll-image-gallery";
   const schema = original?.controls ?? [];
 
   const [params, setParams] = useState<Params>(() => getOriginalDefaults(entry.slug));
@@ -299,7 +300,7 @@ export default function OriginalDetailView({
                   {/* Its own boundary, so the page around it never blanks while the
                     component's code is loading. */}
                   <Suspense fallback={null}>
-                    {isScrollAnimation ? (
+                    {hasInternalScroll ? (
                       <div data-shell-scroll className="absolute inset-0 overflow-y-auto no-scrollbar">
                         <Comp key={replayKey} {...params} />
                       </div>

@@ -37,6 +37,7 @@ export const ORIGINAL_SOURCE_FILES: Record<string, string> = {
   "poppr-menu": "poppr-menu/PopprMenu",
   "smudge-revealer": "smudgeRevealer/SmudgeRevealer",
   "webgl-fluid": "webgl-fluid/WebGLGallery",
+  "scroll-image-gallery": "ScrollImageGallery",
 };
 
 export function sourceFileFor(slug: string): string | undefined {

@@ -742,6 +742,20 @@ export const ORIGINALS: OriginalEntry[] = [
     controls: [],
   },
   {
+    key: "scroll-image-gallery",
+    name: "Scroll Image Gallery",
+    category: "Galleries",
+    blurb: "A scroll-stepped image gallery that transitions between images with a WebGL displacement shader.",
+    features: [
+      "Full-screen image transitions follow scroll progress",
+      "Three.js displacement shader with chromatic edge shifts",
+      "Preview frame scrolls independently of the surrounding page",
+    ],
+    controls: [
+      { key: "strength", label: "Transition Strength", type: "slider", default: 0.8, min: 0.1, max: 1.5, step: 0.1, description: "How strongly the displacement map warps each transition." },
+    ],
+  },
+  {
     key: "poppr-menu",
     name: "Poppr Menu",
     category: "Navigation",

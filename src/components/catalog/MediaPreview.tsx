@@ -124,7 +124,12 @@ export default function MediaPreview({
 
   const stillSrc = STILL_PREVIEWS[entry.slug];
   const Comp = stillSrc ? undefined : ORIGINAL_COMPONENTS[entry.slug];
-  const previewOverrides = entry.slug === "scroll-animation" ? { pin: false } : {};
+  const previewOverrides =
+    entry.slug === "scroll-animation"
+      ? { pin: false }
+      : entry.slug === "scroll-image-gallery"
+        ? { preview: true }
+        : {};
 
   const node = Comp && visible && (
     <Suspense fallback={null}>
