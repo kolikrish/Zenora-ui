@@ -838,6 +838,18 @@ export const ORIGINALS: OriginalEntry[] = [
     ],
   },
   {
+    key: "follow-art-scroll",
+    name: "Follow Art Scroll",
+    category: "Gallery",
+    blurb: "An editorial sequence of overlapping full-screen panels that rotate upright as you scroll through the story.",
+    features: [
+      "Scroll-scrubbed panel rotation reveals each section",
+      "Pinned panels create a layered, continuous sequence",
+      "Sections support custom copy, image placement, and colors",
+    ],
+    controls: [],
+  },
+  {
     key: "poppr-menu",
     name: "Poppr Menu",
     category: "Navigation",

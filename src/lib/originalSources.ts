@@ -43,6 +43,7 @@ export const ORIGINAL_SOURCE_FILES: Record<string, string> = {
   spotlight: "spotlight/GuidedSpotlight",
   "block-reveal-transition": "BlockRevealTransition",
   "block-text": "BlockText",
+  "follow-art-scroll": "FollowArtScroll",
 };
 
 export function sourceFileFor(slug: string): string | undefined {

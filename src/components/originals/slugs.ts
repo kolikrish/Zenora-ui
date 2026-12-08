@@ -41,6 +41,7 @@ export const ORIGINAL_SLUGS: ReadonlySet<string> = new Set([
   "spotlight",
   "block-reveal-transition",
   "block-text",
+  "follow-art-scroll",
   "poppr-menu",
   "smudge-revealer",
 ]);
