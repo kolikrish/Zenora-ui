@@ -39,6 +39,7 @@ export const ORIGINAL_SOURCE_FILES: Record<string, string> = {
   "webgl-fluid": "webgl-fluid/WebGLGallery",
   "scroll-image-gallery": "ScrollImageGallery",
   "projects-scroll": "Projects",
+  "sticky-cards": "sticky-cards/StickyCards",
 };
 
 export function sourceFileFor(slug: string): string | undefined {

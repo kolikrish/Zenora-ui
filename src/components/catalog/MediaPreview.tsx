@@ -131,6 +131,8 @@ export default function MediaPreview({
         ? { preview: true }
         : entry.slug === "projects-scroll"
           ? { preview: true, rows: 2, projectsPerRow: 4 }
+          : entry.slug === "sticky-cards"
+            ? { preview: true }
         : {};
 
   const node = Comp && visible && (

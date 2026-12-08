@@ -37,6 +37,7 @@ export const ORIGINAL_SLUGS: ReadonlySet<string> = new Set([
   "webgl-fluid",
   "scroll-image-gallery",
   "projects-scroll",
+  "sticky-cards",
   "poppr-menu",
   "smudge-revealer",
 ]);

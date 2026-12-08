@@ -771,6 +771,22 @@ export const ORIGINALS: OriginalEntry[] = [
     ],
   },
   {
+    key: "sticky-cards",
+    name: "Sticky Cards",
+    category: "Animations",
+    blurb: "A scroll-pinned stack of story cards that peel away one by one as you move through the sequence.",
+    features: [
+      "ScrollTrigger pins the card stack during the sequence",
+      "Cards scale and rotate as each one leaves the stack",
+      "Configurable scroll distance and stack spacing",
+    ],
+    controls: [
+      { key: "scrollLength", label: "Scroll Length", type: "slider", default: 8, min: 3, max: 12, step: 1, description: "Scroll viewport lengths used for the sequence." },
+      { key: "cardYOffset", label: "Stack Offset", type: "slider", default: 5, min: 2, max: 12, step: 1, description: "Vertical spacing between stacked cards." },
+      { key: "cardScaleStep", label: "Scale Step", type: "slider", default: 0.075, min: 0.02, max: 0.15, step: 0.005, description: "Scale change between each stacked card." },
+    ],
+  },
+  {
     key: "poppr-menu",
     name: "Poppr Menu",
     category: "Navigation",

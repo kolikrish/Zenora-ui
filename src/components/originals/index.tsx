@@ -44,6 +44,7 @@ const SmudgeRevealer = dynamic(() => import("./smudgeRevealer/SmudgeRevealer").t
 const WebGLGallery = dynamic(() => import("./webgl-fluid/WebGLGallery"));
 const ScrollImageGallery = dynamic(() => import("./ScrollImageGallery"));
 const Projects = dynamic(() => import("./Projects"));
+const StickyCards = dynamic(() => import("./sticky-cards/StickyCards"));
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export const ORIGINAL_COMPONENTS: Record<string, React.ComponentType<any>> = {
@@ -84,6 +85,7 @@ export const ORIGINAL_COMPONENTS: Record<string, React.ComponentType<any>> = {
   "webgl-fluid": WebGLGallery,
   "scroll-image-gallery": ScrollImageGallery,
   "projects-scroll": Projects,
+  "sticky-cards": StickyCards,
 };
 
 /**
@@ -115,4 +117,5 @@ export const ORIGINAL_LOADERS: Record<string, () => Promise<unknown>> = {
   "webgl-fluid": () => import("./webgl-fluid/WebGLGallery"),
   "scroll-image-gallery": () => import("./ScrollImageGallery"),
   "projects-scroll": () => import("./Projects"),
+  "sticky-cards": () => import("./sticky-cards/StickyCards"),
 };
