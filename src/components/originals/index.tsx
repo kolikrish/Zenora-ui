@@ -47,6 +47,7 @@ const Projects = dynamic(() => import("./Projects"));
 const StickyCards = dynamic(() => import("./sticky-cards/StickyCards"));
 const GuidedSpotlight = dynamic(() => import("./spotlight/GuidedSpotlight"));
 const BlockRevealTransition = dynamic(() => import("./BlockRevealTransition"));
+const BlockText = dynamic(() => import("./BlockText"));
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export const ORIGINAL_COMPONENTS: Record<string, React.ComponentType<any>> = {
@@ -90,6 +91,7 @@ export const ORIGINAL_COMPONENTS: Record<string, React.ComponentType<any>> = {
   "sticky-cards": StickyCards,
   spotlight: GuidedSpotlight,
   "block-reveal-transition": BlockRevealTransition,
+  "block-text": BlockText,
 };
 
 /**
@@ -124,4 +126,5 @@ export const ORIGINAL_LOADERS: Record<string, () => Promise<unknown>> = {
   "sticky-cards": () => import("./sticky-cards/StickyCards"),
   spotlight: () => import("./spotlight/GuidedSpotlight"),
   "block-reveal-transition": () => import("./BlockRevealTransition"),
+  "block-text": () => import("./BlockText"),
 };

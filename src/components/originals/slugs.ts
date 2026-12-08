@@ -40,6 +40,7 @@ export const ORIGINAL_SLUGS: ReadonlySet<string> = new Set([
   "sticky-cards",
   "spotlight",
   "block-reveal-transition",
+  "block-text",
   "poppr-menu",
   "smudge-revealer",
 ]);

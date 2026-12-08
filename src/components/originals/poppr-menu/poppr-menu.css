@@ -50,6 +50,18 @@
 }
 
 .poppr-menu__brand img { display: block; width: 100%; height: auto; }
+.poppr-menu__wordmark {
+  display: inline-flex;
+  align-items: center;
+  color: var(--poppr-menu-text);
+  font-family: inherit;
+  font-size: clamp(1.25rem, 2vw, 1.75rem);
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  line-height: 1;
+  text-transform: none;
+}
+.poppr-menu.is-open .poppr-menu__nav .poppr-menu__brand { visibility: hidden; opacity: 0; }
 
 .poppr-menu__hero {
   position: absolute;

@@ -5,9 +5,6 @@ import gsap from "gsap";
 import SplitType from "split-type";
 import "./poppr-menu.css";
 
-const navLogoUrl = "/poppr-menu/nav-logo.svg";
-const menuLogoUrl = "/poppr-menu/menu-logo.svg";
-
 export interface PopprMenuLink {
   label: string;
   href: string;
@@ -166,14 +163,14 @@ export function PopprMenu({
     "--poppr-menu-text": textColor,
   } as CSSProperties;
 
-  const navBrand = logo ?? (
+  const defaultBrand = logoSrc ? (
     // eslint-disable-next-line @next/next/no-img-element -- Accepts user-provided logos without Next image config.
-    <img src={logoSrc ?? navLogoUrl} alt={logoAlt} />
+    <img src={logoSrc} alt={logoAlt} />
+  ) : (
+    <span className="poppr-menu__wordmark" aria-hidden="true">Poppr</span>
   );
-  const panelBrand = logo ?? (
-    // eslint-disable-next-line @next/next/no-img-element -- Accepts user-provided logos without Next image config.
-    <img src={logoSrc ?? menuLogoUrl} alt={logoAlt} />
-  );
+  const navBrand = logo ?? defaultBrand;
+  const panelBrand = logo ?? defaultBrand;
   const defaultContact = <>
     <p>Get in touch</p>
     <h3><a href="mailto:studio@clikd.co">studio@clikd.co</a></h3>

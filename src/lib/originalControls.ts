@@ -419,7 +419,7 @@ export const ORIGINALS: OriginalEntry[] = [
   {
     key: "luma-login-card",
     name: "Luma Login Card",
-    category: "Forms",
+    category: "Other",
     blurb: "A frosted sign-in card over a full-bleed video, with the same clip playing undimmed inside the card and a submit button ringed by a conic gradient that spins under the cursor.",
     features: [
       "The background clip and the card's left panel are the same video, one dimmed behind a blur and one at full strength, so the card reads as a window cut through the backdrop",
@@ -817,6 +817,24 @@ export const ORIGINALS: OriginalEntry[] = [
       { key: "stagger", label: "Stagger", type: "slider", default: 0.5, min: 0, max: 1.5, step: 0.1, description: "Total time spread across the randomized tile animation." },
       { key: "blockDuration", label: "Block Duration", type: "slider", default: 0.05, min: 0.02, max: 0.2, step: 0.01, description: "Fade time for each individual tile." },
       { key: "initialDelay", label: "Initial Delay", type: "slider", default: 0.3, min: 0, max: 1, step: 0.1, description: "Delay before the initial reveal begins." },
+    ],
+  },
+  {
+    key: "block-text",
+    name: "Block Text Reveal",
+    category: "Typography",
+    blurb: "Text lines appear one by one as animated color blocks sweep across them.",
+    features: [
+      "SplitText reveals each rendered line independently",
+      "ScrollTrigger can start reveals when text enters view",
+      "Block color, timing, and line stagger are adjustable",
+    ],
+    controls: [
+      { key: "animateOnScroll", label: "Animate on Scroll", type: "toggle", default: true, description: "Start each line reveal when the text enters the viewport." },
+      { key: "delay", label: "Initial Delay", type: "slider", default: 0, min: 0, max: 1, step: 0.1, description: "Delay before the first line begins." },
+      { key: "blockColor", label: "Block Color", type: "color", default: "#666BFF", description: "Color of each line's reveal block." },
+      { key: "stagger", label: "Line Stagger", type: "slider", default: 0.15, min: 0, max: 0.6, step: 0.05, description: "Delay between each line's animation." },
+      { key: "duration", label: "Block Duration", type: "slider", default: 0.75, min: 0.2, max: 1.5, step: 0.05, description: "Duration of each block pass." },
     ],
   },
   {
