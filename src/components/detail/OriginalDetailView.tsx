@@ -302,10 +302,18 @@ export default function OriginalDetailView({
                   <Suspense fallback={null}>
                     {hasInternalScroll ? (
                       <div data-shell-scroll className="absolute inset-0 overflow-y-auto no-scrollbar">
-                        <Comp key={replayKey} {...params} />
+                        <Comp
+                          key={replayKey}
+                          {...params}
+                          {...(entry.slug === "block-reveal-transition" ? { preview: true } : {})}
+                        />
                       </div>
                     ) : (
-                      <Comp key={replayKey} {...params} />
+                      <Comp
+                        key={replayKey}
+                        {...params}
+                        {...(entry.slug === "block-reveal-transition" ? { preview: true } : {})}
+                      />
                     )}
                   </Suspense>
                 </DesktopFrame>

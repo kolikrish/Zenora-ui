@@ -41,6 +41,7 @@ export const ORIGINAL_SOURCE_FILES: Record<string, string> = {
   "projects-scroll": "Projects",
   "sticky-cards": "sticky-cards/StickyCards",
   spotlight: "spotlight/GuidedSpotlight",
+  "block-reveal-transition": "BlockRevealTransition",
 };
 
 export function sourceFileFor(slug: string): string | undefined {

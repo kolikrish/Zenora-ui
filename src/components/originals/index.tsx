@@ -46,6 +46,7 @@ const ScrollImageGallery = dynamic(() => import("./ScrollImageGallery"));
 const Projects = dynamic(() => import("./Projects"));
 const StickyCards = dynamic(() => import("./sticky-cards/StickyCards"));
 const GuidedSpotlight = dynamic(() => import("./spotlight/GuidedSpotlight"));
+const BlockRevealTransition = dynamic(() => import("./BlockRevealTransition"));
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export const ORIGINAL_COMPONENTS: Record<string, React.ComponentType<any>> = {
@@ -88,6 +89,7 @@ export const ORIGINAL_COMPONENTS: Record<string, React.ComponentType<any>> = {
   "projects-scroll": Projects,
   "sticky-cards": StickyCards,
   spotlight: GuidedSpotlight,
+  "block-reveal-transition": BlockRevealTransition,
 };
 
 /**
@@ -121,4 +123,5 @@ export const ORIGINAL_LOADERS: Record<string, () => Promise<unknown>> = {
   "projects-scroll": () => import("./Projects"),
   "sticky-cards": () => import("./sticky-cards/StickyCards"),
   spotlight: () => import("./spotlight/GuidedSpotlight"),
+  "block-reveal-transition": () => import("./BlockRevealTransition"),
 };

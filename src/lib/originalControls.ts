@@ -802,6 +802,24 @@ export const ORIGINALS: OriginalEntry[] = [
     ],
   },
   {
+    key: "block-reveal-transition",
+    name: "Block Reveal Transition",
+    category: "Transitions",
+    blurb: "A randomized grid of blocks covers and reveals the next scene with an accessible transition overlay.",
+    features: [
+      "Randomized block stagger creates a mosaic reveal",
+      "Imperative play method supports route or content changes while covered",
+      "Overlay color, block size, and transition timing are configurable",
+    ],
+    controls: [
+      { key: "blockSize", label: "Block Size", type: "slider", default: 60, min: 24, max: 120, step: 4, description: "Width and height of each reveal tile in pixels." },
+      { key: "color", label: "Overlay Color", type: "color", default: "#09090b", description: "Fill color of the reveal blocks." },
+      { key: "stagger", label: "Stagger", type: "slider", default: 0.5, min: 0, max: 1.5, step: 0.1, description: "Total time spread across the randomized tile animation." },
+      { key: "blockDuration", label: "Block Duration", type: "slider", default: 0.05, min: 0.02, max: 0.2, step: 0.01, description: "Fade time for each individual tile." },
+      { key: "initialDelay", label: "Initial Delay", type: "slider", default: 0.3, min: 0, max: 1, step: 0.1, description: "Delay before the initial reveal begins." },
+    ],
+  },
+  {
     key: "poppr-menu",
     name: "Poppr Menu",
     category: "Navigation",

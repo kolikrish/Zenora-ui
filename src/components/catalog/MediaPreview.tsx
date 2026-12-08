@@ -135,6 +135,8 @@ export default function MediaPreview({
             ? { preview: true }
             : entry.slug === "spotlight"
               ? { preview: true }
+              : entry.slug === "block-reveal-transition"
+                ? { preview: true }
         : {};
 
   const node = Comp && visible && (
