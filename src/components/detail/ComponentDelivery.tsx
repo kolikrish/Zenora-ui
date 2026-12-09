@@ -16,6 +16,7 @@ function CopyButton({ text, label = "Copy" }: { text: string; label?: string }) 
   const [copied, setCopied] = useState(false);
   return (
     <button
+      type="button"
       onClick={async () => {
         try {
           await navigator.clipboard.writeText(text);
@@ -23,19 +24,23 @@ function CopyButton({ text, label = "Copy" }: { text: string; label?: string }) 
           setTimeout(() => setCopied(false), 1500);
         } catch {}
       }}
-      className="flex items-center gap-1.5 text-xs border border-border rounded-pills px-2.5 py-1.5 text-pearl hover:border-pearl/40 shrink-0 transition-colors"
+      className={`flex items-center gap-1 text-[11px] font-normal border rounded-md px-2 py-1 shrink-0 transition-colors cursor-pointer ${
+        copied
+          ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-300"
+          : "border-white/10 bg-white/[0.04] text-white/65 hover:text-white hover:border-white/25"
+      }`}
     >
-      {copied ? <Check size={13} /> : <Copy size={13} />}
-      {copied ? "Copied" : label}
+      {copied ? <Check size={11} /> : <Copy size={11} />}
+      <span>{copied ? "Copied" : label}</span>
     </button>
   );
 }
 
 function CommandRow({ command }: { command: string }) {
   return (
-    <div className="flex items-center gap-2 bg-panel border border-border-soft rounded-small px-3 py-2">
-      <Terminal size={12} className="text-muted shrink-0" />
-      <code className="flex-1 min-w-0 text-xs font-mono text-pearl overflow-x-auto whitespace-pre no-scrollbar">
+    <div className="flex items-center gap-2 bg-[#0d0f14] border border-white/[0.08] rounded-lg px-2.5 py-1.5">
+      <Terminal size={11} className="text-[#8286FF]/80 shrink-0" />
+      <code className="flex-1 min-w-0 text-[11px] font-mono font-normal text-white/80 overflow-x-auto whitespace-pre no-scrollbar">
         {command}
       </code>
       <CopyButton text={command} />
@@ -63,16 +68,21 @@ export default function ComponentDelivery({ slug }: { slug: string }) {
   const deps = meta?.dependencies ?? [];
 
   return (
-    <div className="border border-border rounded-cards p-5 mb-10">
-      <div className="flex items-center justify-between mb-1">
-        <h3 className="text-sm font-semibold text-chalk">Get this component</h3>
-        <div className="flex items-center gap-1 bg-panel border border-border rounded-pills p-0.5">
+    <div className="rounded-xl border border-white/[0.08] bg-white/[0.025] p-4 mb-5">
+      <div className="flex items-center justify-between mb-2.5">
+        <h3 className="text-xs font-medium text-white/90 tracking-tight">
+          Get this component
+        </h3>
+        <div className="flex items-center gap-0.5 bg-black/50 border border-white/[0.08] rounded-lg p-0.5">
           {(["cli", "manual"] as const).map((t) => (
             <button
               key={t}
+              type="button"
               onClick={() => setTab(t)}
-              className={`px-2.5 py-1 rounded-pills text-xs font-medium transition-colors ${
-                tab === t ? "bg-slate text-chalk" : "text-muted hover:text-pearl"
+              className={`px-2.5 py-0.5 rounded-md text-[11px] font-normal transition-colors cursor-pointer ${
+                tab === t
+                  ? "bg-white/12 text-white"
+                  : "text-white/45 hover:text-white/75"
               }`}
             >
               {t === "cli" ? "CLI" : "Manual"}
@@ -82,43 +92,54 @@ export default function ComponentDelivery({ slug }: { slug: string }) {
       </div>
 
       {tab === "cli" ? (
-        <div className="space-y-2">
-          <p className="text-xs text-muted mb-3">
-            Copies the component{meta && meta.files && meta.files.length > 1 ? ` (${meta.files.length} files)` : ""} into your project, installs what it needs, and pulls down its
-            images. Nothing to download by hand.
+        <div className="space-y-2.5">
+          <p className="text-[11.5px] font-light leading-relaxed text-white/55">
+            Copies the component
+            {meta && meta.files && meta.files.length > 1
+              ? ` (${meta.files.length} files)`
+              : ""}{" "}
+            into your project, installs its dependencies, and pulls down required assets.
           </p>
           <CommandRow command={`npx zenora-ui-registry@latest add ${slug}`} />
-          <p className="text-[11px] text-muted pt-0.5">
-            Writes to <code className="font-mono text-pearl">components/zenora-ui/</code> by default;
-            override with <code className="font-mono text-pearl">--dir</code>. The file is yours to
-            edit; there is no package to keep in sync.
+          <p className="text-[10.5px] font-light leading-relaxed text-white/40 pt-0.5">
+            Writes to{" "}
+            <code className="font-mono text-white/65">components/zenora-ui/</code> by
+            default; override with{" "}
+            <code className="font-mono text-white/65">--dir</code>.
           </p>
         </div>
       ) : (
-        <div className="space-y-2">
+        <div className="space-y-2.5">
           {meta && meta.files && meta.files.length > 1 ? (
-            <div className="mb-3 space-y-2">
-              <p className="text-xs text-muted">
-                This component consists of {meta.files.length} files. Take each file below into your project:
+            <div className="space-y-2">
+              <p className="text-[11.5px] font-light text-white/55">
+                This component consists of {meta.files.length} files. Copy each file below into your project:
               </p>
               <div className="space-y-1.5">
                 {meta.files.map((file) => {
                   const displayName = file.name.split("/").pop() ?? file.name;
                   return (
-                    <div key={file.name} className="flex items-center justify-between gap-2 p-2 rounded-lg bg-panel border border-border-soft text-xs">
-                      <span className="font-mono text-pearl truncate">
+                    <div
+                      key={file.name}
+                      className="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg bg-[#0d0f14] border border-white/[0.07] text-[11px]"
+                    >
+                      <span className="font-mono font-normal text-white/75 truncate">
                         {file.name}
-                        {file.isEntry && <span className="ml-2 text-[10px] text-muted border border-border px-1 rounded">entry</span>}
+                        {file.isEntry && (
+                          <span className="ml-2 text-[9px] text-white/45 border border-white/10 px-1 py-0.2 rounded">
+                            entry
+                          </span>
+                        )}
                       </span>
-                      <div className="flex items-center gap-1.5 shrink-0">
+                      <div className="flex items-center gap-1 shrink-0">
                         <CopyButton text={file.code} label="Copy" />
                         <a
                           href={`/api/components/${slug}?format=file&file=${encodeURIComponent(displayName)}`}
                           download
-                          className="p-1.5 rounded-pills border border-border hover:border-pearl/40 text-pearl transition-colors"
+                          className="p-1 rounded-md border border-white/10 bg-white/[0.03] hover:border-white/25 text-white/65 hover:text-white transition-colors"
                           title={`Download ${displayName}`}
                         >
-                          <Download size={13} />
+                          <Download size={12} />
                         </a>
                       </div>
                     </div>
@@ -127,54 +148,52 @@ export default function ComponentDelivery({ slug }: { slug: string }) {
               </div>
             </div>
           ) : (
-            <div className="flex items-center gap-2 mb-3">
-              <p className="text-xs text-muted flex-1">
-                Take the file directly
-                {meta ? `: ${meta.fileName}` : ""}. It is one self-contained React + TypeScript file.
+            <div className="flex items-center gap-2">
+              <p className="text-[11.5px] font-light text-white/55 flex-1 leading-relaxed">
+                Copy{meta ? ` ${meta.fileName}` : " the file"} directly — self-contained React + TS.
               </p>
-              {meta && <CopyButton text={meta.code} label="Copy source" />}
+              {meta && <CopyButton text={meta.code} label="Copy" />}
               <a
                 href={`/api/components/${slug}?format=file`}
                 download
-                className="flex items-center gap-1.5 text-xs bg-chalk text-void rounded-pills px-2.5 py-1.5 font-medium hover:bg-pearl transition-colors shrink-0"
+                className="flex items-center gap-1 text-[11px] bg-white text-black rounded-md px-2.5 py-1 font-medium hover:bg-white/90 transition-colors shrink-0"
               >
-                <Download size={13} />
-                Download
+                <Download size={11} />
+                <span>Download</span>
               </a>
             </div>
           )}
 
           {deps.length > 0 && (
-            <>
-              <div className="text-xs text-muted">
-                Then install the packages it imports
-                <span className="text-muted/70"> (peer dependencies, not Zenora UI itself)</span>
+            <div className="pt-1 space-y-1.5">
+              <div className="text-[11px] font-light text-white/50">
+                Install peer dependencies:
               </div>
               <CommandRow command={`npm install ${deps.join(" ")}`} />
-            </>
+            </div>
           )}
           {meta && deps.length === 0 && (
-            <div className="text-xs text-muted">No external packages required.</div>
+            <div className="text-[11px] font-light text-white/45">
+              No external packages required.
+            </div>
           )}
 
           {meta && meta.assets.length > 0 && (
             <div className="pt-1">
-              <div className="text-xs text-muted mb-1.5">
-                Static assets to copy into <code className="font-mono text-pearl">public/</code>
+              <div className="text-[11px] font-light text-white/50 mb-1.5">
+                Static assets to place in{" "}
+                <code className="font-mono text-white/70">public/</code>
               </div>
               <div className="flex flex-wrap gap-1.5">
                 {meta.assets.map((a) => (
                   <code
                     key={a}
-                    className="text-[11px] font-mono text-pearl bg-panel border border-border-soft rounded-small px-1.5 py-0.5"
+                    className="text-[10.5px] font-mono text-white/70 bg-[#0d0f14] border border-white/[0.08] rounded px-1.5 py-0.5"
                   >
                     {a}
                   </code>
                 ))}
               </div>
-              <p className="text-[11px] text-muted mt-1.5">
-                Swap these for your own via the image controls above, then update the paths in the file.
-              </p>
             </div>
           )}
         </div>
@@ -182,10 +201,10 @@ export default function ComponentDelivery({ slug }: { slug: string }) {
 
       <Link
         href="/mcp"
-        className="mt-4 pt-3.5 border-t border-border-soft flex items-center gap-1.5 text-xs text-muted hover:text-pearl transition-colors"
+        className="mt-3.5 pt-3 border-t border-white/[0.06] flex items-center gap-1.5 text-[11px] font-light text-white/45 hover:text-white/80 transition-colors"
       >
-        <Plug size={12} className="text-accent" />
-        Or let an AI agent pull it in for you. Set up the MCP server
+        <Plug size={11} className="text-[#8286FF] shrink-0" />
+        <span>Or pull it automatically via the MCP server</span>
       </Link>
     </div>
   );

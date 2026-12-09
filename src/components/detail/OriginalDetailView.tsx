@@ -186,7 +186,7 @@ export default function OriginalDetailView({
           }
         }
       })
-      .catch(() => {})
+      .catch(() => { })
       .finally(() => {
         if (!cancelled) setLoadingCode(false);
       });
@@ -228,7 +228,7 @@ export default function OriginalDetailView({
       await navigator.clipboard.writeText(cliCommand);
       setCopiedCli(true);
       setTimeout(() => setCopiedCli(false), 2000);
-    } catch {}
+    } catch { }
   }
 
   const groupedComponents = useMemo(() => {
@@ -274,7 +274,7 @@ export default function OriginalDetailView({
       await navigator.clipboard.writeText(activeCode);
       setCopiedCode(true);
       setTimeout(() => setCopiedCode(false), 2000);
-    } catch {}
+    } catch { }
   }
 
   function handleReload() {
@@ -314,11 +314,10 @@ export default function OriginalDetailView({
               onClick={() => setTab(tab === "preview" ? "code" : "preview")}
               aria-pressed={tab === "code"}
               aria-label={tab === "preview" ? "Code" : "Preview"}
-              className={`h-8 w-8 flex items-center justify-center rounded-full transition-all cursor-pointer ${
-                tab === "code"
-                  ? "bg-white/15 text-white"
-                  : "text-white/65 hover:text-white hover:bg-white/10"
-              }`}
+              className={`h-8 w-8 flex items-center justify-center rounded-full transition-all cursor-pointer ${tab === "code"
+                ? "bg-white/15 text-white"
+                : "text-white/65 hover:text-white hover:bg-white/10"
+                }`}
             >
               {tab === "preview" ? <Code2 size={15} /> : <Eye size={15} />}
             </button>
@@ -352,11 +351,10 @@ export default function OriginalDetailView({
               }}
               aria-pressed={detailsOpen}
               aria-label="Component details"
-              className={`h-8 w-8 flex items-center justify-center rounded-full transition-all cursor-pointer ${
-                detailsOpen
-                  ? "bg-white/15 text-white"
-                  : "text-white/65 hover:text-white hover:bg-white/10"
-              }`}
+              className={`h-8 w-8 flex items-center justify-center rounded-full transition-all cursor-pointer ${detailsOpen
+                ? "bg-white/15 text-white"
+                : "text-white/65 hover:text-white hover:bg-white/10"
+                }`}
             >
               <PanelRightOpen size={15} />
             </button>
@@ -422,11 +420,10 @@ export default function OriginalDetailView({
                             setCodeView("component");
                             setActiveFileIndex(idx);
                           }}
-                          className={`flex items-center gap-1.5 px-3 py-1 rounded-md text-xs font-mono transition-all shrink-0 cursor-pointer ${
-                            isSelected
-                              ? "bg-white/15 text-white font-medium shadow-sm"
-                              : "text-white/50 hover:text-white/80"
-                          }`}
+                          className={`flex items-center gap-1.5 px-3 py-1 rounded-md text-xs font-mono transition-all shrink-0 cursor-pointer ${isSelected
+                            ? "bg-white/15 text-white font-medium shadow-sm"
+                            : "text-white/50 hover:text-white/80"
+                            }`}
                         >
                           <Code2 size={13} />
                           <span className="truncate max-w-[140px] sm:max-w-none">
@@ -444,11 +441,10 @@ export default function OriginalDetailView({
                     <button
                       type="button"
                       onClick={() => setCodeView("component")}
-                      className={`flex items-center gap-1.5 px-3 py-1 rounded-md text-xs font-mono transition-all cursor-pointer ${
-                        codeView === "component"
-                          ? "bg-white/15 text-white font-medium shadow-sm"
-                          : "text-white/50 hover:text-white/80"
-                      }`}
+                      className={`flex items-center gap-1.5 px-3 py-1 rounded-md text-xs font-mono transition-all cursor-pointer ${codeView === "component"
+                        ? "bg-white/15 text-white font-medium shadow-sm"
+                        : "text-white/50 hover:text-white/80"
+                        }`}
                     >
                       <Code2 size={13} />
                       <span className="truncate max-w-[140px] sm:max-w-none">
@@ -459,11 +455,10 @@ export default function OriginalDetailView({
                   <button
                     type="button"
                     onClick={() => setCodeView("usage")}
-                    className={`flex items-center gap-1.5 px-3 py-1 rounded-md text-xs font-mono transition-all shrink-0 cursor-pointer ${
-                      codeView === "usage"
-                        ? "bg-white/15 text-white font-medium shadow-sm"
-                        : "text-white/50 hover:text-white/80"
-                    }`}
+                    className={`flex items-center gap-1.5 px-3 py-1 rounded-md text-xs font-mono transition-all shrink-0 cursor-pointer ${codeView === "usage"
+                      ? "bg-white/15 text-white font-medium shadow-sm"
+                      : "text-white/50 hover:text-white/80"
+                      }`}
                   >
                     <span>Usage</span>
                   </button>
@@ -527,9 +522,8 @@ export default function OriginalDetailView({
                   <span>{pm}</span>
                   <ChevronDown
                     size={12}
-                    className={`text-white/45 transition-transform ${
-                      pmOpen ? "rotate-180" : ""
-                    }`}
+                    className={`text-white/45 transition-transform ${pmOpen ? "rotate-180" : ""
+                      }`}
                   />
                 </button>
 
@@ -547,11 +541,10 @@ export default function OriginalDetailView({
                           setPm(item.id);
                           setPmOpen(false);
                         }}
-                        className={`w-full px-3 py-1.5 text-left text-xs font-sans transition-colors cursor-pointer ${
-                          pm === item.id
-                            ? "bg-white/12 text-white font-medium"
-                            : "text-white/70 hover:bg-white/10 hover:text-white"
-                        }`}
+                        className={`w-full px-3 py-1.5 text-left text-xs font-sans transition-colors cursor-pointer ${pm === item.id
+                          ? "bg-white/12 text-white font-medium"
+                          : "text-white/70 hover:bg-white/10 hover:text-white"
+                          }`}
                       >
                         {item.id}
                       </button>
@@ -598,11 +591,10 @@ export default function OriginalDetailView({
 
       {/* ── Left Slide-Over Navigation Drawer (only mounts open when toggled) ── */}
       <aside
-        className={`fixed inset-y-0 left-0 z-50 w-[300px] max-w-[85vw] border-r border-white/10 bg-[#0b0b0e]/95 backdrop-blur-2xl transition-[transform,opacity] duration-300 ease-out flex flex-col ${
-          drawerOpen
-            ? "translate-x-0 opacity-100"
-            : "-translate-x-full opacity-0 pointer-events-none"
-        }`}
+        className={`fixed inset-y-0 left-0 z-50 w-[300px] max-w-[85vw] border-r border-white/10 bg-[#0b0b0e]/95 backdrop-blur-2xl transition-[transform,opacity] duration-300 ease-out flex flex-col ${drawerOpen
+          ? "translate-x-0 opacity-100"
+          : "-translate-x-full opacity-0 pointer-events-none"
+          }`}
         aria-hidden={!drawerOpen}
       >
         <div className="flex items-center justify-between gap-2 px-4 py-3.5 border-b border-white/10 shrink-0">
@@ -659,11 +651,10 @@ export default function OriginalDetailView({
                         key={item.slug}
                         href={`/components/${item.slug}`}
                         onClick={() => setDrawerOpen(false)}
-                        className={`px-2.5 py-1.5 rounded-lg text-xs truncate transition-colors ${
-                          active
-                            ? "bg-white/12 text-white font-medium"
-                            : "text-white/70 hover:text-white hover:bg-white/5"
-                        }`}
+                        className={`px-2.5 py-1.5 rounded-lg text-xs truncate transition-colors ${active
+                          ? "bg-white/12 text-white font-medium"
+                          : "text-white/70 hover:text-white hover:bg-white/5"
+                          }`}
                       >
                         {item.name}
                       </Link>
@@ -678,56 +669,75 @@ export default function OriginalDetailView({
 
       {/* ── Right Slide-Over Component Details Drawer ── */}
       <aside
-        className={`fixed top-0 right-0 bottom-0 z-50 w-[420px] max-w-[92vw] border-l border-white/10 bg-[#0b0b0e]/95 backdrop-blur-2xl transition-[transform,opacity] duration-300 ease-out ${
+        className={`fixed top-0 right-0 bottom-0 z-50 w-[480px] sm:w-[500px] max-w-[94vw] border-l border-white/[0.08] bg-[#090a0e]/95 backdrop-blur-2xl transition-[transform,opacity] duration-300 ease-out ${
           detailsOpen
             ? "translate-x-0 opacity-100"
             : "translate-x-full opacity-0 pointer-events-none"
         }`}
         aria-hidden={!detailsOpen}
       >
-        <div className="flex h-full flex-col">
-          <div className="flex items-center gap-2 px-4 py-3.5 border-b border-white/10 shrink-0">
-            <h3 className="text-sm font-semibold text-white truncate">{entry.name}</h3>
-            <span className="text-xs border border-white/10 text-white/70 rounded-pills px-2 py-0.5 shrink-0">
+        <div className="relative flex h-full flex-col overflow-hidden">
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-0 top-0 h-56 bg-[radial-gradient(ellipse_75%_100%_at_50%_0%,rgba(102,107,255,0.09),transparent)]"
+          />
+
+          {/* Drawer Header */}
+          <div className="relative z-10 flex items-center gap-2.5 px-5 py-3.5 border-b border-white/[0.07] shrink-0">
+            <h3 className="text-[13px] font-medium text-white/95 tracking-tight truncate">
+              {entry.name}
+            </h3>
+            <span className="text-[10.5px] font-light border border-white/10 bg-white/[0.04] text-white/65 rounded-full px-2.5 py-0.5 shrink-0">
               {entry.category}
             </span>
             <button
               type="button"
               onClick={() => setDetailsOpen(false)}
               aria-label="Close details panel"
-              className="ml-auto p-1 rounded-pills text-white/60 hover:text-white/90 transition-colors cursor-pointer"
+              className="ml-auto h-7 w-7 flex items-center justify-center rounded-lg text-white/50 hover:text-white hover:bg-white/[0.08] transition-colors cursor-pointer"
             >
-              <X size={15} />
+              <X size={14} />
             </button>
           </div>
-          <div className="flex-1 min-h-0 overflow-y-auto no-scrollbar px-4 py-4 [&_input]:bg-white/5 [&_input]:border-white/10 [&_input]:text-white [&_button]:border-white/10 [&_button]:text-white/80">
-            <div className="flex items-center gap-3 text-xs text-white/50 mb-5">
-              <span className="flex items-center gap-1">
-                <Eye size={13} /> {formatViews(entry.views)} views
-              </span>
-              <span>•</span>
-              <span>{formatViews(entry.copies)} uses</span>
+
+          {/* Drawer Body */}
+          <div className="relative z-10 flex-1 min-h-0 overflow-y-auto no-scrollbar px-5 py-4 space-y-5">
+            {/* Overview: Stats + Blurb */}
+            <div className="space-y-2.5">
+              <div className="flex items-center gap-2 text-[11px] font-light text-white/50 tabular-nums">
+                <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/[0.03] border border-white/[0.07]">
+                  <Eye size={11} className="text-[#8286FF]" />
+                  {formatViews(entry.views)} views
+                </span>
+                <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/[0.03] border border-white/[0.07]">
+                  {formatViews(entry.copies)} uses
+                </span>
+              </div>
+
+              {original?.blurb && (
+                <p className="text-[12px] font-light text-white/65 leading-relaxed">
+                  {original.blurb}
+                </p>
+              )}
             </div>
 
             {/* 1. Get this component */}
             <ComponentDelivery slug={entry.slug} />
 
-            {/* 2. Key Features & Blurb */}
-            {original?.blurb && (
-              <p className="text-sm text-white/70 leading-relaxed mb-6">
-                {original.blurb}
-              </p>
-            )}
+            {/* 2. Key Features */}
             {original?.features && original.features.length > 0 && (
-              <div className="mb-6">
-                <h4 className="text-xs font-semibold tracking-wide text-white/50 mb-3">
-                  KEY FEATURES
+              <div className="rounded-xl border border-white/[0.07] bg-white/[0.02] p-4">
+                <h4 className="text-[10.5px] font-medium uppercase tracking-widest text-white/45 mb-3">
+                  Key Features
                 </h4>
-                <ul className="space-y-2 mb-4">
+                <ul className="space-y-2">
                   {original.features.map((f, i) => (
-                    <li key={i} className="text-sm text-white/70 flex gap-2">
-                      <span className="text-white/40">·</span>
-                      {f}
+                    <li
+                      key={i}
+                      className="text-[11.5px] font-light text-white/65 leading-relaxed flex items-start gap-2.5"
+                    >
+                      <span className="mt-1.5 h-1 w-1 rounded-full bg-[#8286FF]/80 shrink-0" />
+                      <span>{f}</span>
                     </li>
                   ))}
                 </ul>
@@ -735,26 +745,30 @@ export default function OriginalDetailView({
             )}
 
             {/* 3. Props */}
-            <div className="border border-white/10 rounded-cards p-4 mb-6">
-              <div className="flex items-center justify-between mb-4">
-                <h4 className="text-sm font-semibold text-white">Props</h4>
-                <span className="text-xs text-white/50">
+            <div className="rounded-xl border border-white/[0.08] bg-white/[0.02] overflow-hidden mb-4">
+              <div className="flex items-center justify-between px-4 py-2.5 border-b border-white/[0.06] bg-white/[0.02]">
+                <h4 className="text-[10.5px] font-medium uppercase tracking-widest text-white/45">
+                  Props
+                </h4>
+                <span className="text-[11px] font-light text-white/40 tabular-nums">
                   {schema.length} properties
                 </span>
               </div>
-              <div className="flex flex-col divide-y divide-white/10">
+              <div className="flex flex-col divide-y divide-white/[0.06]">
                 {schema.map((c) => (
-                  <div key={c.key} className="py-3 flex flex-col gap-1 text-sm">
-                    <div className="flex items-center gap-2">
-                      <code className="text-accent font-mono text-xs">{c.key}</code>
-                      <span className="text-white/40 text-xs font-mono">
+                  <div key={c.key} className="px-4 py-2.5 flex flex-col gap-1">
+                    <div className="flex items-center flex-wrap gap-1.5">
+                      <code className="text-[#8b90ff] font-mono text-[11.5px] font-normal">
+                        {c.key}
+                      </code>
+                      <span className="text-[10px] font-mono font-light text-white/50 bg-white/[0.04] border border-white/[0.06] rounded px-1.5 py-0.2">
                         {typeLabel(c.type)}
                       </span>
-                      <span className="text-white/40 text-xs font-mono truncate">
-                        {formatDefault(c.default)}
+                      <span className="text-white/35 text-[10.5px] font-mono font-light truncate max-w-[180px]">
+                        = {formatDefault(c.default)}
                       </span>
                     </div>
-                    <span className="text-white/70 text-xs">
+                    <span className="text-white/55 text-[11.5px] font-light leading-relaxed">
                       {c.description ?? c.label}
                     </span>
                   </div>
