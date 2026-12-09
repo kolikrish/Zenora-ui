@@ -12,7 +12,7 @@ const PricingCard = ({
     description, 
     features,
     buttonText,
-    href = "/pro",
+    href = "/docs",
     popular = false,
     delay = 0 
 }: { 
@@ -110,7 +110,7 @@ export function Pricing() {
             price: "19",
             description: "Unlock all premium animated components, interactive kits, and commercial license.",
             buttonText: "Get Pro Access",
-            href: "/pro",
+            href: "/docs",
             popular: true,
             features: [
                 "Everything in Starter",

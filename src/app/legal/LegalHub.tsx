@@ -50,7 +50,7 @@ export function LegalHub() {
     },
     {
       title: "Zenora Pro Terms",
-      href: "/pro",
+      href: "/terms",
       badge: "Coming Soon",
       description: "Preview upcoming Pro tier terms, team seats, commercial scope, and perpetual project rights.",
     },

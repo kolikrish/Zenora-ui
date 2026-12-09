@@ -69,7 +69,7 @@ export const Footer2: React.FC = () => {
             </h2>
 
             <p className="mt-5 max-w-[38ch] text-[#09090b] text-base md:text-lg">
-              Production-ready animated React components, kinetic interactions, and MCP tooling to help you ship richer interfaces.
+              Production-ready animated React components, kinetic interactions and MCP tooling to help you ship richer interfaces.
             </p>
 
             {/* Action Buttons */}
@@ -87,12 +87,12 @@ export const Footer2: React.FC = () => {
                 hoverArrowColor="#666BFF"
               />
 
-              {/* Pro plan button */}
+              {/* Documentation button */}
               <a
-                href="/pro"
+                href="/docs"
                 className="rounded-full border border-black/20 px-6 py-3 text-sm font-medium text-[#09090b] hover:text-black hover:border-black/50 transition-colors"
               >
-                Explore Pro
+                Documentation
               </a>
             </div>
           </div>
