@@ -146,6 +146,7 @@ export default function ComponentActions({
           {open && (
             <div
               role="menu"
+              onPointerDown={(e) => e.stopPropagation()}
               className="absolute right-0 top-full mt-3 w-60 z-50 rounded-2xl border border-white/12 bg-[#0d0d11]/95 backdrop-blur-2xl shadow-[0_20px_50px_-12px_rgba(0,0,0,0.85)] overflow-hidden py-1"
             >
               {ITEMS.map(({ label, icon: Icon, run }) => (

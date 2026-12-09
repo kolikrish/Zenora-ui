@@ -10,6 +10,7 @@ import {
   type ReactNode,
 } from "react";
 import Link from "next/link";
+import { motion } from "motion/react";
 import {
   ChevronDown,
   ChevronLeft,
@@ -17,6 +18,7 @@ import {
   Copy,
   Check,
   Eye,
+  GripVertical,
   PanelLeft,
   PanelRightOpen,
   RotateCw,
@@ -167,6 +169,8 @@ export default function OriginalDetailView({
   const [pmOpen, setPmOpen] = useState(false);
   const [copiedCli, setCopiedCli] = useState(false);
   const pmRef = useRef<HTMLDivElement>(null);
+  const actionBoundsRef = useRef<HTMLDivElement>(null);
+  const isDraggingActionsRef = useRef(false);
 
   const selectedPm = PACKAGE_MANAGERS.find((item) => item.id === pm) ?? PACKAGE_MANAGERS[0];
   const cliCommand = `${selectedPm.prefix} zenora-ui-registry@latest add ${entry.slug}`;
@@ -304,9 +308,43 @@ export default function OriginalDetailView({
         </div>
       </div>
 
-      {/* ── Top-Right Floating Pill: Code, Reload, Component Details, Share, Copy with AI ── */}
-      <div className="fixed top-4 right-4 sm:top-5 sm:right-5 z-40">
-        <div className="flex items-center gap-0.5 h-10 px-1 rounded-full bg-[#0b0b0e]/80 backdrop-blur-xl border border-white/12">
+      {/* ── Top-Right Draggable Floating Pill: Code, Reload, Component Details, Share, Copy with AI ── */}
+      <div
+        ref={actionBoundsRef}
+        className="fixed inset-3 sm:inset-5 z-40 pointer-events-none"
+      >
+        <motion.div
+          drag
+          dragConstraints={actionBoundsRef}
+          dragElastic={0.06}
+          dragMomentum={false}
+          whileDrag={{ scale: 1.02 }}
+          onDragStart={() => {
+            isDraggingActionsRef.current = true;
+          }}
+          onDragEnd={() => {
+            setTimeout(() => {
+              isDraggingActionsRef.current = false;
+            }, 80);
+          }}
+          onClickCapture={(e) => {
+            if (isDraggingActionsRef.current) {
+              e.preventDefault();
+              e.stopPropagation();
+            }
+          }}
+          style={{ touchAction: "none" }}
+          className="pointer-events-auto absolute top-1 right-1 sm:top-0 sm:right-0 flex items-center gap-0.5 h-10 pl-1.5 pr-1 rounded-full bg-[#0b0b0e]/85 backdrop-blur-xl border border-white/12 cursor-grab active:cursor-grabbing select-none"
+        >
+          {/* Drag Handle */}
+          <span
+            title="Drag toolbar"
+            aria-hidden="true"
+            className="flex items-center justify-center pl-1 pr-0.5 text-white/35 hover:text-white/70 transition-colors"
+          >
+            <GripVertical size={13} />
+          </span>
+
           {/* 1. Code / Preview */}
           <div className="relative group/tip">
             <button
@@ -367,7 +405,7 @@ export default function OriginalDetailView({
 
           {/* 4. Share & 5. Copy with AI */}
           <ComponentActions entry={entry} snippet={snippet} variant="pill" />
-        </div>
+        </motion.div>
       </div>
 
       {/* ── Full-Viewport Preview or Code Surface ── */}
@@ -669,11 +707,10 @@ export default function OriginalDetailView({
 
       {/* ── Right Slide-Over Component Details Drawer ── */}
       <aside
-        className={`fixed top-0 right-0 bottom-0 z-50 w-[480px] sm:w-[500px] max-w-[94vw] border-l border-white/[0.08] bg-[#090a0e]/95 backdrop-blur-2xl transition-[transform,opacity] duration-300 ease-out ${
-          detailsOpen
-            ? "translate-x-0 opacity-100"
-            : "translate-x-full opacity-0 pointer-events-none"
-        }`}
+        className={`fixed top-0 right-0 bottom-0 z-50 w-[480px] sm:w-[500px] max-w-[94vw] border-l border-white/[0.08] bg-[#090a0e]/95 backdrop-blur-2xl transition-[transform,opacity] duration-300 ease-out ${detailsOpen
+          ? "translate-x-0 opacity-100"
+          : "translate-x-full opacity-0 pointer-events-none"
+          }`}
         aria-hidden={!detailsOpen}
       >
         <div className="relative flex h-full flex-col overflow-hidden">
