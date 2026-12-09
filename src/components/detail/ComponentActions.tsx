@@ -22,12 +22,15 @@ export default function ComponentActions({
   entry,
   snippet,
   compact = false,
+  variant = "default",
 }: {
   entry: ComponentEntry;
   /** The usage snippet with the panel's current settings already applied. */
   snippet: string;
   /** Icon-only buttons on small screens. */
   compact?: boolean;
+  /** "pill" renders minimal icon buttons for the floating preview toolbar. */
+  variant?: "default" | "pill";
 }) {
   const [open, setOpen] = useState(false);
   const [done, setDone] = useState<string | null>(null);
@@ -96,6 +99,92 @@ export default function ComponentActions({
     { label: "Copy install command", icon: Terminal, run: () => flash("Command copied", installCommand) },
   ];
 
+  if (variant === "pill") {
+    return (
+      <div className="relative flex items-center gap-0.5">
+        {done && (
+          <span className="absolute right-0 top-full mt-3 whitespace-nowrap rounded-full border border-white/15 bg-black/90 backdrop-blur-xl px-3 py-1 text-[11px] font-medium text-emerald-400 shadow-lg pointer-events-none z-50">
+            {done}
+          </span>
+        )}
+
+        <div className="relative group/tip">
+          <button
+            type="button"
+            onClick={share}
+            aria-label="Share"
+            className="h-8 w-8 flex items-center justify-center rounded-full text-white/65 hover:text-white hover:bg-white/10 transition-all cursor-pointer"
+          >
+            <Share2 size={15} />
+          </button>
+          <span className="pointer-events-none absolute left-1/2 -translate-x-1/2 top-full mt-2.5 whitespace-nowrap rounded-md border border-white/10 bg-black/90 px-2 py-1 text-[11px] text-white/90 opacity-0 group-hover/tip:opacity-100 transition-opacity shadow-lg">
+            Share
+          </span>
+        </div>
+
+        <div className="relative" ref={menuRef}>
+          <button
+            type="button"
+            onClick={() => setOpen((o) => !o)}
+            aria-expanded={open}
+            aria-haspopup="menu"
+            aria-label="Copy with AI"
+            className={`h-8 px-2.5 sm:px-3 flex items-center gap-1.5 rounded-full text-xs font-medium whitespace-nowrap transition-all cursor-pointer ${
+              open
+                ? "bg-white/15 text-white"
+                : "text-white/75 hover:text-white hover:bg-white/10"
+            }`}
+          >
+            <Sparkles size={14} className="shrink-0" />
+            <span>Copy with AI</span>
+            <ChevronDown
+              size={12}
+              className={`shrink-0 opacity-60 transition-transform ${open ? "rotate-180" : ""}`}
+            />
+          </button>
+
+          {open && (
+            <div
+              role="menu"
+              className="absolute right-0 top-full mt-3 w-60 z-50 rounded-2xl border border-white/12 bg-[#0d0d11]/95 backdrop-blur-2xl shadow-[0_20px_50px_-12px_rgba(0,0,0,0.85)] overflow-hidden py-1"
+            >
+              {ITEMS.map(({ label, icon: Icon, run }) => (
+                <button
+                  key={label}
+                  role="menuitem"
+                  type="button"
+                  onClick={run}
+                  className="w-full flex items-center gap-3 px-3.5 py-2 text-xs text-white/80 hover:bg-white/10 hover:text-white transition-colors text-left cursor-pointer"
+                >
+                  <Icon size={14} className="text-white/50 shrink-0" />
+                  {label}
+                </button>
+              ))}
+
+              <div className="my-1 border-t border-white/10" />
+
+              {OPEN_IN.map(({ label, url }) => (
+                <button
+                  key={label}
+                  role="menuitem"
+                  type="button"
+                  onClick={() => {
+                    window.open(url(encodeURIComponent(buildPrompt())), "_blank", "noopener,noreferrer");
+                    setOpen(false);
+                  }}
+                  className="w-full flex items-center gap-3 px-3.5 py-2 text-xs text-white/80 hover:bg-white/10 hover:text-white transition-colors text-left cursor-pointer"
+                >
+                  <ExternalLink size={14} className="text-white/50 shrink-0" />
+                  {label}
+                </button>
+              ))}
+            </div>
+          )}
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div className={`relative flex items-center ${compact ? "gap-1 sm:gap-2" : "gap-2"}`}>
       {done && (
@@ -116,11 +205,11 @@ export default function ComponentActions({
           onClick={() => setOpen((o) => !o)}
           aria-expanded={open}
           aria-haspopup="menu"
-          aria-label="Copy for AI"
+          aria-label="Copy with AI"
           className={`flex items-center gap-1.5 text-sm border border-border rounded-pills px-3 py-2 text-pearl hover:border-pearl/40 transition-colors ${compact ? "max-sm:px-2" : ""}`}
         >
           {compact && <Sparkles size={15} className="sm:hidden" />}
-          <span className={compact ? "hidden sm:inline" : undefined}>Copy for AI</span>
+          <span className={compact ? "hidden sm:inline" : undefined}>Copy with AI</span>
           <ChevronDown size={14} className={`transition-transform ${open ? "rotate-180" : ""} ${compact ? "hidden sm:block" : ""}`} />
         </button>
 

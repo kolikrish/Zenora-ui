@@ -65,7 +65,7 @@ export default async function ComponentDetailPage({
     .slice(0, 8);
 
   return (
-    <div className="h-screen">
+    <div className="h-dvh w-full overflow-hidden">
       <OriginalDetailView
         key={entry.slug}
         entry={entry}

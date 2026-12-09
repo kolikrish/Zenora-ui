@@ -1,39 +1,51 @@
 "use client";
 
-import { Suspense, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import {
+  Suspense,
+  useEffect,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+  type ReactNode,
+} from "react";
 import Link from "next/link";
 import {
+  ChevronDown,
   ChevronLeft,
-  Eye,
-  RotateCw,
-  RotateCcw,
   Code2,
-  EyeIcon,
-  PanelRightOpen,
-  SlidersHorizontal,
-  Wand2,
-  X,
-  Terminal,
   Copy,
   Check,
+  Eye,
+  PanelLeft,
+  PanelRightOpen,
+  RotateCw,
+  Search,
+  X,
 } from "lucide-react";
 import ComponentDelivery from "./ComponentDelivery";
 import CodeViewer from "./CodeViewer";
-import Sidebar from "@/components/landing/layout/Sidebar";
 import ComponentActions from "./ComponentActions";
-import Header from "@/components/landing/layout/Header";
-import { Footer } from "@/components/landing/layout/Footer";
 import { getOriginal, getOriginalDefaults } from "@/lib/originalControls";
 import { ORIGINAL_COMPONENTS } from "@/components/originals";
 import { generateUsageSnippet } from "@/lib/usageSnippet";
-import type { Params, ParamValue } from "@/lib/effects";
-import type { ComponentEntry, SortKey } from "@/lib/types";
+import type { Params } from "@/lib/effects";
+import { CATEGORY_ORDER, type ComponentEntry } from "@/lib/types";
+
+type PackageManager = "npm" | "pnpm" | "yarn" | "bun";
+
+const PACKAGE_MANAGERS: { id: PackageManager; prefix: string }[] = [
+  { id: "npm", prefix: "npx" },
+  { id: "pnpm", prefix: "pnpm dlx" },
+  { id: "yarn", prefix: "yarn dlx" },
+  { id: "bun", prefix: "bunx" },
+];
 
 /** Below tablet width, render the preview at a desktop-sized canvas scaled down to fit,
  *  so phones see the component as it looks on desktop instead of a squashed full-screen version. */
 const DESKTOP_W = 1100;
 const DESKTOP_H = 740;
-function DesktopFrame({ children, lifted = false }: { children: ReactNode; lifted?: boolean }) {
+function DesktopFrame({ children }: { children: ReactNode }) {
   const ref = useRef<HTMLDivElement>(null);
   const [box, setBox] = useState<{ w: number; h: number } | null>(null);
   useLayoutEffect(() => {
@@ -46,14 +58,24 @@ function DesktopFrame({ children, lifted = false }: { children: ReactNode; lifte
     return () => ro.disconnect();
   }, []);
   const compact = box !== null && box.w < 768;
-  // when the customize sheet is up, fit into the strip above it
-  const availH = compact && lifted ? box.h * 0.4 : box ? box.h : 0;
-  const scale = compact ? Math.min((box.w - 24) / DESKTOP_W, (availH - 24) / DESKTOP_H) : 1;
+  const scale = compact
+    ? Math.min((box.w - 24) / DESKTOP_W, (box.h - 24) / DESKTOP_H)
+    : 1;
   return (
-    <div ref={ref} className="absolute inset-0 flex justify-center transition-[padding] duration-300" style={{ alignItems: compact && lifted ? "flex-start" : "center", paddingTop: compact && lifted ? 12 : 0 }}>
+    <div ref={ref} className="absolute inset-0 flex items-center justify-center">
       {compact ? (
-        <div className="relative shrink-0 overflow-hidden rounded-xl border border-white/10 shadow-[0_20px_60px_-20px_rgba(0,0,0,0.8)]" style={{ width: DESKTOP_W * scale, height: DESKTOP_H * scale }}>
-          <div className="absolute left-0 top-0 origin-top-left" style={{ width: DESKTOP_W, height: DESKTOP_H, transform: `scale(${scale})` }}>
+        <div
+          className="relative shrink-0 overflow-hidden rounded-xl border border-white/10 shadow-[0_20px_60px_-20px_rgba(0,0,0,0.8)]"
+          style={{ width: DESKTOP_W * scale, height: DESKTOP_H * scale }}
+        >
+          <div
+            className="absolute left-0 top-0 origin-top-left"
+            style={{
+              width: DESKTOP_W,
+              height: DESKTOP_H,
+              transform: `scale(${scale})`,
+            }}
+          >
             {children}
           </div>
         </div>
@@ -81,12 +103,6 @@ function typeLabel(t: string) {
   return "number";
 }
 
-/** Arrays are compared by value, since reference equality would always read as dirty. */
-function sameValue(a: unknown, b: unknown) {
-  if (Array.isArray(a) || Array.isArray(b)) return JSON.stringify(a) === JSON.stringify(b);
-  return a === b;
-}
-
 function formatDefault(v: unknown) {
   if (Array.isArray(v)) return `${v.length} images`;
   const s = String(v);
@@ -95,7 +111,6 @@ function formatDefault(v: unknown) {
 
 export default function OriginalDetailView({
   entry,
-  similar,
   allComponents,
   sourceCode: initialSourceCode,
   fileName: initialFileName,
@@ -111,27 +126,50 @@ export default function OriginalDetailView({
   const original = getOriginal(entry.slug);
   const Comp = ORIGINAL_COMPONENTS[entry.slug];
   const isScrollAnimation = entry.slug === "scroll-animation";
-  const hasInternalScroll = isScrollAnimation || entry.slug === "scroll-image-gallery" || entry.slug === "projects-scroll" || entry.slug === "sticky-cards" || entry.slug === "follow-art-scroll";
+  const hasInternalScroll =
+    isScrollAnimation ||
+    entry.slug === "scroll-image-gallery" ||
+    entry.slug === "projects-scroll" ||
+    entry.slug === "sticky-cards" ||
+    entry.slug === "follow-art-scroll";
   const schema = original?.controls ?? [];
 
-  const [params, setParams] = useState<Params>(() => getOriginalDefaults(entry.slug));
+  const [params] = useState<Params>(() => getOriginalDefaults(entry.slug));
   const [tab, setTab] = useState<"preview" | "code">("preview");
   const [codeView, setCodeView] = useState<"component" | "usage">("component");
   const [componentCode, setComponentCode] = useState<string>(initialSourceCode ?? "");
-  const [componentFileName, setComponentFileName] = useState<string>(initialFileName ?? `${entry.slug}.tsx`);
-  const [componentFiles, setComponentFiles] = useState<Array<{ name: string; code: string; isEntry?: boolean }>>(() => {
+  const [componentFileName, setComponentFileName] = useState<string>(
+    initialFileName ?? `${entry.slug}.tsx`
+  );
+  const [componentFiles, setComponentFiles] = useState<
+    Array<{ name: string; code: string; isEntry?: boolean }>
+  >(() => {
     if (initialFiles && initialFiles.length > 0) return initialFiles;
-    if (initialSourceCode) return [{ name: initialFileName ?? `${entry.slug}.tsx`, code: initialSourceCode, isEntry: true }];
+    if (initialSourceCode) {
+      return [
+        {
+          name: initialFileName ?? `${entry.slug}.tsx`,
+          code: initialSourceCode,
+          isEntry: true,
+        },
+      ];
+    }
     return [];
   });
   const [activeFileIndex, setActiveFileIndex] = useState(0);
   const [copiedCode, setCopiedCode] = useState(false);
   const [loadingCode, setLoadingCode] = useState(!initialSourceCode);
   const [replayKey, setReplayKey] = useState(0);
-  const [customizeOpen, setCustomizeOpen] = useState(false);
   const [detailsOpen, setDetailsOpen] = useState(false);
+  const [drawerOpen, setDrawerOpen] = useState(false);
+  const [drawerSearch, setDrawerSearch] = useState("");
+  const [pm, setPm] = useState<PackageManager>("npm");
+  const [pmOpen, setPmOpen] = useState(false);
   const [copiedCli, setCopiedCli] = useState(false);
-  const cliCommand = `npx zenora-ui-registry@latest add ${entry.slug}`;
+  const pmRef = useRef<HTMLDivElement>(null);
+
+  const selectedPm = PACKAGE_MANAGERS.find((item) => item.id === pm) ?? PACKAGE_MANAGERS[0];
+  const cliCommand = `${selectedPm.prefix} zenora-ui-registry@latest add ${entry.slug}`;
 
   useEffect(() => {
     if (componentCode && componentFiles.length > 0) return;
@@ -157,6 +195,34 @@ export default function OriginalDetailView({
     };
   }, [entry.slug, componentCode, componentFiles.length]);
 
+  useEffect(() => {
+    if (!pmOpen) return;
+    const onDown = (e: MouseEvent) => {
+      if (!pmRef.current?.contains(e.target as Node)) setPmOpen(false);
+    };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setPmOpen(false);
+    };
+    document.addEventListener("mousedown", onDown);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("mousedown", onDown);
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [pmOpen]);
+
+  useEffect(() => {
+    if (!drawerOpen && !detailsOpen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setDrawerOpen(false);
+        setDetailsOpen(false);
+      }
+    };
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [drawerOpen, detailsOpen]);
+
   async function copyCliCommand() {
     try {
       await navigator.clipboard.writeText(cliCommand);
@@ -165,34 +231,43 @@ export default function OriginalDetailView({
     } catch {}
   }
 
-  // The left nav is the same full site index as the browse page, where search,
-  // sort, and category here are purely cosmetic (there's no grid on this page
-  // to apply them to), they just drive which entries the sidebar highlights.
-  const [navSearch, setNavSearch] = useState("");
-  const [navSort, setNavSort] = useState<SortKey>("trending");
-  const [navCategory, setNavCategory] = useState<string | null>(null);
-  const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
-  const navCounts = useMemo(() => {
-    const c: Record<string, number> = {};
-    for (const d of allComponents) c[d.category] = (c[d.category] || 0) + 1;
-    return c;
-  }, [allComponents]);
-
-  function updateParam(key: string, value: ParamValue) {
-    setParams((p) => ({ ...p, [key]: value }));
-  }
-
-  const defaults = getOriginalDefaults(entry.slug);
-  const isDirty = schema.some((c) => !sameValue(params[c.key], defaults[c.key]));
-
-  function resetParams() {
-    setParams(defaults);
-    setReplayKey((k) => k + 1);
-  }
+  const groupedComponents = useMemo(() => {
+    const q = drawerSearch.trim().toLowerCase();
+    const byCategory = new Map<string, ComponentEntry[]>();
+    for (const item of allComponents) {
+      if (
+        q &&
+        !item.name.toLowerCase().includes(q) &&
+        !item.category.toLowerCase().includes(q)
+      ) {
+        continue;
+      }
+      const list = byCategory.get(item.category) ?? [];
+      list.push(item);
+      byCategory.set(item.category, list);
+    }
+    const orderedKeys = [
+      ...CATEGORY_ORDER.filter((c) => byCategory.has(c)),
+      ...[...byCategory.keys()].filter(
+        (c) => !(CATEGORY_ORDER as readonly string[]).includes(c)
+      ),
+    ];
+    return orderedKeys.map((category) => ({
+      category,
+      entries: [...(byCategory.get(category) ?? [])].sort((a, b) =>
+        a.name.localeCompare(b.name)
+      ),
+    }));
+  }, [allComponents, drawerSearch]);
 
   const snippet = generateUsageSnippet(entry.name, schema, params);
-  const currentFile = componentFiles[activeFileIndex] ?? componentFiles[0] ?? { name: componentFileName, code: componentCode };
-  const activeCode = codeView === "component" ? (currentFile?.code || componentCode || snippet) : snippet;
+  const currentFile =
+    componentFiles[activeFileIndex] ??
+    componentFiles[0] ?? { name: componentFileName, code: componentCode };
+  const activeCode =
+    codeView === "component"
+      ? currentFile?.code || componentCode || snippet
+      : snippet;
 
   async function copyActiveCode() {
     try {
@@ -202,326 +277,493 @@ export default function OriginalDetailView({
     } catch {}
   }
 
-  function openDetails() {
-    setCustomizeOpen(false);
-    setDetailsOpen(true);
+  function handleReload() {
+    if (tab !== "preview") setTab("preview");
+    setReplayKey((k) => k + 1);
   }
 
   return (
-    <div className="flex h-full">
-      <Sidebar
-        data={allComponents}
-        search={navSearch}
-        onSearch={setNavSearch}
-        sort={navSort}
-        onSort={setNavSort}
-        category={navCategory}
-        onCategory={setNavCategory}
-        counts={navCounts}
-        total={allComponents.length}
-        mobileOpen={mobileFiltersOpen}
-        onMobileClose={() => setMobileFiltersOpen(false)}
-      />
-
-      <main className="flex-1 min-w-0 h-full overflow-y-auto no-scrollbar">
-        {/* Phones get the site navbar back, since the sidebar is hidden there */}
-        <div className="md:hidden">
-          <Header />
+    <div className="relative w-full h-dvh bg-[#171717] overflow-hidden select-none">
+      {/* ── Top-Left Floating Drawer Toggle (opens component switcher / back) ── */}
+      <div className="fixed top-4 left-4 sm:top-5 sm:left-5 z-40">
+        <div className="relative group/tip">
+          <button
+            type="button"
+            onClick={() => {
+              setDetailsOpen(false);
+              setDrawerOpen(true);
+            }}
+            aria-label="Browse components"
+            className="h-10 w-10 flex items-center justify-center rounded-xl bg-[#0b0b0e]/80 backdrop-blur-xl border border-white/12 text-white/75 hover:text-white hover:border-white/25 transition-all cursor-pointer"
+          >
+            <PanelLeft size={16} />
+          </button>
+          <span className="pointer-events-none absolute left-0 top-full mt-2.5 whitespace-nowrap rounded-md border border-white/10 bg-black/90 px-2 py-1 text-[11px] text-white/90 opacity-0 group-hover/tip:opacity-100 transition-opacity shadow-lg">
+            Components
+          </span>
         </div>
-        {/* ── Preview fills the viewport below a solid toolbar row. The
-            controls used to float over the component, which covered whatever
-            each component drew along its top edge. ── */}
-        <div className="relative w-full h-[calc(100dvh-5rem)] md:h-screen bg-[#171717] overflow-hidden flex flex-col">
-          <div className="relative z-10 shrink-0 flex items-center justify-between gap-2 px-3 sm:px-4 py-2.5 sm:py-3 border-b border-white/10 bg-[#171717]">
-            {/* Left: back to the grid + component name */}
-            <div className="flex items-center gap-2 min-w-0 flex-1">
-              <button
-                onClick={() => setMobileFiltersOpen(true)}
-                className="hidden md:flex lg:hidden items-center gap-1.5 p-2 rounded-pills bg-black/60 backdrop-blur border border-white/10 text-white/80 hover:text-white shrink-0"
-                aria-label="Browse components"
-              >
-                <SlidersHorizontal size={14} />
-              </button>
-              <Link
-                href="/components"
-                className="flex md:hidden lg:flex items-center gap-1.5 p-2 rounded-pills bg-black/60 backdrop-blur border border-white/10 text-white/80 hover:text-white shrink-0"
-                aria-label="Back to components"
-              >
-                <ChevronLeft size={14} />
-              </Link>
-              <span className="flex min-w-0 items-center gap-2 text-[13px] sm:text-sm text-white/90 sm:bg-black/60 sm:backdrop-blur sm:border sm:border-white/10 rounded-pills sm:px-3 py-1.5">
-                <span className="truncate">{entry.name}</span>
-                <span className="hidden sm:inline text-white/40 shrink-0">·</span>
-                <span className="hidden sm:inline text-white/50 shrink-0">{entry.category}</span>
-              </span>
-            </div>
+      </div>
 
-            {/* Right: a single Code/Preview toggle, Reset, and the
-              share/copy-for-AI actions all share one pill. */}
-            <div className="shrink-0 flex items-center gap-0.5 sm:gap-1 bg-black/60 backdrop-blur border border-white/10 rounded-pills p-1">
-              <button
-                onClick={() => setTab(tab === "preview" ? "code" : "preview")}
-                aria-label={tab === "preview" ? "Show code" : "Show preview"}
-                className="flex items-center gap-1.5 p-2 sm:px-3 sm:py-1.5 rounded-pills text-sm text-white/60 hover:text-white/90 transition-colors"
-              >
-                {tab === "preview" ? <Code2 size={14} /> : <EyeIcon size={14} />}
-                <span className="hidden sm:inline">{tab === "preview" ? "Code" : "Preview"}</span>
-              </button>
-              {tab === "preview" && (
-                <button
-                  onClick={() => setReplayKey((k) => k + 1)}
-                  className="p-2 rounded-pills text-white/60 hover:text-white/90 transition-colors"
-                  aria-label="Reset"
-                >
-                  <RotateCw size={14} />
-                </button>
-              )}
-              <span className="hidden sm:block w-px h-5 bg-white/10 mx-0.5" />
-              <button
-                onClick={openDetails}
-                aria-pressed={detailsOpen}
-                aria-label="Component details"
-                title="Component details"
-                className="p-2 rounded-pills text-white/60 hover:text-white/90 transition-colors"
-              >
-                <PanelRightOpen size={14} />
-              </button>
-              <span className="hidden sm:block w-px h-5 bg-white/10 mx-0.5" />
-              <div className="[&_button]:border-white/10 [&_button]:text-white/70 [&_button:hover]:text-white [&_button:hover]:border-white/30 [&_[role=menu]]:bg-charcoal">
-                <ComponentActions entry={entry} snippet={snippet} compact />
-              </div>
-            </div>
+      {/* ── Top-Right Floating Pill: Code, Reload, Component Details, Share, Copy with AI ── */}
+      <div className="fixed top-4 right-4 sm:top-5 sm:right-5 z-40">
+        <div className="flex items-center gap-0.5 h-10 px-1 rounded-full bg-[#0b0b0e]/80 backdrop-blur-xl border border-white/12">
+          {/* 1. Code / Preview */}
+          <div className="relative group/tip">
+            <button
+              type="button"
+              onClick={() => setTab(tab === "preview" ? "code" : "preview")}
+              aria-pressed={tab === "code"}
+              aria-label={tab === "preview" ? "Code" : "Preview"}
+              className={`h-8 w-8 flex items-center justify-center rounded-full transition-all cursor-pointer ${
+                tab === "code"
+                  ? "bg-white/15 text-white"
+                  : "text-white/65 hover:text-white hover:bg-white/10"
+              }`}
+            >
+              {tab === "preview" ? <Code2 size={15} /> : <Eye size={15} />}
+            </button>
+            <span className="pointer-events-none absolute left-1/2 -translate-x-1/2 top-full mt-2.5 whitespace-nowrap rounded-md border border-white/10 bg-black/90 px-2 py-1 text-[11px] text-white/90 opacity-0 group-hover/tip:opacity-100 transition-opacity shadow-lg">
+              {tab === "preview" ? "Code" : "Preview"}
+            </span>
           </div>
 
-          <div className="relative flex-1 min-h-0 overflow-hidden">
-            {tab === "preview" ? (
-              Comp && (
-                <DesktopFrame lifted={false}>
-                  {/* Its own boundary, so the page around it never blanks while the
-                    component's code is loading. */}
-                  <Suspense fallback={null}>
-                    {hasInternalScroll ? (
-                      <div data-shell-scroll className="absolute inset-0 overflow-y-auto no-scrollbar">
-                        <Comp
-                          key={replayKey}
-                          {...params}
-                          {...(entry.slug === "block-reveal-transition" ? { preview: true } : {})}
-                        />
-                      </div>
-                    ) : (
-                      <Comp
-                        key={replayKey}
-                        {...params}
-                        {...(entry.slug === "block-reveal-transition" ? { preview: true } : {})}
-                      />
-                    )}
-                  </Suspense>
-                </DesktopFrame>
-              )
-            ) : (
-              <div className="w-full h-full flex flex-col bg-[#090a0d]">
-                {/* Code Viewer Sub-header */}
-                <div className="shrink-0 flex items-center justify-between gap-2 px-3 sm:px-6 py-2.5 border-b border-white/10 bg-[#0d0f12]">
-                  {/* Tabs: Component Code vs Usage */}
-                  <div className="flex items-center gap-1.5 p-1 bg-black/50 border border-white/10 rounded-lg overflow-x-auto no-scrollbar max-w-[calc(100%-140px)]">
-                    {componentFiles.length > 1 ? (
-                      componentFiles.map((file, idx) => {
-                        const displayName = file.name.split("/").pop() ?? file.name;
-                        const isSelected = codeView === "component" && activeFileIndex === idx;
-                        return (
-                          <button
-                            key={file.name}
-                            type="button"
-                            onClick={() => {
-                              setCodeView("component");
-                              setActiveFileIndex(idx);
-                            }}
-                            className={`flex items-center gap-1.5 px-3 py-1 rounded-md text-xs font-mono transition-all shrink-0 ${
-                              isSelected
-                                ? "bg-white/15 text-white font-medium shadow-sm"
-                                : "text-white/50 hover:text-white/80"
-                            }`}
-                          >
-                            <Code2 size={13} />
-                            <span className="truncate max-w-[140px] sm:max-w-none">{displayName}</span>
-                            {file.isEntry && (
-                              <span className="text-[10px] text-white/40 border border-white/10 px-1 rounded">entry</span>
-                            )}
-                          </button>
-                        );
-                      })
-                    ) : (
-                      <button
-                        type="button"
-                        onClick={() => setCodeView("component")}
-                        className={`flex items-center gap-1.5 px-3 py-1 rounded-md text-xs font-mono transition-all ${
-                          codeView === "component"
-                            ? "bg-white/15 text-white font-medium shadow-sm"
-                            : "text-white/50 hover:text-white/80"
-                        }`}
-                      >
-                        <Code2 size={13} />
-                        <span className="truncate max-w-[140px] sm:max-w-none">{componentFileName}</span>
-                      </button>
-                    )}
+          {/* 2. Reload */}
+          <div className="relative group/tip">
+            <button
+              type="button"
+              onClick={handleReload}
+              aria-label="Reload"
+              className="h-8 w-8 flex items-center justify-center rounded-full text-white/65 hover:text-white hover:bg-white/10 transition-all cursor-pointer"
+            >
+              <RotateCw size={15} />
+            </button>
+            <span className="pointer-events-none absolute left-1/2 -translate-x-1/2 top-full mt-2.5 whitespace-nowrap rounded-md border border-white/10 bg-black/90 px-2 py-1 text-[11px] text-white/90 opacity-0 group-hover/tip:opacity-100 transition-opacity shadow-lg">
+              Reload
+            </span>
+          </div>
+
+          {/* 3. Component Details */}
+          <div className="relative group/tip">
+            <button
+              type="button"
+              onClick={() => {
+                setDrawerOpen(false);
+                setDetailsOpen((prev) => !prev);
+              }}
+              aria-pressed={detailsOpen}
+              aria-label="Component details"
+              className={`h-8 w-8 flex items-center justify-center rounded-full transition-all cursor-pointer ${
+                detailsOpen
+                  ? "bg-white/15 text-white"
+                  : "text-white/65 hover:text-white hover:bg-white/10"
+              }`}
+            >
+              <PanelRightOpen size={15} />
+            </button>
+            <span className="pointer-events-none absolute left-1/2 -translate-x-1/2 top-full mt-2.5 whitespace-nowrap rounded-md border border-white/10 bg-black/90 px-2 py-1 text-[11px] text-white/90 opacity-0 group-hover/tip:opacity-100 transition-opacity shadow-lg">
+              Component details
+            </span>
+          </div>
+
+          <span className="w-px h-4 bg-white/12 mx-0.5" />
+
+          {/* 4. Share & 5. Copy with AI */}
+          <ComponentActions entry={entry} snippet={snippet} variant="pill" />
+        </div>
+      </div>
+
+      {/* ── Full-Viewport Preview or Code Surface ── */}
+      <main className="relative w-full h-full overflow-hidden select-auto">
+        {tab === "preview" ? (
+          Comp && (
+            <DesktopFrame>
+              <Suspense fallback={null}>
+                {hasInternalScroll ? (
+                  <div
+                    data-shell-scroll
+                    className="absolute inset-0 overflow-y-auto no-scrollbar"
+                  >
+                    <Comp
+                      key={replayKey}
+                      {...params}
+                      {...(entry.slug === "block-reveal-transition"
+                        ? { preview: true }
+                        : {})}
+                    />
+                  </div>
+                ) : (
+                  <Comp
+                    key={replayKey}
+                    {...params}
+                    {...(entry.slug === "block-reveal-transition"
+                      ? { preview: true }
+                      : {})}
+                  />
+                )}
+              </Suspense>
+            </DesktopFrame>
+          )
+        ) : (
+          <div className="w-full h-full flex flex-col bg-[#090a0d] pt-16 sm:pt-20 px-3 sm:px-5 pb-4 sm:pb-5">
+            <div className="flex-1 min-h-0 flex flex-col rounded-2xl border border-white/10 bg-[#0d0f12] overflow-hidden shadow-[0_24px_80px_rgba(0,0,0,0.65)]">
+              {/* Code Viewer Sub-header */}
+              <div className="shrink-0 flex items-center justify-between gap-2 px-3 sm:px-5 py-2.5 border-b border-white/10 bg-[#111318]">
+                <div className="flex items-center gap-1.5 p-1 bg-black/50 border border-white/10 rounded-lg overflow-x-auto no-scrollbar max-w-[calc(100%-120px)]">
+                  {componentFiles.length > 1 ? (
+                    componentFiles.map((file, idx) => {
+                      const displayName = file.name.split("/").pop() ?? file.name;
+                      const isSelected =
+                        codeView === "component" && activeFileIndex === idx;
+                      return (
+                        <button
+                          key={file.name}
+                          type="button"
+                          onClick={() => {
+                            setCodeView("component");
+                            setActiveFileIndex(idx);
+                          }}
+                          className={`flex items-center gap-1.5 px-3 py-1 rounded-md text-xs font-mono transition-all shrink-0 cursor-pointer ${
+                            isSelected
+                              ? "bg-white/15 text-white font-medium shadow-sm"
+                              : "text-white/50 hover:text-white/80"
+                          }`}
+                        >
+                          <Code2 size={13} />
+                          <span className="truncate max-w-[140px] sm:max-w-none">
+                            {displayName}
+                          </span>
+                          {file.isEntry && (
+                            <span className="text-[10px] text-white/40 border border-white/10 px-1 rounded">
+                              entry
+                            </span>
+                          )}
+                        </button>
+                      );
+                    })
+                  ) : (
                     <button
                       type="button"
-                      onClick={() => setCodeView("usage")}
-                      className={`flex items-center gap-1.5 px-3 py-1 rounded-md text-xs font-mono transition-all shrink-0 ${
-                        codeView === "usage"
+                      onClick={() => setCodeView("component")}
+                      className={`flex items-center gap-1.5 px-3 py-1 rounded-md text-xs font-mono transition-all cursor-pointer ${
+                        codeView === "component"
                           ? "bg-white/15 text-white font-medium shadow-sm"
                           : "text-white/50 hover:text-white/80"
                       }`}
                     >
-                      <span>Usage</span>
+                      <Code2 size={13} />
+                      <span className="truncate max-w-[140px] sm:max-w-none">
+                        {componentFileName}
+                      </span>
                     </button>
-                  </div>
-
-                  {/* Right: Copy Button */}
-                  <button
-                    type="button"
-                    onClick={copyActiveCode}
-                    className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-mono text-zinc-300 hover:text-white transition-colors cursor-pointer shrink-0"
-                    title="Copy code to clipboard"
-                  >
-                    {copiedCode ? (
-                      <>
-                        <Check size={13} className="text-emerald-400" />
-                        <span className="text-emerald-400 font-sans">Copied!</span>
-                      </>
-                    ) : (
-                      <>
-                        <Copy size={13} />
-                        <span className="font-sans hidden sm:inline">
-                          Copy {codeView === "component" ? (componentFiles.length > 1 ? (currentFile?.name.split("/").pop() ?? "File") : "Component") : "Usage"}
-                        </span>
-                        <span className="font-sans sm:hidden">Copy</span>
-                      </>
-                    )}
-                  </button>
-                </div>
-
-                {/* Code Content */}
-                <div className="relative flex-1 min-h-0 overflow-auto p-4 sm:p-6 font-mono text-xs leading-relaxed text-zinc-300 selection:bg-white/20">
-                  {loadingCode && codeView === "component" && !componentCode ? (
-                    <div className="flex items-center justify-center h-full text-white/40 font-mono text-sm">
-                      Loading component source...
-                    </div>
-                  ) : (
-                    <CodeViewer code={activeCode} language="tsx" />
                   )}
-                </div>
-              </div>
-            )}
-
-            {/* Bottom Center Floating CLI Install Command */}
-            {tab === "preview" && (
-              <div className="absolute bottom-6 left-1/2 -translate-x-1/2 z-30 pointer-events-auto max-w-[92vw]">
-                <div className="flex items-center gap-2.5 px-4 py-2 rounded-full bg-black/85 backdrop-blur-xl border border-white/10 shadow-[0_8px_32px_rgba(0,0,0,0.6)] text-xs font-mono text-zinc-300 hover:border-white/25 transition-all group">
-                  <Terminal size={13} className="text-zinc-400 group-hover:text-white transition-colors shrink-0" />
-                  <span className="select-all text-white/90 truncate max-w-[240px] sm:max-w-none">
-                    {cliCommand}
-                  </span>
                   <button
                     type="button"
-                    onClick={copyCliCommand}
-                    className="ml-1 p-1 hover:bg-white/10 rounded-md transition-colors text-zinc-400 hover:text-white shrink-0 cursor-pointer flex items-center justify-center"
-                    title="Copy CLI command"
-                    aria-label="Copy CLI command"
+                    onClick={() => setCodeView("usage")}
+                    className={`flex items-center gap-1.5 px-3 py-1 rounded-md text-xs font-mono transition-all shrink-0 cursor-pointer ${
+                      codeView === "usage"
+                        ? "bg-white/15 text-white font-medium shadow-sm"
+                        : "text-white/50 hover:text-white/80"
+                    }`}
                   >
-                    {copiedCli ? (
-                      <Check size={13} className="text-emerald-400" />
-                    ) : (
-                      <Copy size={13} />
-                    )}
+                    <span>Usage</span>
                   </button>
                 </div>
-              </div>
-            )}
-          </div>
 
-          {/* Details: slides in over the preview from the right, holding the
-              info that used to live below the fold — the page never needs to
-              scroll past the component now. */}
-          <div
-            className={`absolute top-0 right-0 bottom-0 z-20 w-[420px] max-w-[calc(100%-2.5rem)] border-l border-white/10 bg-black/80 backdrop-blur-xl shadow-[-20px_0_60px_-12px_rgba(0,0,0,0.7)] transition-transform duration-300 ease-out ${detailsOpen ? "translate-x-0" : "translate-x-full"
-              }`}
-          >
-            <div className="flex h-full flex-col">
-              <div className="flex items-center gap-2 px-4 py-3.5 border-b border-white/10 shrink-0">
-                <h3 className="text-sm font-semibold text-white">{entry.name}</h3>
-                <span className="text-xs border border-white/10 text-white/70 rounded-pills px-2 py-0.5">
-                  {entry.category}
-                </span>
                 <button
-                  onClick={() => setDetailsOpen(false)}
-                  aria-label="Close details panel"
-                  className="ml-auto p-1 rounded-pills text-white/60 hover:text-white/90 transition-colors"
+                  type="button"
+                  onClick={copyActiveCode}
+                  className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-mono text-zinc-300 hover:text-white transition-colors cursor-pointer shrink-0"
+                  title="Copy code to clipboard"
                 >
-                  <X size={15} />
+                  {copiedCode ? (
+                    <>
+                      <Check size={13} className="text-emerald-400" />
+                      <span className="text-emerald-400 font-sans">Copied!</span>
+                    </>
+                  ) : (
+                    <>
+                      <Copy size={13} />
+                      <span className="font-sans hidden sm:inline">
+                        Copy{" "}
+                        {codeView === "component"
+                          ? componentFiles.length > 1
+                            ? currentFile?.name.split("/").pop() ?? "File"
+                            : "Component"
+                          : "Usage"}
+                      </span>
+                      <span className="font-sans sm:hidden">Copy</span>
+                    </>
+                  )}
                 </button>
               </div>
-              <div className="flex-1 min-h-0 overflow-y-auto no-scrollbar px-4 py-4 [&_input]:bg-white/5 [&_input]:border-white/10 [&_input]:text-white [&_button]:border-white/10 [&_button]:text-white/80">
-                <div className="flex items-center gap-3 text-xs text-white/50 mb-5">
-                  <span className="flex items-center gap-1">
-                    <Eye size={13} /> {formatViews(entry.views)} views
-                  </span>
-                  <span>•</span>
-                  <span>{formatViews(entry.copies)} uses</span>
-                </div>
 
-                {/* 1. Get this component */}
-                <ComponentDelivery slug={entry.slug} />
-
-                {/* 2. Key Features & Blurb */}
-                {original?.blurb && (
-                  <p className="text-sm text-white/70 leading-relaxed mb-6">{original.blurb}</p>
-                )}
-                {original?.features && original.features.length > 0 && (
-                  <div className="mb-6">
-                    <h4 className="text-xs font-semibold tracking-wide text-white/50 mb-3">KEY FEATURES</h4>
-                    <ul className="space-y-2 mb-4">
-                      {original.features.map((f, i) => (
-                        <li key={i} className="text-sm text-white/70 flex gap-2">
-                          <span className="text-white/40">·</span>
-                          {f}
-                        </li>
-                      ))}
-                    </ul>
+              {/* Code Content */}
+              <div className="relative flex-1 min-h-0 overflow-auto p-4 sm:p-6 font-mono text-xs leading-relaxed text-zinc-300 selection:bg-white/20 bg-[#090a0d]">
+                {loadingCode && codeView === "component" && !componentCode ? (
+                  <div className="flex items-center justify-center h-full text-white/40 font-mono text-sm">
+                    Loading component source...
                   </div>
+                ) : (
+                  <CodeViewer code={activeCode} language="tsx" />
                 )}
+              </div>
+            </div>
+          </div>
+        )}
 
-                {/* 3. Props */}
-                <div className="border border-white/10 rounded-cards p-4 mb-6">
-                  <div className="flex items-center justify-between mb-4">
-                    <h4 className="text-sm font-semibold text-white">Props</h4>
-                    <span className="text-xs text-white/50">{schema.length} properties</span>
-                  </div>
-                  <div className="flex flex-col divide-y divide-white/10">
-                    {schema.map((c) => (
-                      <div key={c.key} className="py-3 flex flex-col gap-1 text-sm">
-                        <div className="flex items-center gap-2">
-                          <code className="text-accent font-mono text-xs">{c.key}</code>
-                          <span className="text-white/40 text-xs font-mono">{typeLabel(c.type)}</span>
-                          <span className="text-white/40 text-xs font-mono truncate">
-                            {formatDefault(c.default)}
-                          </span>
-                        </div>
-                        <span className="text-white/70 text-xs">{c.description ?? c.label}</span>
-                      </div>
+        {/* ── Bottom-Center Floating CLI Pill ── */}
+        {tab === "preview" && (
+          <div className="fixed bottom-4 sm:bottom-5 left-1/2 -translate-x-1/2 z-30 pointer-events-auto max-w-[92vw]">
+            <div className="flex items-center gap-2 px-2.5 py-1.5 rounded-xl bg-[#0b0b0e]/85 backdrop-blur-xl border border-white/12 shadow-[0_8px_32px_rgba(0,0,0,0.55)] text-xs font-mono text-zinc-300 hover:border-white/25 transition-all">
+              {/* Package Manager Switcher */}
+              <div className="relative shrink-0" ref={pmRef}>
+                <button
+                  type="button"
+                  onClick={() => setPmOpen((o) => !o)}
+                  aria-expanded={pmOpen}
+                  aria-haspopup="menu"
+                  className="flex items-center gap-1.5 px-2 py-1 rounded-lg text-[11px] font-sans font-medium text-white/80 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
+                >
+                  <span>{pm}</span>
+                  <ChevronDown
+                    size={12}
+                    className={`text-white/45 transition-transform ${
+                      pmOpen ? "rotate-180" : ""
+                    }`}
+                  />
+                </button>
+
+                {pmOpen && (
+                  <div
+                    role="menu"
+                    className="absolute left-0 bottom-full mb-2 w-24 rounded-xl border border-white/12 bg-[#0d0d11]/95 backdrop-blur-2xl shadow-[0_12px_36px_rgba(0,0,0,0.8)] overflow-hidden py-1 z-50"
+                  >
+                    {PACKAGE_MANAGERS.map((item) => (
+                      <button
+                        key={item.id}
+                        type="button"
+                        role="menuitem"
+                        onClick={() => {
+                          setPm(item.id);
+                          setPmOpen(false);
+                        }}
+                        className={`w-full px-3 py-1.5 text-left text-xs font-sans transition-colors cursor-pointer ${
+                          pm === item.id
+                            ? "bg-white/12 text-white font-medium"
+                            : "text-white/70 hover:bg-white/10 hover:text-white"
+                        }`}
+                      >
+                        {item.id}
+                      </button>
                     ))}
                   </div>
+                )}
+              </div>
+
+              <span className="w-px h-4 bg-white/12 shrink-0" />
+
+              <span className="select-all text-white/85 truncate max-w-[200px] sm:max-w-none px-1">
+                {cliCommand}
+              </span>
+
+              <button
+                type="button"
+                onClick={copyCliCommand}
+                className="p-1.5 hover:bg-white/10 rounded-lg transition-colors text-zinc-400 hover:text-white shrink-0 cursor-pointer flex items-center justify-center"
+                title="Copy CLI command"
+                aria-label="Copy CLI command"
+              >
+                {copiedCli ? (
+                  <Check size={13} className="text-emerald-400" />
+                ) : (
+                  <Copy size={13} />
+                )}
+              </button>
+            </div>
+          </div>
+        )}
+      </main>
+
+      {/* ── Backdrop for Drawers ── */}
+      {(drawerOpen || detailsOpen) && (
+        <div
+          className="fixed inset-0 z-40 bg-black/50 backdrop-blur-[2px] transition-opacity"
+          onClick={() => {
+            setDrawerOpen(false);
+            setDetailsOpen(false);
+          }}
+          aria-hidden="true"
+        />
+      )}
+
+      {/* ── Left Slide-Over Navigation Drawer (only mounts open when toggled) ── */}
+      <aside
+        className={`fixed inset-y-0 left-0 z-50 w-[300px] max-w-[85vw] border-r border-white/10 bg-[#0b0b0e]/95 backdrop-blur-2xl transition-[transform,opacity] duration-300 ease-out flex flex-col ${
+          drawerOpen
+            ? "translate-x-0 opacity-100"
+            : "-translate-x-full opacity-0 pointer-events-none"
+        }`}
+        aria-hidden={!drawerOpen}
+      >
+        <div className="flex items-center justify-between gap-2 px-4 py-3.5 border-b border-white/10 shrink-0">
+          <Link
+            href="/components"
+            onClick={() => setDrawerOpen(false)}
+            className="flex items-center gap-1.5 text-xs font-medium text-white/80 hover:text-white px-2.5 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 transition-colors"
+          >
+            <ChevronLeft size={14} />
+            <span>All Components</span>
+          </Link>
+          <button
+            type="button"
+            onClick={() => setDrawerOpen(false)}
+            aria-label="Close navigation drawer"
+            className="p-1.5 rounded-lg text-white/60 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
+          >
+            <X size={15} />
+          </button>
+        </div>
+
+        <div className="px-4 py-3 border-b border-white/10 shrink-0">
+          <div className="relative">
+            <Search
+              size={14}
+              className="absolute left-3 top-1/2 -translate-y-1/2 text-white/40"
+            />
+            <input
+              value={drawerSearch}
+              onChange={(e) => setDrawerSearch(e.target.value)}
+              placeholder={`Search ${allComponents.length} components…`}
+              className="w-full rounded-xl bg-white/5 border border-white/10 pl-8 pr-3 py-2 text-xs text-white placeholder:text-white/40 focus:outline-none focus:border-white/25 transition-colors"
+            />
+          </div>
+        </div>
+
+        <nav className="flex-1 min-h-0 overflow-y-auto no-scrollbar px-3 py-3 space-y-5">
+          {groupedComponents.length === 0 ? (
+            <p className="text-xs text-white/50 px-2">
+              No components match &ldquo;{drawerSearch}&rdquo;.
+            </p>
+          ) : (
+            groupedComponents.map(({ category, entries }) => (
+              <div key={category}>
+                <div className="flex items-center justify-between px-2 mb-1.5 text-[11px] font-medium uppercase tracking-wider text-white/45">
+                  <span>{category}</span>
+                  <span className="tabular-nums text-[10px]">{entries.length}</span>
                 </div>
+                <div className="flex flex-col gap-0.5">
+                  {entries.map((item) => {
+                    const active = item.slug === entry.slug;
+                    return (
+                      <Link
+                        key={item.slug}
+                        href={`/components/${item.slug}`}
+                        onClick={() => setDrawerOpen(false)}
+                        className={`px-2.5 py-1.5 rounded-lg text-xs truncate transition-colors ${
+                          active
+                            ? "bg-white/12 text-white font-medium"
+                            : "text-white/70 hover:text-white hover:bg-white/5"
+                        }`}
+                      >
+                        {item.name}
+                      </Link>
+                    );
+                  })}
+                </div>
+              </div>
+            ))
+          )}
+        </nav>
+      </aside>
+
+      {/* ── Right Slide-Over Component Details Drawer ── */}
+      <aside
+        className={`fixed top-0 right-0 bottom-0 z-50 w-[420px] max-w-[92vw] border-l border-white/10 bg-[#0b0b0e]/95 backdrop-blur-2xl transition-[transform,opacity] duration-300 ease-out ${
+          detailsOpen
+            ? "translate-x-0 opacity-100"
+            : "translate-x-full opacity-0 pointer-events-none"
+        }`}
+        aria-hidden={!detailsOpen}
+      >
+        <div className="flex h-full flex-col">
+          <div className="flex items-center gap-2 px-4 py-3.5 border-b border-white/10 shrink-0">
+            <h3 className="text-sm font-semibold text-white truncate">{entry.name}</h3>
+            <span className="text-xs border border-white/10 text-white/70 rounded-pills px-2 py-0.5 shrink-0">
+              {entry.category}
+            </span>
+            <button
+              type="button"
+              onClick={() => setDetailsOpen(false)}
+              aria-label="Close details panel"
+              className="ml-auto p-1 rounded-pills text-white/60 hover:text-white/90 transition-colors cursor-pointer"
+            >
+              <X size={15} />
+            </button>
+          </div>
+          <div className="flex-1 min-h-0 overflow-y-auto no-scrollbar px-4 py-4 [&_input]:bg-white/5 [&_input]:border-white/10 [&_input]:text-white [&_button]:border-white/10 [&_button]:text-white/80">
+            <div className="flex items-center gap-3 text-xs text-white/50 mb-5">
+              <span className="flex items-center gap-1">
+                <Eye size={13} /> {formatViews(entry.views)} views
+              </span>
+              <span>•</span>
+              <span>{formatViews(entry.copies)} uses</span>
+            </div>
+
+            {/* 1. Get this component */}
+            <ComponentDelivery slug={entry.slug} />
+
+            {/* 2. Key Features & Blurb */}
+            {original?.blurb && (
+              <p className="text-sm text-white/70 leading-relaxed mb-6">
+                {original.blurb}
+              </p>
+            )}
+            {original?.features && original.features.length > 0 && (
+              <div className="mb-6">
+                <h4 className="text-xs font-semibold tracking-wide text-white/50 mb-3">
+                  KEY FEATURES
+                </h4>
+                <ul className="space-y-2 mb-4">
+                  {original.features.map((f, i) => (
+                    <li key={i} className="text-sm text-white/70 flex gap-2">
+                      <span className="text-white/40">·</span>
+                      {f}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+
+            {/* 3. Props */}
+            <div className="border border-white/10 rounded-cards p-4 mb-6">
+              <div className="flex items-center justify-between mb-4">
+                <h4 className="text-sm font-semibold text-white">Props</h4>
+                <span className="text-xs text-white/50">
+                  {schema.length} properties
+                </span>
+              </div>
+              <div className="flex flex-col divide-y divide-white/10">
+                {schema.map((c) => (
+                  <div key={c.key} className="py-3 flex flex-col gap-1 text-sm">
+                    <div className="flex items-center gap-2">
+                      <code className="text-accent font-mono text-xs">{c.key}</code>
+                      <span className="text-white/40 text-xs font-mono">
+                        {typeLabel(c.type)}
+                      </span>
+                      <span className="text-white/40 text-xs font-mono truncate">
+                        {formatDefault(c.default)}
+                      </span>
+                    </div>
+                    <span className="text-white/70 text-xs">
+                      {c.description ?? c.label}
+                    </span>
+                  </div>
+                ))}
               </div>
             </div>
           </div>
         </div>
-        {/* Phones scroll past the preview to the site footer */}
-        <div className="md:hidden">
-          <Footer />
-        </div>
-      </main>
+      </aside>
     </div>
   );
 }
-
