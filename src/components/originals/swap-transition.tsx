@@ -181,7 +181,7 @@ export const SwapTransition: React.FC<SwapTransitionProps> = ({
           top: 0;
           left: 0;
           right: 0;
-          z-index: 99;
+          z-index: ${isPreview ? "10" : "99"};
           width: 100%;
           height: ${isPreview ? "60px" : "10vh"};
           min-height: 50px;

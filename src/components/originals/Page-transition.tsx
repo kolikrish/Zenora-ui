@@ -124,7 +124,7 @@ export const PageTransition: React.FC<PageTransitionProps> = ({
       `}</style>
 
       {/* Navigation */}
-      <nav className={`${positionClass} top-0 left-0 w-full ${isPreview ? 'p-4' : 'p-8 md:p-12'} flex justify-between items-center z-40`}>
+      <nav className={`${positionClass} top-0 left-0 w-full ${isPreview ? 'p-4' : 'p-8 md:p-12'} flex justify-between items-center ${isPreview ? 'z-10' : 'z-40'}`}>
         <div className={`${isPreview ? 'text-lg' : 'text-xl md:text-2xl'} font-display font-extrabold tracking-tighter italic z-10`}>
           ZENORA<span style={{ color: accentColor }}>.</span>
         </div>
@@ -195,7 +195,7 @@ export const PageTransition: React.FC<PageTransitionProps> = ({
       </div>
 
       {/* The Column Transition Overlay */}
-      <div className={`${positionClass} inset-0 z-50 flex pointer-events-none`}>
+      <div className={`${positionClass} inset-0 ${isPreview ? 'z-20' : 'z-50'} flex pointer-events-none`}>
         {Array.from({ length: columnCount }).map((_, idx) => (
           <div
             key={idx}

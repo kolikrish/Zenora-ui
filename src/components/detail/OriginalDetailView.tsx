@@ -289,7 +289,7 @@ export default function OriginalDetailView({
   return (
     <div className="relative w-full h-dvh bg-[#171717] overflow-hidden select-none">
       {/* ── Top-Left Floating Drawer Toggle (opens component switcher / back) ── */}
-      <div className="fixed top-4 left-4 sm:top-5 sm:left-5 z-40">
+      <div className="fixed top-4 left-4 sm:top-5 sm:left-5 z-[60]">
         <div className="relative group/tip">
           <button
             type="button"
@@ -311,7 +311,7 @@ export default function OriginalDetailView({
       {/* ── Top-Right Draggable Floating Pill: Code, Reload, Component Details, Share, Copy with AI ── */}
       <div
         ref={actionBoundsRef}
-        className="fixed inset-3 sm:inset-5 z-40 pointer-events-none"
+        className="fixed inset-3 sm:inset-5 z-[60] pointer-events-none"
       >
         <motion.div
           drag
@@ -618,7 +618,7 @@ export default function OriginalDetailView({
       {/* ── Backdrop for Drawers ── */}
       {(drawerOpen || detailsOpen) && (
         <div
-          className="fixed inset-0 z-40 bg-black/50 backdrop-blur-[2px] transition-opacity"
+          className="fixed inset-0 z-[70] bg-black/50 backdrop-blur-[2px] transition-opacity"
           onClick={() => {
             setDrawerOpen(false);
             setDetailsOpen(false);
@@ -629,7 +629,7 @@ export default function OriginalDetailView({
 
       {/* ── Left Slide-Over Navigation Drawer (only mounts open when toggled) ── */}
       <aside
-        className={`fixed inset-y-0 left-0 z-50 w-[300px] max-w-[85vw] border-r border-white/10 bg-[#0b0b0e]/95 backdrop-blur-2xl transition-[transform,opacity] duration-300 ease-out flex flex-col ${drawerOpen
+        className={`fixed inset-y-0 left-0 z-[80] w-[300px] max-w-[85vw] border-r border-white/10 bg-[#0b0b0e]/95 backdrop-blur-2xl transition-[transform,opacity] duration-300 ease-out flex flex-col ${drawerOpen
           ? "translate-x-0 opacity-100"
           : "-translate-x-full opacity-0 pointer-events-none"
           }`}
@@ -707,7 +707,7 @@ export default function OriginalDetailView({
 
       {/* ── Right Slide-Over Component Details Drawer ── */}
       <aside
-        className={`fixed top-0 right-0 bottom-0 z-50 w-[480px] sm:w-[500px] max-w-[94vw] border-l border-white/[0.08] bg-[#090a0e]/95 backdrop-blur-2xl transition-[transform,opacity] duration-300 ease-out ${detailsOpen
+        className={`fixed top-0 right-0 bottom-0 z-[80] w-[480px] sm:w-[500px] max-w-[94vw] border-l border-white/[0.08] bg-[#090a0e]/95 backdrop-blur-2xl transition-[transform,opacity] duration-300 ease-out ${detailsOpen
           ? "translate-x-0 opacity-100"
           : "translate-x-full opacity-0 pointer-events-none"
           }`}

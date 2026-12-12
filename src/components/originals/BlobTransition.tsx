@@ -132,7 +132,7 @@ export const BlobTransition: React.FC<BlobTransitionProps> = ({
           top: 0;
           left: 0;
           right: 0;
-          z-index: 999;
+          z-index: ${!isStandalone ? "10" : "999"};
           width: 100%;
           height: ${!isStandalone ? "60px" : "10vh"};
           min-height: 50px;
