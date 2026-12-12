@@ -16,14 +16,20 @@ import gsap from "gsap"
 const PAGES = {
   home: {
     title: "Home",
+    heading: "Inventive Agency",
+    description: "Why an inventive agency? · Why not a creative agency?",
     bgColor: "#FBE8CE",
   },
   about: {
     title: "About",
+    heading: "Inventive Agency",
+    description: "Why an inventive agency? · Why not a creative agency?",
     bgColor: "#F7DB91",
   },
   contact: {
     title: "Contact",
+    heading: "Inventive Agency",
+    description: "Why an inventive agency? · Why not a creative agency?",
     bgColor: "#B7BDF7",
   },
 } as const
@@ -135,7 +141,7 @@ export const BlobTransition: React.FC<BlobTransitionProps> = ({
           z-index: ${!isStandalone ? "10" : "999"};
           width: 100%;
           height: ${!isStandalone ? "60px" : "10vh"};
-          min-height: 50px;
+          min-height: 120px;
           overflow: hidden;
           display: flex;
           align-items: center;
@@ -147,11 +153,12 @@ export const BlobTransition: React.FC<BlobTransitionProps> = ({
           cursor: pointer;
           font-size: ${!isStandalone ? "1.2rem" : "clamp(1.2rem, 1.8vw, 2.2rem)"};
           font-weight: bold;
-          text-transform: capitalize;
+          font-style: italic;
+          text-transform: uppercase;
           color: #111;
         }
 
-        .transition-app-container #nav-right {
+        .transition-app-container #nav-center {
           display: flex;
           align-items: center;
           gap: ${!isStandalone ? "1.5rem" : "2.5vw"};
@@ -163,14 +170,10 @@ export const BlobTransition: React.FC<BlobTransitionProps> = ({
           outline: none;
           cursor: pointer;
           color: #111;
-          font-size: ${!isStandalone ? "0.95rem" : "clamp(1rem, 1.5vw, 1.6rem)"};
-          font-family: inherit;
+          font-size: ${!isStandalone ? "1.1rem" : "clamp(1rem, 2vw, 1.6rem)"};
+          font-family: poppins, Arial, Helvetica, sans-serif;
           transition: opacity 0.2s ease;
           padding: 0;
-        }
-
-        .transition-app-container .nav-btn:hover {
-          opacity: 0.6;
         }
 
         .transition-app-container .nav-btn.active {
@@ -208,6 +211,7 @@ export const BlobTransition: React.FC<BlobTransitionProps> = ({
           height: 100%;
           will-change: transform;
         }
+
       `}</style>
 
       {/* Multi-layered transition wipe layers */}
@@ -229,7 +233,7 @@ export const BlobTransition: React.FC<BlobTransitionProps> = ({
       {/* Navigation Bar */}
       <nav>
         <div id="nav-left" onClick={() => handleNavigation("home")}>Studio</div>
-        <div id="nav-right">
+        <div id="nav-center">
           {(Object.keys(PAGES) as PageKey[]).map((key) => (
             <button
               key={key}
@@ -240,6 +244,8 @@ export const BlobTransition: React.FC<BlobTransitionProps> = ({
             </button>
           ))}
         </div>
+
+        <div className="nav-right"></div>
       </nav>
 
       {/* Current Active Page */}
@@ -247,7 +253,7 @@ export const BlobTransition: React.FC<BlobTransitionProps> = ({
         className="page"
         style={{ backgroundColor: PAGES[currentPage].bgColor }}
       >
-        <h2>{PAGES[currentPage].title}</h2>
+        <h2>{PAGES[currentPage].heading}</h2>
       </div>
     </div>
   )
