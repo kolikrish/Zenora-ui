@@ -288,8 +288,8 @@ export const Footer2: React.FC = () => {
                     <a
                       target="_blank"
                       rel="noreferrer"
-                      aria-label="Krish Koli on Instagram"
-                      href="https://www.instagram.com/krishh_koli?igsh=dGt6ZG1qbDJmZHUz"
+                      aria-label="Zenora UI on Instagram"
+                      href="https://www.instagram.com/zenoraui/"
                       className="group/ink relative flex size-10 items-center justify-center overflow-hidden rounded-full transition-all duration-300 active:scale-90 bg-[#27272a] text-[#efefed] hover:text-white"
                     >
                       <span
