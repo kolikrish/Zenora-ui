@@ -50,6 +50,7 @@ const BlockRevealTransition = dynamic(() => import("./BlockRevealTransition"));
 const BlockText = dynamic(() => import("./BlockText"));
 const FollowArtScroll = dynamic(() => import("./FollowArtScroll"));
 const LeonardoHero = dynamic(() => import("./leonardo-ai/HeroTunnel"));
+const CircularStatsCarousel = dynamic(() => import("./circular-states/CircularStatsCarousel"));
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export const ORIGINAL_COMPONENTS: Record<string, React.ComponentType<any>> = {
@@ -96,6 +97,7 @@ export const ORIGINAL_COMPONENTS: Record<string, React.ComponentType<any>> = {
   "block-text": BlockText,
   "follow-art-scroll": FollowArtScroll,
   "leonardo-ai": LeonardoHero,
+  "circular-states": CircularStatsCarousel,
 };
 
 /**
@@ -133,4 +135,5 @@ export const ORIGINAL_LOADERS: Record<string, () => Promise<unknown>> = {
   "block-text": () => import("./BlockText"),
   "follow-art-scroll": () => import("./FollowArtScroll"),
   "leonardo-ai": () => import("./leonardo-ai/HeroTunnel"),
+  "circular-states": () => import("./circular-states/CircularStatsCarousel"),
 };

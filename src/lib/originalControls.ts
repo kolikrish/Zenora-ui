@@ -898,6 +898,21 @@ export const ORIGINALS: OriginalEntry[] = [
       { key: "wallColor", label: "Tunnel Wall Color", type: "color", default: "#6E60EE", description: "Fill color of the 3D tunnel wall typography." },
     ],
   },
+  {
+    key: "circular-states",
+    name: "Circular Stats Carousel",
+    category: "Animations",
+    blurb: "An inside-out CSS 3D hexagonal prism stats carousel with concave rotational depth, drag momentum snapping, and stepped auto-advance.",
+    features: [
+      "Six-sided CSS 3D hexagonal prism rendered from the inside out",
+      "GSAP-powered stepped rotation with pointer drag snapping and velocity detection",
+      "Responsive pagination indicators and reduced-motion support",
+    ],
+    controls: [
+      { key: "autoPlay", label: "Auto Play", type: "toggle", default: true, description: "Automatically advance to the next stat face." },
+      { key: "intervalMs", label: "Interval (ms)", type: "slider", default: 3000, min: 1000, max: 6000, step: 250, description: "Milliseconds between automatic face rotations." },
+    ],
+  },
 ];
 
 export function getOriginal(key: string): OriginalEntry | undefined {

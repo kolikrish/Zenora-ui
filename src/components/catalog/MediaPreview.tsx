@@ -139,7 +139,9 @@ export default function MediaPreview({
                 ? { preview: true }
                 : entry.slug === "leonardo-ai"
                   ? { preview: true }
-                  : {};
+                  : entry.slug === "circular-states"
+                    ? { preview: true }
+                    : {};
 
   const node = Comp && visible && (
     <Suspense fallback={null}>

@@ -15,6 +15,7 @@ import {
   Nanum_Pen_Script,
   Outfit,
   Archivo_Black,
+  Anton,
 } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
@@ -115,6 +116,12 @@ const archivoBlack = Archivo_Black({
   weight: ["400"],
 });
 
+const anton = Anton({
+  variable: "--font-anton",
+  subsets: ["latin"],
+  weight: ["400"],
+});
+
 const fontVars = [
   inter,
   interTight,
@@ -131,6 +138,7 @@ const fontVars = [
   nanumPenScript,
   outfit,
   archivoBlack,
+  anton,
 ]
   .map((f) => f.variable)
   .join(" ");

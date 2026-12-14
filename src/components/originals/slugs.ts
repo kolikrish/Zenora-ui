@@ -45,4 +45,5 @@ export const ORIGINAL_SLUGS: ReadonlySet<string> = new Set([
   "poppr-menu",
   "smudge-revealer",
   "leonardo-ai",
+  "circular-states",
 ]);

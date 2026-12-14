@@ -11,6 +11,7 @@ const data = buildOriginalEntries();
 // ORIGINALS array, and new entries get slotted in beside their relatives there
 // rather than appended, so it tracks grouping rather than recency.
 const NEW_COMPONENTS = [
+  "circular-states",
   "leonardo-ai",
   "iphone-duo",
   "text-scramble",

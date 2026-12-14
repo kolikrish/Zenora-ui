@@ -1,0 +1,189 @@
+.section {
+  --color-blue: #33d0ff;
+  --color-yellow: #ffc533;
+  --color-green: #03e65b;
+  --color-hotpink: #ff3386;
+  --color-bg: #000000;
+  --color-text: #ffffff;
+
+  --font-leo-sans: var(--font-archivo-black), 'Archivo Black', system-ui, -apple-system, sans-serif;
+  --font-condensed: var(--font-anton), 'Anton', var(--font-archivo-black), 'Archivo Black', system-ui, -apple-system, sans-serif;
+
+  position: relative;
+  z-index: 30;
+  width: 100%;
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background: var(--color-bg);
+  color: var(--color-text);
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+.section,
+.section *,
+.section *::before,
+.section *::after {
+  box-sizing: border-box;
+}
+
+.previewSection {
+  height: 100%;
+  min-height: 100%;
+}
+
+.carouselInner {
+  position: relative;
+  width: 100%;
+  height: 70cqw;
+  container-type: inline-size;
+  overflow: hidden;
+}
+
+@media (min-width: 1280px) {
+  .carouselInner {
+    height: 100vh;
+  }
+}
+
+.previewSection .carouselInner {
+  flex: 1;
+  height: 100%;
+}
+
+.root {
+  position: relative;
+  z-index: 10;
+  box-sizing: content-box;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  perspective: 40cqw;
+  background: #000000;
+  overflow: hidden;
+  user-select: none;
+  touch-action: pan-y;
+}
+
+.hexagon {
+  --width: 50cqw;
+  --height: 70cqw;
+  --apothem: calc(var(--width) * 0.8660254);
+  position: relative;
+  width: var(--width);
+  height: var(--height);
+  transform-style: preserve-3d;
+  pointer-events: none;
+  will-change: transform;
+}
+
+@media (min-width: 1280px) {
+  .hexagon {
+    --height: 100vh;
+  }
+}
+
+.previewSection .hexagon {
+  --height: 100%;
+}
+
+.side {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  pointer-events: none;
+}
+
+.slideFrame {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2vh 1.75cqw;
+  pointer-events: none;
+}
+
+.slideSvg {
+  width: 100%;
+  height: 100%;
+  max-height: 90%;
+  display: block;
+  object-fit: contain;
+  pointer-events: none;
+}
+
+/* Pagination bullets (< 1280px, matching Leonardo.ai) */
+.paginationBullets {
+  position: relative;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px 0 28px;
+  background: #000000;
+}
+
+@media (min-width: 1280px) {
+  .paginationBullets {
+    display: none;
+  }
+}
+
+.previewSection .paginationBullets {
+  display: none;
+}
+
+.paginationBullet {
+  position: relative;
+  width: 4px;
+  height: 4px;
+  padding: 0;
+  margin: 0 6px;
+  border: none;
+  border-radius: 9999px;
+  background: #ffffff;
+  opacity: 0.35;
+  cursor: pointer;
+  transition:
+    width 750ms ease,
+    opacity 750ms ease;
+}
+
+.paginationBullet::before {
+  content: '';
+  position: absolute;
+  inset: -12px -8px;
+}
+
+.paginationBullet:hover {
+  opacity: 0.65;
+}
+
+.paginationBullet[data-distance='1'] {
+  opacity: 0.7;
+}
+
+.paginationBullet[data-distance='2'] {
+  opacity: 0.5;
+}
+
+.paginationBullet[data-distance='3'] {
+  opacity: 0.35;
+}
+
+.paginationBulletActive {
+  width: 26px;
+  height: 4px;
+  opacity: 1 !important;
+}
