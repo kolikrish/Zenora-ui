@@ -137,7 +137,9 @@ export default function MediaPreview({
               ? { preview: true }
               : entry.slug === "block-reveal-transition"
                 ? { preview: true }
-        : {};
+                : entry.slug === "leonardo-ai"
+                  ? { preview: true }
+                  : {};
 
   const node = Comp && visible && (
     <Suspense fallback={null}>

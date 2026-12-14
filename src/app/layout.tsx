@@ -13,6 +13,8 @@ import {
   Gasoek_One,
   Host_Grotesk,
   Nanum_Pen_Script,
+  Outfit,
+  Archivo_Black,
 } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
@@ -101,6 +103,18 @@ const nanumPenScript = Nanum_Pen_Script({
   weight: ["400"],
 });
 
+const outfit = Outfit({
+  variable: "--font-outfit",
+  subsets: ["latin"],
+  weight: ["400", "500", "700", "900"],
+});
+
+const archivoBlack = Archivo_Black({
+  variable: "--font-archivo-black",
+  subsets: ["latin"],
+  weight: ["400"],
+});
+
 const fontVars = [
   inter,
   interTight,
@@ -115,6 +129,8 @@ const fontVars = [
   gasoekOne,
   hostGrotesk,
   nanumPenScript,
+  outfit,
+  archivoBlack,
 ]
   .map((f) => f.variable)
   .join(" ");

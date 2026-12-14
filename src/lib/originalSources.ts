@@ -44,6 +44,7 @@ export const ORIGINAL_SOURCE_FILES: Record<string, string> = {
   "block-reveal-transition": "BlockRevealTransition",
   "block-text": "BlockText",
   "follow-art-scroll": "FollowArtScroll",
+  "leonardo-ai": "leonardo-ai/HeroTunnel",
 };
 
 export function sourceFileFor(slug: string): string | undefined {

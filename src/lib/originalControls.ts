@@ -880,6 +880,24 @@ export const ORIGINALS: OriginalEntry[] = [
       { key: "sizeFromSpeed", label: "Reveal Size", type: "slider", default: 0.2, min: 0.05, max: 0.6, step: 0.01, description: "How strongly pointer speed affects reveal size." },
     ],
   },
+  {
+    key: "leonardo-ai",
+    name: "Leonardo Hero Tunnel",
+    category: "Hero",
+    blurb: "A 4-wall 3D CSS perspective typography tunnel that spins and flies toward the viewer on scroll, paired with WebGL liquid-goo CTA buttons.",
+    features: [
+      "4-wall 3D perspective stage with GSAP ScrollTrigger vortex fly-through",
+      "Custom WebGL liquid-goo shader fill inside both primary and secondary CTA buttons",
+      "Responsive fallback stacks skewed perspective typography cleanly below desktop width",
+    ],
+    controls: [
+      { key: "headingTop", label: "Heading Line 1", type: "text", default: "THE CREATOR-FIRST", description: "Top line of the centered hero display heading." },
+      { key: "headingBottom", label: "Heading Line 2", type: "text", default: "GENERATIVE AI PLATFORM", description: "Second line of the centered hero display heading." },
+      { key: "primaryLabel", label: "Primary CTA", type: "text", default: "Start now", description: "Text inside the primary liquid-goo CTA button." },
+      { key: "secondaryLabel", label: "Secondary CTA", type: "text", default: "Developer API", description: "Text inside the secondary liquid-goo CTA button." },
+      { key: "wallColor", label: "Tunnel Wall Color", type: "color", default: "#6E60EE", description: "Fill color of the 3D tunnel wall typography." },
+    ],
+  },
 ];
 
 export function getOriginal(key: string): OriginalEntry | undefined {

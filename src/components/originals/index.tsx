@@ -49,6 +49,7 @@ const GuidedSpotlight = dynamic(() => import("./spotlight/GuidedSpotlight"));
 const BlockRevealTransition = dynamic(() => import("./BlockRevealTransition"));
 const BlockText = dynamic(() => import("./BlockText"));
 const FollowArtScroll = dynamic(() => import("./FollowArtScroll"));
+const LeonardoHero = dynamic(() => import("./leonardo-ai/HeroTunnel"));
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export const ORIGINAL_COMPONENTS: Record<string, React.ComponentType<any>> = {
@@ -94,6 +95,7 @@ export const ORIGINAL_COMPONENTS: Record<string, React.ComponentType<any>> = {
   "block-reveal-transition": BlockRevealTransition,
   "block-text": BlockText,
   "follow-art-scroll": FollowArtScroll,
+  "leonardo-ai": LeonardoHero,
 };
 
 /**
@@ -130,4 +132,5 @@ export const ORIGINAL_LOADERS: Record<string, () => Promise<unknown>> = {
   "block-reveal-transition": () => import("./BlockRevealTransition"),
   "block-text": () => import("./BlockText"),
   "follow-art-scroll": () => import("./FollowArtScroll"),
+  "leonardo-ai": () => import("./leonardo-ai/HeroTunnel"),
 };

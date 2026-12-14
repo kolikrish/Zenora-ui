@@ -44,4 +44,5 @@ export const ORIGINAL_SLUGS: ReadonlySet<string> = new Set([
   "follow-art-scroll",
   "poppr-menu",
   "smudge-revealer",
+  "leonardo-ai",
 ]);

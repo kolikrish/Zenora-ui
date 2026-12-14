@@ -56,7 +56,7 @@
   "homepage": "https://www.zenora-ui.in",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/himavamsi12/zenora-ui.git"
+    "url": "git+https://github.com/kolikrish/zenora-ui.git"
   },
   "license": "MIT",
   "keywords": [
@@ -68,7 +68,7 @@
     "mcp"
   ],
   "bugs": {
-    "url": "https://github.com/himavamsi12/zenora-ui/issues"
+    "url": "https://github.com/kolikrish/zenora-ui/issues"
   },
   "browserslist": [
     "last 2 Chrome versions",

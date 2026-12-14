@@ -133,7 +133,8 @@ export default function OriginalDetailView({
     entry.slug === "scroll-image-gallery" ||
     entry.slug === "projects-scroll" ||
     entry.slug === "sticky-cards" ||
-    entry.slug === "follow-art-scroll";
+    entry.slug === "follow-art-scroll" ||
+    entry.slug === "leonardo-ai";
   const schema = original?.controls ?? [];
 
   const [params] = useState<Params>(() => getOriginalDefaults(entry.slug));
